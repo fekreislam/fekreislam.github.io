@@ -90,16 +90,26 @@ main{padding:17px 10px}.grid-container{grid-template-columns:1fr;gap:10px;max-wi
 <p>اگر آپ کو ہماری یہ کاوش پسند آئے تو براہِ کرم ایک مرتبہ سورۃ الفاتحہ شریف پڑھ کر میرے والدِ محترم کو ایصالِ ثواب فرما دیں۔</p>
 <strong>جزاکم اللہ تعالیٰ احسن الجزاء</strong>
 </section>
+
 <section id="home-section" class="grid-container">
+
 <a href="#video-section" class="main-card" onclick="showVideoSection()">
 <div class="icon">🎥</div><h2>ویڈیو بیانات</h2>
 <p>علماء کرام و مشائخ عظام کے خطابات</p><span class="btn">ویڈیو گیلری کھولیں</span>
 </a>
-  iv><h2><div class="icon">🎧</div><h2>تمام آڈیو بیانات شریف کا مجموعہ</h2>
+
+<a href="audio-library.html" class="main-card">
+<div class="icon">🎧</div>
+<h2>تمام آڈیو بیانات شریف کا مجموعہ</h2>
+<p>علماء کرام کے بیانات، گفتگو، نعت، منقبت اور کلام</p>
+<span class="btn">آڈیو گیلری کھولیں</span>
+</a>
+
 <a href="#references-section" class="main-card" onclick="showReferenceSection()">
 <div class="icon">📚</div><h2>حوالہ جات</h2>
 <p>علمی تحریریں اور حوالہ جاتی بیانات</p><span class="btn">حوالہ جات کھولیں</span>
 </a>
+
 <a href="ashaar.html" class="main-card">
 <div class="icon">📜</div>
 <h2 style="font-size:23px">سابقہ کلام و اشعار</h2>
@@ -107,23 +117,18 @@ main{padding:17px 10px}.grid-container{grid-template-columns:1fr;gap:10px;max-wi
 <span class="btn">کلام و اشعار کھولیں</span>
 </a>
 
-<!-- نیا کارڈ: دعوتِ اسلامی کا علمی و تحقیقی جائزہ -->
-<a href="daawat-islami.html" class="main-card">
-<div class="icon">📖</div>
-<h2>دعوتِ اسلامی کا علمی و تحقیقی جائزہ</h2>
-<p>اعلیٰ حضرت و تاج الشریعہ کے افکار کی روشنی میں</p>
-<span class="btn">تحقیقی جائزہ کھولیں</span>
-</a>
-
 </section>
+
 <section id="video-section" class="hidden">
 <div class="section-header"><button class="back-btn" onclick="showHome()">واپس مرکزی صفحہ</button><h2>مشائخ عظام و علماء کرام</h2></div>
 <div id="scholars-list" class="scholars-container"></div>
 </section>
+
 <section id="scholar-videos-section" class="hidden">
 <div class="section-header"><button class="back-btn" onclick="showVideoSection()">واپس علماء کی فہرست</button><h2 id="selected-scholar-name"></h2></div>
 <div id="scholar-videos-list" class="scholars-container"></div>
 </section>
+
 <section id="references-section" class="hidden">
 <div class="section-header"><button class="back-btn" onclick="showHome()">واپس مرکزی صفحہ</button><h2>حوالہ جات</h2></div>
 <div class="scholars-container">
@@ -134,7 +139,12 @@ main{padding:17px 10px}.grid-container{grid-template-columns:1fr;gap:10px;max-wi
 </div>
 </section>
 </main>
-<div class="site-signature"><div class="dua-line">آپ کی دعاؤں کا طلبگار بندہ</div><div class="owner-name">حقیر محمد عدنان چشتی</div></div>
+
+<div class="site-signature">
+<div class="dua-line">آپ کی دعاؤں کا طلبگار بندہ</div>
+<div class="owner-name">حقیر محمد عدنان چشتی</div>
+</div>
+
 <footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>
 <script src="app.js"></script>
 </body>
