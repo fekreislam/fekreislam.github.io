@@ -102,11 +102,10 @@
       background: #f1eafa;
       border: 1px solid #dfd0f1;
       border-radius: 10px;
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -115,6 +114,11 @@
       line-height: 1.9;
       color: #49336b;
       overflow-wrap: anywhere;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
     }
 
     .download-button {
@@ -191,6 +195,7 @@
 
   <section class="intro">
     <h2>علمی و تحقیقی بیانات</h2>
+
     <p>
       اس حصے میں دعوتِ اسلامی اور مدنی چینل سے متعلق
       علمی و تحقیقی بیانات کی آڈیو فائلیں فراہم کی گئی ہیں۔
@@ -198,7 +203,7 @@
 
     <a
       class="archive-button"
-      href="https://archive.org/details/fikre-islam"
+      href="https://archive.org/details/fikre-islam."
       target="_blank"
       rel="noopener">
       Internet Archive پر مکمل مجموعہ دیکھیں
@@ -233,10 +238,12 @@
 </footer>
 
 <script>
-  const identifier = "fikre-islam";
+  // Archive.org کی اصل شناخت، آخر میں نقطہ بھی شامل ہے
+  const identifier = "fikre-islam.";
 
   const metadataURL =
-    "https://archive.org/metadata/" + identifier;
+    "https://archive.org/metadata/" +
+    encodeURIComponent(identifier);
 
   const audioList = document.getElementById("audioList");
   const statusBox = document.getElementById("status");
@@ -244,6 +251,7 @@
 
   let allAudioFiles = [];
 
+  // فائل کے اصل نام سے عنوان بنائیں
   function getTitle(filename) {
     return filename
       .split("/")
@@ -254,6 +262,19 @@
       .trim();
   }
 
+  // Archive.org سے فائل کا درست لنک بنائیں
+  function getFileURL(filename) {
+    const encodedName = filename
+      .split("/")
+      .map(part => encodeURIComponent(part))
+      .join("/");
+
+    return "https://archive.org/download/" +
+      encodeURIComponent(identifier) +
+      "/" + encodedName;
+  }
+
+  // فائلیں دکھائیں
   function renderAudioFiles(files) {
     audioList.innerHTML = "";
 
@@ -274,42 +295,54 @@
       title.className = "audio-title";
       title.textContent = getTitle(file.name);
 
+      const player = document.createElement("audio");
+      player.controls = true;
+      player.preload = "none";
+      player.src = getFileURL(file.name);
+
       const button = document.createElement("a");
       button.className = "download-button";
       button.textContent = "آڈیو ڈاؤن لوڈ کریں";
-
-      const encodedName = file.name
-        .split("/")
-        .map(encodeURIComponent)
-        .join("/");
-
-      button.href =
-        "https://archive.org/download/" +
-        identifier + "/" + encodedName;
+      button.href = getFileURL(file.name);
+      button.setAttribute("download", "");
 
       button.target = "_blank";
       button.rel = "noopener";
 
       item.appendChild(title);
+      item.appendChild(player);
       item.appendChild(button);
+
       audioList.appendChild(item);
     });
   }
 
+  // Archive.org سے MP3 فائلوں کی فہرست حاصل کریں
   async function loadAudioFiles() {
     try {
-      const response = await fetch(metadataURL);
+      statusBox.textContent =
+        "Archive.org سے آڈیو فائلیں حاصل کی جا رہی ہیں...";
+
+      const response = await fetch(metadataURL, {
+        method: "GET",
+        cache: "no-store"
+      });
 
       if (!response.ok) {
-        throw new Error("فائلوں کی فہرست حاصل نہیں ہو سکی");
+        throw new Error("Metadata request failed: " + response.status);
       }
 
       const data = await response.json();
 
-      allAudioFiles = (data.files || [])
+      if (!data.files || !Array.isArray(data.files)) {
+        throw new Error("فائلوں کی فہرست موصول نہیں ہوئی");
+      }
+
+      allAudioFiles = data.files
         .filter(file =>
           file.name &&
-          file.name.toLowerCase().endsWith(".mp3")
+          /\.mp3$/i.test(file.name) &&
+          !file.name.startsWith("__")
         )
         .sort((a, b) =>
           a.name.localeCompare(b.name, undefined, {
@@ -320,18 +353,21 @@
 
       if (allAudioFiles.length === 0) {
         statusBox.textContent =
-          "اس مجموعے میں کوئی MP3 فائل دستیاب نہیں ملی۔";
+          "Archive.org سے رابطہ ہوگیا، لیکن اس مجموعے میں MP3 فائلیں نہیں ملیں۔";
         return;
       }
 
       renderAudioFiles(allAudioFiles);
 
     } catch (error) {
+      console.error("Archive.org Error:", error);
+
       statusBox.textContent =
-        "فہرست لوڈ نہیں ہو سکی۔ انٹرنیٹ کنکشن یا Archive.org کی دستیابی چیک کریں۔";
+        "آڈیو فہرست لوڈ نہیں ہو سکی۔ براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں یا Archive.org کا مجموعہ کھولیں۔";
     }
   }
 
+  // تلاش کا نظام
   searchBox.addEventListener("input", function () {
     const query = this.value.trim().toLowerCase();
 
@@ -347,6 +383,7 @@
     renderAudioFiles(results);
   });
 
+  // صفحہ کھلتے ہی فائلیں لوڈ کریں
   loadAudioFiles();
 </script>
 
