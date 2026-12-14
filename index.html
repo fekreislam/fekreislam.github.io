@@ -367,4 +367,35 @@ footer{
 <section class="isale-sawab">
 <h2>ایک مؤدبانہ گزارش</h2>
 <p>اگر آپ کو ہماری یہ کاوش پسند آئے تو براہِ کرم ایک مرتبہ سورۃ الفاتحہ شریف پڑھ کر میرے والدِ محترم کو ایصالِ ثواب فرما دیں۔</p>
-<strong>جزاکم اللہ تعالیٰ اح
+<strong>جزاکم اللہ تعالیٰ اح کہ
+  <script>
+document.documentElement.style.overflowY = "auto";
+document.body.style.overflowY = "auto";
+document.body.style.touchAction = "pan-y";
+
+if (typeof window.showHome !== "function") {
+  window.showHome = function () {
+    document.getElementById("home-section")?.classList.remove("hidden");
+    document.getElementById("video-section")?.classList.add("hidden");
+    document.getElementById("scholar-videos-section")?.classList.add("hidden");
+    document.getElementById("references-section")?.classList.add("hidden");
+  };
+}
+if (typeof window.showVideoSection !== "function") {
+  window.showVideoSection = function () {
+    document.getElementById("home-section")?.classList.add("hidden");
+    document.getElementById("references-section")?.classList.add("hidden");
+    document.getElementById("scholar-videos-section")?.classList.add("hidden");
+    document.getElementById("video-section")?.classList.remove("hidden");
+  };
+}
+if (typeof window.showReferenceSection !== "function") {
+  window.showReferenceSection = function () {
+    document.getElementById("home-section")?.classList.add("hidden");
+    document.getElementById("video-section")?.classList.add("hidden");
+    document.getElementById("scholar-videos-section")?.classList.add("hidden");
+    document.getElementById("references-section")?.classList.remove("hidden");
+  };
+}
+</script>
+
