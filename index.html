@@ -4,25 +4,29 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="DdPEOUknTrnvORvHHFlR-HtGSNu8rGbrIWfxVIW2xXM">
-<title>فکرِ اسلام | مرکزِ فیضانِ اسلام</title>
+<title>فکرِ اسلام | مرکزِ فیضانِ چشتیہ</title>
 <meta name="description" content="فکرِ اسلام، قرآن و سنت کے علمی، روحانی اور اصلاحی پیغامات کا مرکز">
 <meta name="keywords" content="فکرِ اسلام, fekre Islam, آڈیو بیانات, ویڈیو بیانات, علماء کرام">
 <meta name="robots" content="index,follow">
 
 <!-- لنک شیئر کرنے پر لوگو اور تفصیل دکھانے کے لیے -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="فکرِ اسلام | مرکزِ فیضانِ اسلام">
+<meta property="og:title" content="فکرِ اسلام | مرکزِ فیضانِ چشتیہ">
 <meta property="og:description" content="قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز">
 <meta property="og:image" content="https://fekreislam.github.io/fekre-islam.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:url" content="https://fekreislam.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="فکرِ اسلام | مرکزِ فیضانِ اسلام">
+<meta name="twitter:title" content="فکرِ اسلام | مرکزِ فیضانِ چشتیہ">
 <meta name="twitter:description" content="قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز">
 <meta name="twitter:image" content="https://fekreislam.github.io/fekre-islam.png">
 
+<!-- ویب ایپ (PWA) اور آئیکونز -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#31051f">
 <link rel="icon" type="image/png" href="./fekre-islam.png">
 <link rel="apple-touch-icon" href="./fekre-islam.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -351,7 +355,7 @@ footer{
 <body>
 <header class="site-header">
 <img class="header-logo" src="./fekre-islam.png" alt="فکرِ اسلام لوگو">
-<div class="site-name">مرکزِ فیضانِ اسلام</div>
+<div class="site-name">مرکزِ فیضانِ چشتیہ</div>
 <p class="tagline">قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز</p>
 </header>
 <main id="app">
@@ -363,71 +367,4 @@ footer{
 <section class="isale-sawab">
 <h2>ایک مؤدبانہ گزارش</h2>
 <p>اگر آپ کو ہماری یہ کاوش پسند آئے تو براہِ کرم ایک مرتبہ سورۃ الفاتحہ شریف پڑھ کر میرے والدِ محترم کو ایصالِ ثواب فرما دیں۔</p>
-<strong>جزاکم اللہ تعالیٰ احسن الجزاء</strong>
-</section>
-
-<section id="home-section" class="grid-container">
-
-<a href="#video-section" class="main-card" onclick="showVideoSection()">
-<div class="icon">🎥</div><h2>ویڈیو بیانات</h2>
-<p>علماء کرام و مشائخ عظام کے خطابات</p><span class="btn">ویڈیو گیلری کھولیں</span>
-</a>
-
-<a href="audio-library.html" class="main-card">
-<div class="icon">🎧</div>
-<h2>تمام آڈیو بیانات شریف کا مجموعہ</h2>
-<p>علماء کرام کے بیانات، گفتگو، نعت، منقبت اور کلام</p>
-<span class="btn">آڈیو گیلری کھولیں</span>
-</a>
-
-<a href="#references-section" class="main-card" onclick="showReferenceSection()">
-<div class="icon">📚</div><h2>حوالہ جات</h2>
-<p>علمی تحریریں اور حوالہ جاتی بیانات</p><span class="btn">حوالہ جات کھولیں</span>
-</a>
-
-<a href="daawat-islami.html" class="main-card">
-  <div class="icon">🕌</div>
-  <h2>دعوتِ اسلامی</h2>
-  <p> علماء و مشائخ کی نظر میں </p>
-  <span class="btn">حوالہ جات کھولیں</span>
-</a>
-
-<a href="ashaar.html" class="main-card">
-<div class="icon">📜</div>
-<h2>سابقہ کلام و اشعار</h2>
-<p>امام الغیرت مفتی محمد فضل احمد چشتی صاحب مدظلہ العالی</p>
-<span class="btn">کلام و اشعار کھولیں</span>
-</a>
-
-</section>
-
-<section id="video-section" class="hidden">
-<div class="section-header"><button class="back-btn" onclick="showHome()">واپس مرکزی صفحہ</button><h2>مشائخ عظام و علماء کرام</h2></div>
-<div id="scholars-list" class="scholars-container"></div>
-</section>
-
-<section id="scholar-videos-section" class="hidden">
-<div class="section-header"><button class="back-btn" onclick="showVideoSection()">واپس علماء کی فہرست</button><h2 id="selected-scholar-name"></h2></div>
-<div id="scholar-videos-list" class="scholars-container"></div>
-</section>
-
-<section id="references-section" class="hidden">
-<div class="section-header"><button class="back-btn" onclick="showHome()">واپس مرکزی صفحہ</button><h2>حوالہ جات</h2></div>
-<div class="scholars-container">
-<a class="scholar-card reference-item" href="tehreek-labbaik.html"><h3>تحریک لبیک شریعت کے آئینے میں</h3><span class="btn">ویڈیو حوالہ دیکھیں</span></a>
-<a class="scholar-card reference-item" href="engineer-mirza.html"><h3>انجینیئر محمد علی مرزا کا علمی محاسبہ</h3><span class="btn">ویڈیو حوالہ دیکھیں</span></a>
-<a class="scholar-card reference-item" href="pir-naseer.html"><h3>پیر نصیرالدین نصیر</h3><span class="btn">ویڈیو حوالہ دیکھیں</span></a>
-<a class="scholar-card reference-item" href="rawafiz.html"><h3>ردِ روافض</h3><span class="btn">ویڈیو حوالہ دیکھیں</span></a>
-</div>
-</section>
-</main>
-
-<div class="site-signature">
-<div class="dua-line">آپ کی دعاؤں کا طلبگار بندہ</div>
-<div class="owner-name">حقیر محمد عدنان چشتی</div>
-</div>
-
-<footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>
-<script src="app.js"></script>
-</body>
-</html>
+<strong>جزاکم اللہ تعالیٰ اح
