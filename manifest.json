@@ -1,0 +1,18 @@
+{
+  "name": "فکرِ اسلام | مرکزِ فیضانِ چشتیہ",
+  "short_name": "فکرِ اسلام",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff4d9",
+  "theme_color": "#31051f",
+  "dir": "rtl",
+  "lang": "ur",
+  "icons": [
+    {
+      "src": "./fekre-islam.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
