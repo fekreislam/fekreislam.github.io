@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تمام بزرگانِ دین و علماء کرام کے آڈیو بیانات | فکرِ اسلام</title>
+<title>بیانات شریف | فکرِ اسلام</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -39,15 +39,19 @@ header p{margin:5px 0;font-size:13px}
  color:#50336f;background:#e5d5f5;border:1px solid #b99bdc;
  border-radius:13px;text-decoration:none;font-size:13px;
 }
-.section-link:active,.audio-button:active{background:#d7c1ed}
-.note{
- max-width:540px;margin:10px auto;padding:10px;color:#624b78;
- background:#fff;border:1px solid #d7c4e9;border-radius:12px;font-size:13px;
+.folder-button{
+ display:block;width:100%;max-width:540px;margin:9px auto;
+ padding:10px;color:#50336f;background:#e5d5f5;
+ border:1px solid #b99bdc;border-radius:13px;
+ font-family:inherit;font-size:15px;cursor:pointer;
 }
-.audio-list{max-width:600px;margin:12px auto}
+.folder-button:active{background:#d7c1ed}
+.folder-content{display:none;margin-top:12px}
+.folder-content.open{display:block}
 .audio-card{
  margin:12px auto;padding:12px;background:#e5d5f5;
- border:1px solid #b99bdc;border-radius:14px;text-align:center;
+ border:1px solid #b99bdc;border-radius:14px;
+ text-align:center;max-width:600px;
 }
 .audio-title{
  color:#50336f;font-size:14px;font-weight:600;
@@ -55,13 +59,19 @@ header p{margin:5px 0;font-size:13px}
 }
 audio{width:100%;height:40px;margin:5px 0}
 .audio-actions{
- display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px;
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;margin-top:8px;
 }
 .audio-button{
  display:inline-block;padding:5px 14px;color:#fff;
  background:linear-gradient(135deg,#65458a,#4b2675);
  border:1px solid #4b2675;border-radius:10px;
  text-decoration:none;font-size:12px;
+}
+.note{
+ max-width:540px;margin:10px auto;padding:10px;
+ color:#624b78;background:#fff;border:1px solid #d7c4e9;
+ border-radius:12px;font-size:13px;
 }
 .loading{color:#65458a;font-size:13px;padding:10px}
 footer{margin:25px auto 5px;color:#624b78;font-size:12px}
@@ -73,20 +83,20 @@ footer{margin:25px auto 5px;color:#624b78;font-size:12px}
 <a class="back" href="index.html">واپس مرکزی صفحہ</a>
 
 <header>
- <h1>تمام بزرگانِ دین و علماء کرام کے آڈیو بیانات</h1>
+ <h1>بیانات شریف</h1>
  <p>فکرِ اسلام — مرکزِ فیضانِ اسلام</p>
 </header>
 
 <main class="container">
 
-<!-- 1: خواجہ محمد شفیع چشتی -->
+<!-- خواجہ محمد شفیع چشتی -->
 <section class="scholar-box">
  <h2>پیر طریقت رہبر شریعت حضور خواجہ محمد شفیع چشتی گولڑوی رحمۃ اللہ علیہ</h2>
  <a class="section-link" href="https://fikrehaq.github.io/hk/b.html" target="_blank" rel="noopener">بیاناتِ مبارک</a>
  <a class="section-link" href="https://fikrehaq.github.io/hk/g.html" target="_blank" rel="noopener">گفتگو مبارک</a>
 </section>
 
-<!-- 2: خواجہ محبوب فرید چشتی -->
+<!-- خواجہ محبوب فرید چشتی -->
 <section class="scholar-box">
  <h2>پیر طریقت رہبر شریعت حضور خواجہ محبوب فرید چشتی گولڑوی مدظلہ العالی</h2>
  <a class="section-link" href="https://fikrehaq.github.io/hs/nb.html" target="_blank" rel="noopener">نئے بیانات مبارک</a>
@@ -94,7 +104,7 @@ footer{margin:25px auto 5px;color:#624b78;font-size:12px}
  <a class="section-link" href="https://fikrehaq.github.io/hs/g.html" target="_blank" rel="noopener">گفتگو مبارک</a>
 </section>
 
-<!-- 3: مفتی محمد فضل احمد چشتی -->
+<!-- مفتی محمد فضل احمد چشتی -->
 <section class="scholar-box">
  <h2>فکرِ اسلام امام الغیرت حضرت علامہ مفتی محمد فضل احمد چشتی صاحب</h2>
  <a class="section-link" href="https://fikrehaq.github.io/ig/nb.html" target="_blank" rel="noopener">نئے بیانات</a>
@@ -104,53 +114,53 @@ footer{margin:25px auto 5px;color:#624b78;font-size:12px}
  <a class="section-link" href="https://fikrehaq.github.io/ig/guf.html" target="_blank" rel="noopener">گفتگو مبارک</a>
 </section>
 
-<!-- 4: مفتی سعد الدین چشتی -->
+<!-- مفتی سعد الدین چشتی -->
 <section class="scholar-box">
  <h2>دانائے افرنگ عظیم نقطہ دان حضرت علامہ مفتی سعد الدین چشتی صاحب مدظلہ العالی</h2>
  <a class="section-link" href="https://fikrehaq.github.io/ma/index.html" target="_blank" rel="noopener">علمی و تحقیقی بیانات کا مجموعہ</a>
 </section>
 
-<!-- 5: محب الرضا مفتی محمد زبیر احمد چشتی -->
+<!-- اضافی علماء کے فولڈر -->
 <section class="scholar-box">
  <h2>حضرت علامہ مولانا محب الرضا مفتی محمد زبیر احمد چشتی صاحب</h2>
- <div class="note">ان شاء اللہ تعالیٰ اس فولڈر میں بیانات شامل کیے جائیں گے۔</div>
+ <div class="note">بیانات شامل ہونا باقی ہیں۔</div>
 </section>
 
-<!-- 6: قاری جاوید احمد چشتی -->
 <section class="scholar-box">
  <h2>حضرت علامہ مولانا قاری جاوید احمد چشتی صاحب</h2>
- <div class="note">ان شاء اللہ تعالیٰ اس فولڈر میں بیانات شامل کیے جائیں گے۔</div>
+ <div class="note">بیانات شامل ہونا باقی ہیں۔</div>
 </section>
 
-<!-- 7: مولانا سلطان محمود چشتی -->
 <section class="scholar-box">
  <h2>حضرت مولانا سلطان محمود چشتی صاحب</h2>
- <div class="note">ان شاء اللہ تعالیٰ اس فولڈر میں بیانات شامل کیے جائیں گے۔</div>
+ <div class="note">بیانات شامل ہونا باقی ہیں۔</div>
 </section>
 
-<!-- 8: مفتی شہزاد الحسن چشتی -->
 <section class="scholar-box">
  <h2>حضرت مفتی شہزاد الحسن چشتی صاحب</h2>
- <div class="note">ان شاء اللہ تعالیٰ اس فولڈر میں بیانات شامل کیے جائیں گے۔</div>
+ <div class="note">بیانات شامل ہونا باقی ہیں۔</div>
 </section>
 
-<!-- 9: مولانا نسیم احمد چشتی -->
 <section class="scholar-box">
  <h2>حضرت مولانا نسیم احمد چشتی صاحب</h2>
- <div class="note">ان شاء اللہ تعالیٰ اس فولڈر میں بیانات شامل کیے جائیں گے۔</div>
+ <div class="note">بیانات شامل ہونا باقی ہیں۔</div>
 </section>
 
-<!-- 10: مولانا ذوالفقار احمد چشتی -->
 <section class="scholar-box">
  <h2>حضرت مولانا ذوالفقار احمد چشتی صاحب</h2>
- <div class="note">ان شاء اللہ تعالیٰ اس فولڈر میں بیانات شامل کیے جائیں گے۔</div>
+ <div class="note">بیانات شامل ہونا باقی ہیں۔</div>
 </section>
 
-<!-- 11: مفتی نور محمد چشتی -->
+<!-- مفتی نور محمد چشتی: کلک کرنے پر بیانات کھلیں گے -->
 <section class="scholar-box">
- <h2>حضرت مفتی نور محمد چشتی صاحب</h2>
- <div id="noor-audio-list" class="audio-list">
-  <div class="loading">آڈیو فائلیں لوڈ ہو رہی ہیں، براہِ کرم انتظار کریں۔</div>
+ <button class="folder-button" id="noor-folder-button"
+         type="button" aria-expanded="false"
+         aria-controls="noor-audio-list">
+  📁 حضرت مفتی نور محمد چشتی صاحب — فولڈر کھولیں
+ </button>
+
+ <div id="noor-audio-list" class="folder-content">
+  <div class="loading">فولڈر کھولنے پر آڈیو فائلیں لوڈ ہوں گی۔</div>
  </div>
 </section>
 
@@ -159,25 +169,63 @@ footer{margin:25px auto 5px;color:#624b78;font-size:12px}
 <footer>فکرِ اسلام | مرکزِ فیضانِ اسلام</footer>
 
 <script>
-/*
-  اس Archive.org شناختی نام کو مفتی نور محمد چشتی صاحب کے فولڈر
-  کے لیے استعمال کیا گیا ہے، جیسا کہ آپ نے لنک دیا تھا۔
-*/
 const archiveIdentifier = "mufti-muhammad-fazal-ahmed-chishti-sahab";
 
-const list = document.getElementById("noor-audio-list");
+const folderButton = document.getElementById("noor-folder-button");
+const audioList = document.getElementById("noor-audio-list");
+
+let audioLoaded = false;
+let audioLoading = false;
+
+folderButton.addEventListener("click", function(){
+ const isOpen = audioList.classList.toggle("open");
+
+ folderButton.setAttribute("aria-expanded", String(isOpen));
+ folderButton.textContent = isOpen
+  ? "📂 حضرت مفتی نور محمد چشتی صاحب — فولڈر بند کریں"
+  : "📁حضرت مفتی نور محمد چشتی صاحب ";
+
+ if(isOpen && !audioLoaded && !audioLoading){
+  loadNoorAudio();
+ }
+});
 
 function showMessage(message){
- list.innerHTML = '<div class="note">' + message + '</div>';
+ audioList.innerHTML = "";
+ const note = document.createElement("div");
+ note.className = "note";
+ note.textContent = message;
+ audioList.appendChild(note);
 }
 
-function makeAudioCard(file){
+function getLeadingNumber(filename){
+ const match = filename.match(/^\s*(\d+)/);
+ return match ? Number(match[1]) : null;
+}
+
+function sortAudioFiles(files){
+ return files.sort((a,b)=>{
+  const numberA = getLeadingNumber(a.name);
+  const numberB = getLeadingNumber(b.name);
+
+  if(numberA !== null && numberB !== null && numberA !== numberB){
+   return numberA - numberB;
+  }
+
+  if(numberA !== null && numberB === null) return -1;
+  if(numberA === null && numberB !== null) return 1;
+
+  return a.name.localeCompare(b.name, undefined, {numeric:true});
+ });
+}
+
+function makeAudioCard(file,index){
  const card = document.createElement("div");
  card.className = "audio-card";
 
  const title = document.createElement("div");
  title.className = "audio-title";
- title.textContent = file.name;
+ title.textContent = (index + 1) + "۔ " + file.name;
 
  const audio = document.createElement("audio");
  audio.controls = true;
@@ -192,8 +240,6 @@ function makeAudioCard(file){
  download.href = file.url;
  download.download = file.name;
  download.textContent = "ڈاؤن لوڈ کریں";
- download.target = "_blank";
- download.rel = "noopener";
 
  const listen = document.createElement("a");
  listen.className = "audio-button";
@@ -213,52 +259,59 @@ function makeAudioCard(file){
 }
 
 async function loadNoorAudio(){
+ audioLoading = true;
+ audioList.innerHTML = '<div class="loading">بیانات شریف لوڈ ہو رہے ہیں، انتظار فرمائیں۔</div>';
+
  try{
   const response = await fetch(
    "https://archive.org/metadata/" + encodeURIComponent(archiveIdentifier)
   );
 
   if(!response.ok){
-   throw new Error("Archive.org سے معلومات حاصل نہیں ہو سکیں۔");
+   throw new Error("Archive.org سے فائلوں کی فہرست حاصل نہیں ہو سکی۔");
   }
 
   const data = await response.json();
 
-  if(!data.files || !Array.isArray(data.files)){
-   throw new Error("اس لنک پر فائلوں کی فہرست دستیاب نہیں۔");
+  if(!Array.isArray(data.files)){
+   throw new Error("فائلوں کی فہرست دستیاب نہیں۔");
   }
 
-  const mp3Files = data.files
-   .filter(file => file.name && file.name.toLowerCase().endsWith(".mp3"))
-   .sort((a,b) => a.name.localeCompare(b.name, undefined, {numeric:true}));
+  const mp3Files = sortAudioFiles(
+   data.files.filter(file =>
+    file.name && file.name.toLowerCase().endsWith(".mp3")
+   )
+  );
 
   if(mp3Files.length === 0){
    showMessage("اس فولڈر میں کوئی MP3 فائل نہیں ملی۔");
    return;
   }
 
-  list.innerHTML = "";
+  audioList.innerHTML = "";
 
-  mp3Files.forEach(file => {
-   const encodedName = file.name.split("/").map(encodeURIComponent).join("/");
+  mp3Files.forEach((file,index)=>{
+   const encodedName = file.name.split("/")
+    .map(part => encodeURIComponent(part)).join("/");
+
    const fileUrl = "https://archive.org/download/" +
-     encodeURIComponent(archiveIdentifier) + "/" + encodedName;
+    encodeURIComponent(archiveIdentifier) + "/" + encodedName;
 
-   list.appendChild(makeAudioCard({
+   audioList.appendChild(makeAudioCard({
     name:file.name,
     url:fileUrl
-   }));
+   },index));
   });
 
+  audioLoaded = true;
+
  }catch(error){
-  showMessage(
-   "آڈیو فائلیں اس وقت لوڈ نہیں ہو سکیں۔ براہِ کرم کچھ دیر بعد دوبارہ کوشش کریں۔"
-  );
+  showMessage("بیانات لوڈ نہیں ہو سکے۔ انٹرنیٹ یا Archive.org کی دستیابی چیک کرکے دوبارہ فولڈر کھولیں۔");
   console.error(error);
+ }finally{
+  audioLoading = false;
  }
 }
-
-loadNoorAudio();
 </script>
 
 </body>
