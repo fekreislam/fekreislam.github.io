@@ -5,10 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تمام بزرگانِ دین و علماء کرام کے آڈیو بیانات | فکرِ اسلام</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  padding:18px 12px;
@@ -19,6 +21,7 @@ body{
  color:#3d3024;
  line-height:2.1;
 }
+
 header{
  max-width:800px;
  margin:0 auto 18px;
@@ -28,64 +31,117 @@ header{
  border:2px solid #d8b653;
  border-radius:22px;
 }
+
 header h1{
  color:#ffe49b;
- font-size:23px;
+ font-size:25px;
  margin:5px 0;
 }
-header p{margin:5px 0;font-size:13px}
+
+header p{
+ line-height:2.2;
+ margin:5px 0;
+}
+
 .back{
  display:inline-block;
  margin:0 auto 18px;
- padding:7px 17px;
+ padding:8px 18px;
  color:#381329;
  background:linear-gradient(135deg,#fff0b1,#d9a638);
  border:1px solid #d8b653;
  border-radius:12px;
  text-decoration:none;
- font-size:13px;
 }
-.container{max-width:800px;margin:auto}
-.scholar-box{
- margin:15px auto;
- padding:14px 12px;
+
+.container{
+ max-width:800px;
+ margin:0 auto;
+}
+
+.folder-box{
+ max-width:800px;
+ margin:0 auto 18px;
+ padding:16px 12px;
  background:#f0e6fa;
  border:2px solid #c5a8e3;
  border-radius:22px;
  box-shadow:0 5px 16px #65418a22;
 }
-.scholar-box h2{
+
+.folder-box h2{
  color:#65458a;
- font-size:17px;
- margin:0 0 10px;
+ font-size:20px;
+ margin:0 0 12px;
 }
+
 .section-link{
- display:block;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ margin:12px auto;
+ padding:10px 12px;
  max-width:540px;
- margin:9px auto;
- padding:8px 10px;
  color:#50336f;
  background:#e5d5f5;
  border:1px solid #b99bdc;
- border-radius:13px;
+ border-radius:14px;
  text-decoration:none;
- font-size:13px;
+ font-size:14px;
 }
-.section-link:active{background:#d7c1ed}
+
+.folder-icon{
+ font-size:20px;
+ flex-shrink:0;
+}
+
+.has-audio{
+ background:#e5d5f5;
+ border-color:#a985d1;
+}
+
+.pending{
+ color:#806d91;
+ background:#f7f1fc;
+ border:1px dashed #b99bdc;
+}
+
 .note{
- max-width:540px;
- margin:10px auto;
- padding:10px;
  color:#624b78;
+ font-size:13px;
+ line-height:2;
+ margin:12px auto 0;
+ max-width:540px;
+}
+
+.legend{
+ max-width:540px;
+ margin:0 auto 18px;
+ padding:10px;
  background:#fff;
  border:1px solid #d7c4e9;
  border-radius:12px;
+ color:#624b78;
  font-size:13px;
 }
+
+.legend span{
+ display:inline-block;
+ margin:3px 8px;
+}
+
 footer{
  margin:25px auto 5px;
  color:#624b78;
  font-size:12px;
+}
+
+@media(max-width:600px){
+ body{padding:14px 10px}
+ header h1{font-size:21px}
+ .folder-box h2{font-size:17px}
+ .section-link{font-size:13px}
 }
 </style>
 </head>
@@ -101,107 +157,128 @@ footer{
 
 <main class="container">
 
+<div class="legend">
+ <span>🎧 آڈیو بیانات موجود ہیں</span>
+ <span>📁 لنک شامل ہونا باقی ہے</span>
+</div>
+
 <!-- خواجہ محمد شفیع چشتی -->
-<section class="scholar-box">
+<section class="folder-box">
  <h2>پیر طریقت رہبر شریعت حضور خواجہ محمد شفیع چشتی گولڑوی رحمۃ اللہ علیہ</h2>
 
- <a class="section-link" href="https://fikrehaq.github.io/hk/b.html" target="_blank" rel="noopener">
- بیاناتِ مبارک
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/hk/b.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>بیاناتِ مبارک</span>
  </a>
 
- <a class="section-link" href="https://fikrehaq.github.io/hk/g.html" target="_blank" rel="noopener">
- گفتگو مبارک
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/hk/g.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>گفتگو مبارک</span>
  </a>
 </section>
 
 <!-- خواجہ محبوب فرید چشتی -->
-<section class="scholar-box">
+<section class="folder-box">
  <h2>پیر طریقت رہبر شریعت حضور خواجہ محبوب فرید چشتی گولڑوی مدظلہ العالی</h2>
 
- <a class="section-link" href="https://fikrehaq.github.io/hs/nb.html" target="_blank" rel="noopener">
- نئے بیانات مبارک
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/hs/nb.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>نئے بیانات مبارک</span>
  </a>
 
- <a class="section-link" href="https://fikrehaq.github.io/hs/b.html" target="_blank" rel="noopener">
- بیاناتِ سابقہ
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/hs/b.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>بیاناتِ سابقہ</span>
  </a>
 
- <a class="section-link" href="https://fikrehaq.github.io/hs/g.html" target="_blank" rel="noopener">
- گفتگو مبارک
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/hs/g.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>گفتگو مبارک</span>
  </a>
 </section>
 
 <!-- مفتی محمد فضل احمد چشتی -->
-<section class="scholar-box">
+<section class="folder-box">
  <h2>مفکرِ اسلام امام الغیرت حضرت علامہ مفتی محمد فضل احمد چشتی صاحب</h2>
 
- <a class="section-link" href="https://fikrehaq.github.io/ig/nb.html" target="_blank" rel="noopener">
- نئے  بیانات
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/ig/nb.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>نئے بیانات</span>
  </a>
 
- <a class="section-link" href="https://fikrehaq.github.io/ig/nbzip.html" target="_blank" rel="noopener">
- نئے  بیانات کی ZIP فائلیں
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/ig/nbzip.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>نئے بیانات کی ZIP فائلیں</span>
  </a>
 
- <a class="section-link" href="https://fikrehaq.github.io/ig/sb.html" target="_blank" rel="noopener">
- سابقہ  بیانات
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/ig/sb.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>سابقہ بیانات</span>
  </a>
 
- <a class="section-link" href="https://fikrehaq.github.io/ig/sbzip.html" target="_blank" rel="noopener">
- سابقہ  بیانات کی ZIP فائلیں
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/ig/sbzip.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>سابقہ بیانات کی ZIP فائلیں</span>
  </a>
 
- <a class="section-link" href="https://fikrehaq.github.io/ig/guf.html" target="_blank" rel="noopener">
- گفتگو  مبارک
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/ig/guf.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>گفتگو مبارک</span>
  </a>
 </section>
 
 <!-- مفتی سعد الدین چشتی -->
-<section class="scholar-box">
+<section class="folder-box">
  <h2>دانائے افرنگ عظیم نقطہ دان حضرت علامہ مفتی سعد الدین چشتی صاحب مدظلہ العالی</h2>
 
- <a class="section-link" href="https://fikrehaq.github.io/ma/index.html" target="_blank" rel="noopener">
- علمی و تحقیقی بیانات کا مجموعہ
+ <a class="section-link has-audio" href="https://fikrehaq.github.io/ma/index.html" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>علمی و تحقیقی بیانات کا مجموعہ</span>
  </a>
 </section>
 
-<!-- دیگر علماء کرام-->
-<section class="scholar-box">
- <h2><!-- دیگر علماء -->
-<section class="scholar-box">
+<!-- دیگر علماء کرام -->
+<section class="folder-box">
  <h2>دیگر علماء کرام</h2>
 
- <a class="section-link" href="#" target="_blank" rel="noopener">
-  محب الرضا مفتی محمد زبیر احمد چشتی
+ <a class="section-link pending" href="javascript:void(0)">
+  <span class="folder-icon">📁</span>
+  <span>محب الرضا مفتی محمد زبیر احمد چشتی</span>
  </a>
 
- <a class="section-link" href="#" target="_blank" rel="noopener">
-  مفتی نور محمد چشتی صاحب
+ <a class="section-link has-audio" href="https://archive.org/details/mufti-muhammad-fazal-ahmed-chishti-sahab" target="_blank" rel="noopener">
+  <span class="folder-icon">🎧</span>
+  <span>مفتی نور محمد چشتی صاحب</span>
  </a>
 
- <a class="section-link" href="#" target="_blank" rel="noopener">
-  قاری جاوید احمد چشتی صاحب
+ <a class="section-link pending" href="javascript:void(0)">
+  <span class="folder-icon">📁</span>
+  <span>قاری جاوید احمد چشتی صاحب</span>
  </a>
 
- <a class="section-link" href="#" target="_blank" rel="noopener">
-  مولانا سلطان محمود چشتی صاحب
+ <a class="section-link pending" href="javascript:void(0)">
+  <span class="folder-icon">📁</span>
+  <span>مولانا سلطان محمود چشتی صاحب</span>
  </a>
 
- <a class="section-link" href="#" target="_blank" rel="noopener">
-  مفتی شہزاد الحسن چشتی صاحب
+ <a class="section-link pending" href="javascript:void(0)">
+  <span class="folder-icon">📁</span>
+  <span>مفتی شہزاد الحسن چشتی صاحب</span>
  </a>
 
- <a class="section-link" href="#" target="_blank" rel="noopener">
-  مولانا نسیم احمد چشتی صاحب
+ <a class="section-link pending" href="javascript:void(0)">
+  <span class="folder-icon">📁</span>
+  <span>مولانا نسیم احمد چشتی صاحب</span>
  </a>
 
- <a class="section-link" href="#" target="_blank" rel="noopener">
-  مولانا ذوالفقار احمد چشتی صاحب
+ <a class="section-link pending" href="javascript:void(0)">
+  <span class="folder-icon">📁</span>
+  <span>مولانا ذوالفقار احمد چشتی صاحب</span>
  </a>
-</section></h2>
- <div class="note">
- ان شاء اللہ تعالیٰ بہت جلد اس پر بیانات اپلوڈ کر دیے جائیں گے۔
- </div>
+
+ <p class="note">
+  ان شاء اللہ تعالیٰ دیگر علماء کرام کے بیانات کے لنکس بھی جلد شامل کیے جائیں گے۔
+ </p>
 </section>
 
 </main>
