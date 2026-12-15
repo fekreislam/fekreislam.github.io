@@ -1,502 +1,398 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نایاب علمی و فکری کتب کا مجموعہ | فکرِ اسلام</title>
-<meta name="description" content="عقائد، صحابہ کرامؓ، فتنوں کے رد اور تحقیقی مضامین پر مشتمل PDF کتب کا مجموعہ">
-<meta property="og:type" content="website">
-<meta property="og:title" content="نایاب علمی و فکری کتب کا مجموعہ | فکرِ اسلام">
-<meta property="og:description" content="عقائد، صحابہ کرامؓ، فتنوں کے رد اور تحقیقی مضامین کی PDF کتب">
-<meta property="og:image" content="https://fekreislam.github.io/fekre-islam.png">
-
-<link rel="icon" type="image/png" href="./fekre-islam.png">
-<link rel="apple-touch-icon" href="./fekre-islam.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-body,button,a,h1,h2,h3,p,div,span,input{
-  font-family:'Noto Nastaliq Urdu',serif;
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
 }
-body{
-  margin:0;
-  direction:rtl;
-  text-align:center;
-  color:#3d3024;
-  background:#fff4d9;
-  line-height:1.9;
+
+body {
+    margin: 0;
+    background: #f5f1e8;
+    color: #30233f;
+    font-family: 'Noto Nastaliq Urdu', serif;
 }
-.site-header{
-  color:white;
-  padding:17px 12px 19px;
-  background:linear-gradient(140deg,#31051f,#650b43,#31051f);
-  border-bottom:4px solid #e8b94e;
-  box-shadow:0 4px 16px #0008;
+
+header {
+    background: linear-gradient(135deg, #24113c, #542b70, #24113c);
+    color: #fff;
+    text-align: center;
+    padding: 30px 12px;
+    border-bottom: 4px solid #d6ad55;
 }
-.site-name{
-  color:#ffdf91;
-  font-size:22px;
-  margin:2px 0;
+
+header h1 {
+    color: #f4d78d;
+    margin: 0 0 10px;
+    font-size: 27px;
 }
-.tagline{
-  font-size:13.5px;
-  margin:0;
+
+header p {
+    margin: 5px 0;
+    font-size: 15px;
 }
-main{
-  max-width:920px;
-  margin:auto;
-  padding:15px 10px 30px;
+
+.gold-strip {
+    background: linear-gradient(90deg, #b88a32, #f4dfa0, #b88a32);
+    color: #29163d;
+    text-align: center;
+    padding: 9px;
+    font-weight: bold;
 }
-.top-controls{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:7px;
-  margin-bottom:13px;
+
+.container {
+    max-width: 850px;
+    margin: 22px auto;
+    padding: 0 12px;
 }
-.back-btn{
-  display:inline-block;
-  padding:6px 18px;
-  color:#381329;
-  background:linear-gradient(135deg,#fff0b1,#d9a638);
-  border:1px solid #fff0b1;
-  border-radius:13px;
-  text-decoration:none;
-  font-size:13px;
-  font-weight:bold;
+
+.search-box {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #b99551;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    background: white;
+    margin-bottom: 15px;
 }
-.page-title{
-  color:#53083f;
-  font-size:20px;
-  margin:2px 0;
+
+.counter {
+    text-align: center;
+    color: #62477a;
+    margin: 12px 0;
 }
-.search-input{
-  width:min(100%,440px);
-  padding:7px 14px;
-  border:2px solid #d8b653;
-  border-radius:14px;
-  background:#fff;
-  color:#2b1846;
-  font-size:13.5px;
-  outline:none;
-  text-align:center;
+
+.book {
+    background: white;
+    border: 1px solid #e0cfaa;
+    border-right: 5px solid #a77a32;
+    border-radius: 10px;
+    margin: 12px 0;
+    padding: 14px;
+    box-shadow: 0 3px 10px #0000000c;
 }
-.books-count{
-  font-size:12.5px;
-  color:#5a4630;
-  font-weight:bold;
+
+.book-title {
+    font-size: 16px;
+    line-height: 2.1;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    margin-bottom: 10px;
 }
-.books-list{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:10px;
-  max-width:720px;
-  margin:8px auto 0;
+
+.number {
+    color: #a2762f;
+    margin-left: 6px;
 }
-.book-strip{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  border:2px solid #d8b653;
-  border-radius:20px;
-  background:#240638;
-  padding:10px 14px;
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  min-height:54px;
-  box-shadow:0 5px 14px #0004;
+
+.actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
 }
-.book-strip::before{
-  content:"";
-  position:absolute;
-  z-index:-2;
-  width:240%;
-  height:240%;
-  top:-70%;
-  left:-70%;
-  background:conic-gradient(
-    transparent 0deg,#fff176 14deg,#ff9800 28deg,transparent 42deg,
-    transparent 58deg,#ff4081 74deg,#b388ff 90deg,transparent 106deg,
-    transparent 124deg,#40c4ff 140deg,#00e5ff 156deg,transparent 172deg,
-    transparent 190deg,#69f0ae 206deg,#eeff41 222deg,transparent 238deg,
-    transparent 256deg,#ffd740 272deg,#ff5252 288deg,transparent 304deg,
-    transparent 322deg,#ea80fc 338deg,#64ffda 352deg,transparent 360deg
-  );
-  animation:colorLight 6s linear infinite;
+
+.actions a {
+    flex: 1;
+    min-width: 115px;
+    text-align: center;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: inherit;
 }
-.book-strip::after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:3.5px;
-  border-radius:16.5px;
-  background:linear-gradient(145deg,#27073d,#4d0e72,#220434);
+
+.read {
+    background: #38204f;
+    color: white;
 }
-@keyframes colorLight{
-  from{transform:rotate(0deg)}
-  to{transform:rotate(360deg)}
+
+.download {
+    background: #d8b96e;
+    color: #251637;
 }
-.book-info{
-  display:flex;
-  align-items:flex-start;
-  gap:8px;
-  flex:1;
-  min-width:0;
-  text-align:right;
+
+.status {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    margin: 15px 0;
 }
-.book-num{
-  font-size:12px;
-  color:#ffdf83;
-  white-space:nowrap;
-  line-height:1.8;
+
+.reader {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000d;
+    z-index: 9999;
+    padding: 12px;
 }
-.book-title{
-  color:#ffe49b;
-  font-size:14.5px;
-  margin:0;
-  line-height:1.85;
-  word-break:break-word;
+
+.reader-box {
+    background: white;
+    width: 100%;
+    height: 100%;
+    max-width: 1000px;
+    margin: auto;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
-.book-actions{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex-shrink:0;
+
+.reader-head {
+    background: #38204f;
+    color: white;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
 }
-.dl-btn{
-  display:inline-block;
-  padding:4px 12px;
-  color:#381329;
-  background:linear-gradient(135deg,#fff0b1,#d9a638);
-  border:1px solid #fff0b1;
-  border-radius:11px;
-  font-size:12px;
-  font-weight:bold;
-  text-decoration:none;
-  line-height:1.8;
-  white-space:nowrap;
+
+.reader-head span {
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
-.alt-btn{
-  display:inline-block;
-  padding:4px 10px;
-  color:#ffe49b;
-  background:transparent;
-  border:1.2px solid #f5b82e;
-  border-radius:11px;
-  font-size:11.5px;
-  font-weight:bold;
-  text-decoration:none;
-  line-height:1.8;
-  white-space:nowrap;
+
+.close-btn {
+    border: 0;
+    background: #d8b96e;
+    color: #24113c;
+    padding: 7px 15px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-weight: bold;
 }
-.status-message{
-  font-size:12px;
-  color:#6a4b22;
-  margin:10px 0;
+
+.reader iframe {
+    width: 100%;
+    flex: 1;
+    border: 0;
 }
-.site-signature{
-  margin:22px auto 0;
-  padding:15px 10px;
-  border-top:1px solid #d5ad54;
-  background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);
-  color:#ffe2a0;
-  line-height:2.3;
+
+footer {
+    background: #24113c;
+    color: #f4d78d;
+    text-align: center;
+    padding: 18px 10px;
+    margin-top: 30px;
+    font-size: 14px;
 }
-.site-signature .dua-line{font-size:15px;color:#f5d99b}
-.site-signature .owner-name{
-  font-size:20px;
-  font-weight:700;
-  color:#ffdf83;
-  text-shadow:0 2px 8px #000;
-}
-footer{
-  padding:15px 10px;
-  background:#fff4d9;
-  color:#5a4630;
-  line-height:2.1;
-  border-top:2px solid #c5a45a;
-  font-size:13px;
-}
-@media(max-width:480px){
-  .book-strip{padding:9px 10px;gap:6px}
-  .book-title{font-size:13.5px}
-  .dl-btn{padding:3px 10px;font-size:11.5px}
-  .alt-btn{padding:3px 8px;font-size:11px}
-}
+
 </style>
 </head>
 
 <body>
 
-<header class="site-header">
-  <div class="site-name">مرکزِ فیضانِ اسلام</div>
-  <p class="tagline">قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز</p>
+<header>
+    <h1>مرکزِ فیضانِ اسلام</h1>
+    <p>نایاب علمی و فکری کتب کا مجموعہ</p>
+    <p>علمی و فکری مطالعہ کے لیے کتب کا ذخیرہ</p>
 </header>
 
-<main>
-  <div class="top-controls">
-    <a href="index.html" class="back-btn">← واپس مرکزی صفحہ</a>
-    <h1 class="page-title">نایاب علمی و فکری کتب کا مجموعہ</h1>
-    <input type="text" id="searchInput" class="search-input"
-    placeholder="کتاب کا عنوان لکھ کر تلاش کریں...">
-    <div id="booksCount" class="books-count">کل کتب: 0</div>
-    <div id="statusMessage" class="status-message">کتابوں کے اصل فائل نام حاصل کیے جا رہے ہیں...</div>
-  </div>
+<div class="gold-strip">
+    علمی کتب — مطالعہ اور ڈاؤن لوڈ
+</div>
 
-  <div id="booksList" class="books-list"></div>
+<main class="container">
+
+    <input
+        type="search"
+        id="search"
+        class="search-box"
+        placeholder="کتاب کا نام تلاش کریں..."
+        oninput="searchBooks()"
+    >
+
+    <div class="counter" id="counter">کتابوں کی فہرست حاصل کی جا رہی ہے...</div>
+
+    <div id="books">
+        <div class="status">براہِ کرم انتظار فرمائیں، کتابیں لوڈ ہو رہی ہیں۔</div>
+    </div>
+
 </main>
 
-<div class="site-signature">
-  <div class="dua-line">آپ کی دعاؤں کا طلبگار بندہ</div>
-  <div class="owner-name">حقیر محمد عدنان چشتی</div>
+<div class="reader" id="reader">
+    <div class="reader-box">
+        <div class="reader-head">
+            <span id="readerTitle">کتاب کا مطالعہ</span>
+            <button class="close-btn" onclick="closeReader()">بند کریں ✕</button>
+        </div>
+        <iframe id="pdfFrame" title="PDF کتاب"></iframe>
+    </div>
 </div>
 
 <footer>
-  <strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>
-  جملہ حقوق محفوظ ہیں © 2026
+    مرکزِ فیضانِ اسلام
+    <br>
+    حقیر محمد عدنان چشتی
 </footer>
 
 <script>
 const IDENTIFIER = "vid-20240610-wa-0020";
-const BASE_URL = "https://archive.org/download/" + IDENTIFIER + "/";
-const DETAILS_URL = "https://archive.org/details/" + IDENTIFIER;
-const METADATA_URL = "https://archive.org/metadata/" + IDENTIFIER;
 
-const BOOKS = [
-["قراردادِ مقاصد پر تبصرہ", "قراردادِ مقاصد پر تبصرہ.pdf", "14.3 MB"],
-["ہر صحابیِ نبیﷺ جنتی", "ہر صحابیِ نبیﷺ جنتی جنتی .pdf", "15.2 MB"],
-["Al-Qaul Al-Sadeed Fi Ilm-ul-Tajweed", "Al-Qaul Al-Sadeed Fi Ilm-ul-Tajweed (Jadeed-Audition).pdf", "8.2 MB"],
-["Arbaeen E Shiddat", "Arbaeen E Shiddat.pdf", "16.0 MB"],
-["آرمی اور جمہوریت (انگریزی کتاب)", "آرمی اور جمہوریت . انگریزی کتاب .pdf", "2.2 MB"],
-["ابلیس کا فرمان + جمہوریت (جواہر اقبال 2)", "ابلیس کا فرمان + جمہوریت جواہر اقبال 2.pdf", "738 KB"],
-["ابلیس کی مجلس شوریٰ", "ابلیس کی مجلس شوری.pdf", "513 KB"],
-["اسلاف کی سیاست و جمہوریت", "اسلاف کی سیاست . جمہوریت . .pdf", "2.8 MB"],
-["اسلام اور جمہوریت", "اسلام اور جمہوریت.pdf", "2.3 MB"],
-["اسلام اور چاند کا سفر (شریف الحق امجدی)", "اسلام اور چاند کا سفر (شریف الحق امجدی).pdf", "20.9 MB"],
-["اسلام جمہوریت اور پاکستان", "اسلام جمہوریت اور پاکستان.pdf", "2.4 MB"],
-["اصول تکفیر — نظامِ جمہوریت", "اصول تکفیر نظامِ جمہوریت کو چلانے داٸر اسلام سے خارج ہیں.pdf", "188 KB"],
-["اقبال اور جمہوریت", "اقبال اور جمہوریت.pdf", "985 KB"],
-["الیکشن کی شرعی حیثیت", "الیکشن کی شرعی حیثیت.pdf", "217 KB"],
-["انتخابات سے دور رہیں اور ایمان بچائیں", "انتخابات سے دور رہیں۔ اور ایمان بچائیں.pdf", "1.1 MB"],
-["انکشاف یہود نصاریٰ کی نصاب تعلیم میں زہریلی سازش", "انکشاف یہود نصاریٰ کی نصاب تعلیم میں زہریلی سازش.pdf", "37.0 MB"],
-["اٹھا کر پھینک دو باہر گلی میں (جواہر اقبال)", "اٹھا کر پھینک دو باہر گلی میں -- جواہر اقبال.pdf", "209 KB"],
-["اپنی جمہوریت یہ تو دنیا نہ آخرت", "اپنی جمہوریت یہ تو دنیا نہ آخرت.pdf", "1.3 MB"],
-["اکیسویں صدی میں جمہوری نظام", "اکیسویں صدی میں جمہوری نظام .pdf", "2.5 MB"],
-["ایک مخفی حقیقت دوسری صدی سے چودھویں صدی تک", "ایک مخفی حقیقت دوسری صدی سے چودھویں صدی تک کی 20 حوالہ جات کے ساتھ.pdf", "16.0 MB"],
-["بیعت یزید سے انکار کا سبب", "بیعت یزید سے انکار کا سبب .pdf", "29.8 MB"],
-["بیعت یزید سے انکار کا سبب (طبع دوم)", "بیعت یزید سے انکار کا سبب طبع دوم.pdf", "38.1 MB"],
-["تعلیم کے تیزاب میں ڈال اس کی خودی کو", "تعلیم کے تیزاب میں ڈال اس کی خودی کو ۔۔۔ .pdf", "50.7 MB"],
-["توحید (جواہر اقبال 2)", "توحید جواہر اقبال 2.pdf", "614 KB"],
-["تیری حریف ہے یا رب سیاست افرنگ (جواہر اقبال 2)", "تیری حریف ہے یا رب سیاست افرنگ جواہر اقبال 2.pdf", "593 KB"],
-["جدید ذرائع ابلاغ سے رویت ہلال (حضور تاج الشریعہ)", "جدید ذرائع ابلاغ سے رویت ہلال کے ثبوت کی شرعی حیثیت - حضور تاج الشریعہ.pdf", "5.2 MB"],
-["جلسوں میں عورتوں کی شرکت کی حوصلہ افزائی", "جلسوں میں عورتوں کی شرکت کی حوصلہ افزائی.pdf", "492 KB"],
-["جمہوریت ایک دین جدید ہے", "جمھوریت ایک دین جدید ہے۔.pdf", "687 KB"],
-["جمہور کے ابلیس (جواہر اقبال 2)", "جمہور کے ابلیس جواہر اقبال 2.pdf", "585 KB"],
-["جمہوریت مسلمانوں کے فکری قاتل (عامر خاں رضوی)", "جمہوریت . مسلمانوں کے فکری قاتل . عامر خاں رضوی .pdf", "1.4 MB"],
-["جمہوریت ایک سراب (دختر جنرل حمید گل)", "جمہوریت ایک سراب . دُختر جنرل حمید گل .pdf", "51 KB"],
-["جمہوریت ایک پر فریب طاغوتی نظام", "جمہوریت ایک پر فریب طاغوتی نظام.pdf", "1.7 MB"],
-["جمہوریت پر تلوار", "جمہوریت پر تلوار.pdf", "1.9 MB"],
-["جمہوریت", "جمہوریت.pdf", "1.1 MB"],
-["حقیقت جمہوریت", "حقیقت جمھوریت.pdf", "1.2 MB"],
-["حیا اور اس کے تقاضے", "حيا اور اس كے تقاضے.pdf", "849 KB"],
-["خالص اسلامی حکومت ایک لمحے کے لیے (لارڈ کرومر)", "خالص اسلامی حکومت ایک لمحے کے لیے لارڈ کرومر.pdf", "567 KB"],
-["خطبات شیر ربانی", "خطبات شیر ربانی.pdf", "5.8 MB"],
-["خلفائے اسلام پر تہمت کی حقیقت", "خلفائے اسلام پر تہمت کی حقیقت .pdf", "22.0 MB"],
-["خواتین کو ٹکٹ نہ دینے والی جماعتیں (1)", "خواتین کو ٹکٹ نہ دینے والی جماعتیں الیکشن نہیں لڑ سکیں گی (1).pdf", "185 KB"],
-["خواتین کو ٹکٹ نہ دینے والی جماعتیں", "خواتین کو ٹکٹ نہ دینے والی جماعتیں الیکشن نہیں لڑ سکیں گی.pdf", "258 KB"],
-["سکول کی کتاب میں بدترین کفریہ کلمات", "سکول کی کتاب میں بدترین کفریہ کلمات ۔.pdf", "2.7 MB"],
-["سکولوں کالجوں کی تباہ کاریاں", "سکولوں کالجوں کی تباہ کاریاں .pdf", "27.7 MB"],
-["سکولوں کے متعلق فتوے (فتاویٰ فقیہ ملت)", "سکولوں کے متعلق فتوے (فتاوی فقیہ ملت).pdf", "158 KB"],
-["سیکولرازم کے فتنے", "سیکولرازم کے فتنے.pdf", "1.6 MB"],
-["سیکولرزم ایک تعارف", "سیکولرزم ایک تعارف.pdf", "3.9 MB"],
-["شطرنج 01", "شطرنج 01.pdf", "69.3 MB"],
-["طرق اثبات الہلال", "طرق اثبات الہلال یعنی ہلال ثابت ہونے کا طریقہ 10.7-Asbaat-e-Chand-K-Tariqy.pdf", "1.1 MB"],
-["طلاق ثلاثہ اور اجماع سلف", "طلاق ثلاثہ اور اجماع سلف.pdf", "21.2 MB"],
-["علامہ محمد اقبالؒ اور جمہوریت", "علامہ محمد اقبال رحمتہ اللہ علیہ اور جمہوریت.pdf", "260 KB"],
-["لا دین سیاست (جواہر اقبال 2)", "لا دین سیاست جواہر اقبال 2.pdf", "593 KB"],
-["لیگ والوں نے بنایا ہے (کلیات باقیات شعر اقبال 2)", "لیگ والوں نے بنایا ہے ...کلیات باقیات شعر اقبال 2.pdf", "352 KB"],
-["مثنوی جلال الدین رومی مترجم", "مثنوی جلال الدین رومی مترجم.pdf", "8.2 MB"],
-["مسئلہ سیاہ خضاب", "مسئلہ سیاہ خضاب ۔.pdf", "27.5 MB"],
-["مسئلہ یزید میں فقیر چشتی کا آخری مؤقف", "مسئلہ یزید میں فقیر چشتی کا آخری مؤقف.pdf", "20.5 MB"],
-["مغربی جمہوریت اور اسلامی ریاست کا فرق (غلام رسول سعیدی)", "مغربی جمہوریت اور اسلامی ریاست کا فرق غلام رسول سعیدی.pdf", "126 KB"],
-["مغربی استعمار نو اور اس کے اسلام مخالف حربے", "مغربی_استعمار_نَو_اور_اس_کے_اسلام_مخالف_حربے.pdf", "552 KB"],
-["مفتی احمد یار نعیمی (جمہوریت فتویٰ)", "مفتی احمد یار نعیمی (جمہوریت فتوی).pdf", "1.0 MB"],
-["مفتی برادران اور دین جمہوریت", "مفتی برادران اور دین جمہوریت.pdf", "643 KB"],
-["مقالہ مسئلہ خطاء از امام الغیرت", "مقالہ مسئلہ خطاء از امام الغیرت .pdf", "11.3 MB"],
-["منشور تحریک لبیک یارسول اللہ پاکستان-1", "منشور تحریک لبیک یارسول اللہ پاکستان-1.pdf", "417 KB"],
-["موجودہ حالات میں اسلام کا مستقبل", "موجودہ حالات میں اسلام کا مستقبل.pdf", "2.2 MB"],
-["نظام اسلامی سے جمہوریت کا ٹکراؤ", "نظام اسلامی سے جمہوریت کا ٹکراؤ .pdf", "4.0 MB"],
-["نظام جمہوریت قرآن و سنت کی روشنی میں", "نظام جمہوریت قرآن و سنت کی روشنی میں.pdf", "442 KB"],
-["ووٹ ووٹر اور ووٹ کی شرعی حیثیت", "ووٹ ووٹر اور ووٹ کی شرعی حیثیت کتاب کے خصوصی نکات .pdf", "1.5 MB"],
-["ووٹوں کے ذریعے سے قیامت تک اسلام نافذ نہیں ہو سکتا", "ووٹوں کے ذریعے سے قیامت تک اسلام نافذ نہیں ہو سکتا.pdf", "323 KB"],
-["پاکستان کا آئین", "پاکستان کا آئیںن.pdf", "2.9 MB"],
-["کیا ووٹ مقدس امانت ہے؟", "کیا ووٹ مقدس امانت ہے؟.pdf", "1.4 MB"],
-["یہودی فتنوں سے بچنے کا چشتی نسخہ", "یہودی فتنوں سے بچنے کا چشتی نسخہ۔.pdf", "1.9 MB"]
-];
+const METADATA_URL =
+    "https://archive.org/metadata/" + IDENTIFIER;
 
-const listEl = document.getElementById("booksList");
-const countEl = document.getElementById("booksCount");
-const searchInput = document.getElementById("searchInput");
-const statusEl = document.getElementById("statusMessage");
+const DOWNLOAD_BASE =
+    "https://archive.org/download/" + IDENTIFIER + "/";
 
-let archiveFiles = [];
-let metadataReady = false;
+const STREAM_BASE =
+    "https://archive.org/stream/" + IDENTIFIER + "/";
 
-function normalizeName(name){
-  return String(name)
-    .normalize("NFC")
-    .toLowerCase()
-    .replace(/\.pdf$/i,"")
-    .replace(/[\s\u00a0\u200e\u200f\u202a-\u202e]+/g,"")
-    .replace(/[.,،۔:;_()\-+؟!?'"“”‘’]/g,"");
-}
+let allBooks = [];
 
-async function loadArchiveFiles(){
-  try{
-    const response = await fetch(METADATA_URL);
+function makeBookCard(book, index) {
+    const card = document.createElement("div");
+    card.className = "book";
 
-    if(!response.ok){
-      throw new Error("Metadata request failed");
-    }
-
-    const data = await response.json();
-
-    if(!data.files || !Array.isArray(data.files)){
-      throw new Error("File list unavailable");
-    }
-
-    archiveFiles = data.files
-      .filter(item => item.name && /\.pdf$/i.test(item.name))
-      .map(item => item.name);
-
-    metadataReady = true;
-
-    statusEl.textContent =
-      "Archive.org سے " + archiveFiles.length +
-      " اصل PDF فائلیں حاصل ہوگئیں۔";
-
-  }catch(error){
-    metadataReady = false;
-    statusEl.textContent =
-      "اصل فائلوں کی فہرست حاصل نہیں ہوسکی۔ براہ راست نام سے لنک کھولا جائے گا۔";
-  }
-
-  renderBooks();
-}
-
-function findActualFile(file){
-  if(!metadataReady) return file;
-
-  const exact = archiveFiles.find(
-    name => name === file
-  );
-
-  if(exact) return exact;
-
-  const normalized = normalizeName(file);
-
-  const matches = archiveFiles.filter(
-    name => normalizeName(name) === normalized
-  );
-
-  if(matches.length === 1){
-    return matches[0];
-  }
-
-  return null;
-}
-
-function renderBooks(){
-  const q = searchInput.value.trim().toLowerCase();
-
-  const filtered = BOOKS.filter(book =>
-    book[0].toLowerCase().includes(q)
-  );
-
-  listEl.innerHTML = "";
-  countEl.textContent = "کل کتب: " + filtered.length;
-
-  filtered.forEach((book,i) => {
-    const title = book[0];
-    const file = book[1];
-
-    const actualFile = findActualFile(file);
-
-    const row = document.createElement("div");
-    row.className = "book-strip";
-
-    const info = document.createElement("div");
-    info.className = "book-info";
+    const title = document.createElement("div");
+    title.className = "book-title";
 
     const number = document.createElement("span");
-    number.className = "book-num";
-    number.textContent = (i+1) + ".";
+    number.className = "number";
+    number.textContent = (index + 1) + ".";
 
-    const heading = document.createElement("h3");
-    heading.className = "book-title";
-    heading.textContent = title;
+    const name = document.createElement("span");
+    name.textContent = book.name;
 
-    info.appendChild(number);
-    info.appendChild(heading);
+    title.appendChild(number);
+    title.appendChild(name);
 
     const actions = document.createElement("div");
-    actions.className = "book-actions";
+    actions.className = "actions";
 
-    if(actualFile){
-      const download = document.createElement("a");
-      download.className = "dl-btn";
-      download.textContent = "ڈاؤن لوڈ";
-      download.href = BASE_URL +
-        encodeURIComponent(actualFile);
-      download.target = "_blank";
-      download.rel = "noopener";
-      actions.appendChild(download);
-    }else{
-      const unavailable = document.createElement("span");
-      unavailable.className = "alt-btn";
-      unavailable.textContent =
-        metadataReady ? "فائل نہیں ملی" : "ڈاؤن لوڈ";
-      
-      if(!metadataReady){
-        const download = document.createElement("a");
-        download.className = "dl-btn";
-        download.textContent = "ڈاؤن لوڈ";
-        download.href = BASE_URL + encodeURIComponent(file);
-        download.target = "_blank";
-        download.rel = "noopener";
-        actions.appendChild(download);
-      }else{
-        actions.appendChild(unavailable);
-      }
-    }
+    const read = document.createElement("a");
+    read.className = "read";
+    read.href = "#";
+    read.textContent = "کتاب پڑھیں";
+    read.addEventListener("click", function(event) {
+        event.preventDefault();
+        openReader(book.name);
+    });
 
-    const details = document.createElement("a");
-    details.className = "alt-btn";
-    details.textContent = "صفحہ";
-    details.href = DETAILS_URL;
-    details.target = "_blank";
-    details.rel = "noopener";
+    const download = document.createElement("a");
+    download.className = "download";
+    download.textContent = "ڈاؤن لوڈ";
+    download.href = DOWNLOAD_BASE + encodeURIComponent(book.name);
+    download.target = "_blank";
+    download.rel = "noopener";
 
-    actions.appendChild(details);
+    actions.appendChild(read);
+    actions.appendChild(download);
 
-    row.appendChild(info);
-    row.appendChild(actions);
+    card.appendChild(title);
+    card.appendChild(actions);
 
-    listEl.appendChild(row);
-  });
+    return card;
 }
 
-searchInput.addEventListener("input",renderBooks);
+function showBooks(list) {
+    const container = document.getElementById("books");
+    container.replaceChildren();
 
-renderBooks();
-loadArchiveFiles();
+    list.forEach(function(book) {
+        const originalIndex = allBooks.indexOf(book);
+        container.appendChild(makeBookCard(book, originalIndex));
+    });
+
+    document.getElementById("counter").textContent =
+        "کل کتابیں: " + allBooks.length +
+        " | دکھائی گئی کتابیں: " + list.length;
+
+    if (list.length === 0) {
+        container.innerHTML =
+            '<div class="status">اس نام سے کوئی کتاب نہیں ملی۔</div>';
+    }
+}
+
+function searchBooks() {
+    const query = document.getElementById("search").value
+        .trim()
+        .toLowerCase();
+
+    const filtered = allBooks.filter(function(book) {
+        return book.name.toLowerCase().includes(query);
+    });
+
+    showBooks(filtered);
+}
+
+function openReader(filename) {
+    const reader = document.getElementById("reader");
+    const frame = document.getElementById("pdfFrame");
+
+    document.getElementById("readerTitle").textContent = filename;
+
+    frame.src = STREAM_BASE + encodeURIComponent(filename);
+
+    reader.style.display = "block";
+    document.body.style.overflow = "hidden";
+}
+
+function closeReader() {
+    document.getElementById("reader").style.display = "none";
+    document.getElementById("pdfFrame").src = "about:blank";
+    document.body.style.overflow = "auto";
+}
+
+async function loadBooks() {
+    const container = document.getElementById("books");
+
+    try {
+        const response = await fetch(METADATA_URL);
+
+        if (!response.ok) {
+            throw new Error("فہرست حاصل نہیں ہو سکی");
+        }
+
+        const data = await response.json();
+
+        allBooks = data.files
+            .filter(function(file) {
+                return file.name &&
+                    file.name.toLowerCase().endsWith(".pdf");
+            })
+            .map(function(file) {
+                return { name: file.name };
+            });
+
+        allBooks.sort(function(a, b) {
+            return a.name.localeCompare(b.name, "ur");
+        });
+
+        if (allBooks.length === 0) {
+            throw new Error("PDF فائلیں نہیں ملیں");
+        }
+
+        showBooks(allBooks);
+
+    } catch (error) {
+        container.innerHTML =
+            '<div class="status">' +
+            'کتابوں کی فہرست لوڈ نہیں ہو سکی۔' +
+            '<br>براہِ کرم انٹرنیٹ کنکشن چیک کرکے صفحہ دوبارہ کھولیں۔' +
+            '<br><br><a href="https://archive.org/details/' +
+            IDENTIFIER +
+            '" target="_blank">اصل کتابوں کا صفحہ کھولیں</a>' +
+            '</div>';
+
+        document.getElementById("counter").textContent =
+            "فہرست حاصل کرنے میں مسئلہ پیش آیا۔";
+    }
+}
+
+loadBooks();
 </script>
 
 </body>
