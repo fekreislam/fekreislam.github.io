@@ -252,7 +252,7 @@ footer{
 <footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>
 
 <script>
-const ITEM_PAGE = "https://archive.org/details/vid-20240610-wa-0020";
+const ARCHIVE_LINK = "https://archive.org/details/vid-20240610-wa-0020";
 
 const BOOKS = [
   { title: "قراردادِ مقاصد پر تبصرہ", size: "14.3 MB", cover: "" },
@@ -348,7 +348,7 @@ function renderBooks(list) {
         <div class="book-size">فائل سائز: ${book.size}</div>
       </div>
       <div class="book-actions">
-        <a href="${ITEM_PAGE}" target="_blank" rel="noopener" class="btn">مطالعہ / ڈاؤن لوڈ</a>
+        <a href="${ARCHIVE_LINK}" target="_blank" rel="noopener" class="btn">مطالعہ / ڈاؤن لوڈ</a>
       </div>
     `;
     grid.appendChild(card);
