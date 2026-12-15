@@ -29,7 +29,7 @@
 
 <style>
 *{box-sizing:border-box}
-body,button,a,h1,h2,h3,p,div,span{
+body,button,a,h1,h2,h3,p,div,span,input{
   font-family:'Noto Nastaliq Urdu',serif;
 }
 body{
@@ -153,7 +153,7 @@ main{
   text-shadow:0 2px 5px #170226;
   transition:transform .3s ease,filter .3s ease;
 }
-.main-card::before,.reference-item::before{
+.main-card::before,.reference-item::before,.book-item::before{
   content:"";
   position:absolute;
   z-index:-2;
@@ -279,36 +279,95 @@ main{
   overflow-wrap:anywhere;
   text-shadow:0 2px 5px #25001d;
 }
-#references-section{background:#fff4d9;padding:18px 12px;border-radius:30px;margin:15px 0}
+#references-section,#books-section{background:#fff4d9;padding:18px 12px;border-radius:30px;margin:15px 0}
 #references-section .scholar-card{border-radius:36px;border:2px solid #d8b653}
-#references-section .reference-item{
+#references-section .reference-item,.book-item{
   position:relative;
   isolation:isolate;
   overflow:hidden;
   border:2px solid #d8b653;
-  border-radius:36px;
+  border-radius:32px;
   background:#53083f;
-  padding:22px 18px;
+  padding:20px 16px;
+  color:#fff;
   transition:transform .3s ease,filter .3s ease;
 }
-#references-section .reference-item::after{
+#references-section .reference-item::after,.book-item::after{
   content:"";
   position:absolute;
   z-index:-1;
-  inset:6px;
-  border-radius:29px;
-  background-color:#53083f;
-  background-image:url('./naqsha-patti.png');
-  background-size:100% 100%;
-  background-position:center;
-  background-repeat:no-repeat;
+  inset:5px;
+  border-radius:27px;
+  background:linear-gradient(145deg,#27073d,#4d0e72,#220434);
 }
-#references-section .reference-item:hover{
+#references-section .reference-item:hover,.book-item:hover{
   transform:translateY(-3px);
-  filter:brightness(1.16);
+  filter:brightness(1.12);
 }
 .reference-item h3{margin:0 0 12px}
 .reference-item .btn{margin-top:8px}
+
+/* کتب سیکشن کی ترتیب */
+.book-search{
+  width:min(100%,460px);
+  padding:9px 16px;
+  margin:10px auto 6px;
+  border:2px solid #d8b653;
+  border-radius:16px;
+  background:#fff;
+  color:#2b1846;
+  font-size:14px;
+  outline:none;
+  text-align:center;
+}
+.books-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;
+  margin-top:16px;
+}
+.book-cover{
+  width:72px;
+  height:92px;
+  margin:0 auto 8px;
+  border-radius:12px;
+  border:2px solid #f5b82e;
+  background:linear-gradient(145deg,#3b0a59,#1a0329);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 12px #0006;
+  overflow:hidden;
+}
+.book-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.book-item h3{
+  color:#ffe49b;
+  font-size:16px;
+  margin:4px 0 4px;
+  line-height:2;
+}
+.book-meta{
+  font-size:12px;
+  color:#f3e8ff;
+  margin-bottom:10px;
+}
+.book-actions{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.btn-outline{
+  background:transparent;
+  color:#ffe49b;
+  border:1.5px solid #f5b82e;
+}
+
 .site-signature{
   margin:25px auto 0;
   padding:18px 10px;
@@ -372,18 +431,6 @@ footer{
 <div class="icon">🎥</div><h2>ویڈیو بیانات</h2>
 <p>علماء کرام و مشائخ عظام کے خطابات</p><span class="btn">ویڈیو گیلری کھولیں</span>
 </a>
-<div class="section-card" style="direction: rtl; text-align: center; font-family: 'Noto Nastaliq Urdu', serif; background: radial-gradient(circle at top, #5a2299, #250b47); color: #ffffff; border-radius: 22px; padding: 22px 18px; margin: 16px auto; max-width: 520px; box-shadow: 0 0 0 3px #f5b82e, 0 8px 22px rgba(0, 0, 0, 0.35); line-height: 2;">
-  <div style="font-size: 2rem; margin-bottom: 4px;">📚</div>
-  <h3 style="margin: 0; font-size: 1.45rem; font-weight: 700; color: #ffffff;">
-    نایاب علمی و فکری کتب کا مجموعہ
-  </h3>
-  <p style="margin: 4px 0 14px; font-size: 0.92rem; color: #f3e8ff;">
-    عقائد، صحابہ کرامؓ، فتنوں کے رد اور تحقیقی مضامین کی PDF کتب
-  </p>
-  <a href="https://archive.org/details/vid-20240610-wa-0020" target="_blank" rel="noopener" style="display: inline-block; background: linear-gradient(180deg, #f7d060, #d49b1a); color: #1a1205; text-decoration: none; font-weight: 700; font-size: 1rem; padding: 6px 28px; border-radius: 16px; border: 1.5px solid #fff2b2; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);">
-    کتب کھولیں
-  </a>
-</div>
 
 <a href="audio-library.html" class="main-card">
 <div class="icon">🎧</div>
@@ -411,6 +458,13 @@ footer{
 <span class="btn">کلام و اشعار کھولیں</span>
 </a>
 
+<a href="#books-section" class="main-card" onclick="showBooksSection(); return false;">
+<div class="icon">📖</div>
+<h2>نایاب علمی و فکری کتب کا مجموعہ</h2>
+<p>عقائد، صحابہ کرامؓ، فتنوں کے رد اور تحقیقی مضامین کی PDF کتب</p>
+<span class="btn">کتب کھولیں</span>
+</a>
+
 </section>
 
 <section id="video-section" class="hidden">
@@ -432,6 +486,16 @@ footer{
 <a class="scholar-card reference-item" href="rawafiz.html"><h3>ردِ روافض</h3><span class="btn">ویڈیو حوالہ دیکھیں</span></a>
 </div>
 </section>
+
+<section id="books-section" class="hidden">
+<div class="section-header">
+  <button class="back-btn" onclick="showHomeAndBooks()">واپس مرکزی صفحہ</button>
+  <h2>نایاب علمی و فکری کتب کا مجموعہ</h2>
+  <input type="text" id="book-search-input" class="book-search" placeholder="کتاب کا عنوان لکھ کر تلاش کریں...">
+  <div id="books-count" style="font-size:13px;color:#5a4630;margin-top:4px;"></div>
+</div>
+<div id="books-list" class="books-grid"></div>
+</section>
 </main>
 
 <div class="site-signature">
@@ -441,5 +505,130 @@ footer{
 
 <footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>
 <script src="app.js"></script>
+<script>
+const BOOKS_BASE = "https://archive.org/download/vid-20240610-wa-0020/";
+const RARE_BOOKS = [
+  { title: "قراردادِ مقاصد پر تبصرہ", file: "قراردادِ مقاصد پر تبصرہ.pdf", size: "14.3 MB" },
+  { title: "ہر صحابیِ نبیﷺ جنتی", file: "ہر صحابیِ نبیﷺ جنتی جنتی .pdf", size: "15.2 MB" },
+  { title: "Al-Qaul Al-Sadeed Fi Ilm-ul-Tajweed", file: "Al-Qaul Al-Sadeed Fi Ilm-ul-Tajweed (Jadeed-Audition).pdf", size: "8.2 MB" },
+  { title: "Arbaeen E Shiddat", file: "Arbaeen E Shiddat.pdf", size: "16.0 MB" },
+  { title: "آرمی اور جمہوریت (انگریزی کتاب)", file: "آرمی اور جمہوریت . انگریزی کتاب .pdf", size: "2.2 MB" },
+  { title: "ابلیس کا فرمان + جمہوریت (جواہر اقبال 2)", file: "ابلیس کا فرمان + جمہوریت جواہر اقبال 2.pdf", size: "738 KB" },
+  { title: "ابلیس کی مجلس شوریٰ", file: "ابلیس کی مجلس شوری.pdf", size: "513 KB" },
+  { title: "اسلاف کی سیاست و جمہوریت", file: "اسلاف کی سیاست . جمہوریت . .pdf", size: "2.8 MB" },
+  { title: "اسلام اور جمہوریت", file: "اسلام اور جمہوریت.pdf", size: "2.3 MB" },
+  { title: "اسلام اور چاند کا سفر (شریف الحق امجدی)", file: "اسلام اور چاند کا سفر (شریف الحق امجدی).pdf", size: "20.9 MB" },
+  { title: "اسلام جمہوریت اور پاکستان", file: "اسلام جمہوریت اور پاکستان.pdf", size: "2.4 MB" },
+  { title: "اصول تکفیر — نظامِ جمہوریت", file: "اصول تکفیر نظامِ جمہوریت کو چلانے داٸر اسلام سے خارج ہیں.pdf", size: "188 KB" },
+  { title: "اقبال اور جمہوریت", file: "اقبال اور جمہوریت.pdf", size: "985 KB" },
+  { title: "الیکشن کی شرعی حیثیت", file: "الیکشن کی شرعی حیثیت.pdf", size: "217 KB" },
+  { title: "انتخابات سے دور رہیں اور ایمان بچائیں", file: "انتخابات سے دور رہیں۔ اور ایمان بچائیں.pdf", size: "1.1 MB" },
+  { title: "انکشاف یہود نصاریٰ کی نصاب تعلیم میں زہریلی سازش", file: "انکشاف یہود نصاریٰ کی نصاب تعلیم میں زہریلی سازش.pdf", size: "37.0 MB" },
+  { title: "اٹھا کر پھینک دو باہر گلی میں (جواہر اقبال)", file: "اٹھا کر پھینک دو باہر گلی میں -- جواہر اقبال.pdf", size: "209 KB" },
+  { title: "اپنی جمہوریت یہ تو دنیا نہ آخرت", file: "اپنی جمہوریت یہ تو دنیا نہ آخرت.pdf", size: "1.3 MB" },
+  { title: "اکیسویں صدی میں جمہوری نظام", file: "اکیسویں صدی میں جمہوری نظام .pdf", size: "2.5 MB" },
+  { title: "ایک مخفی حقیقت دوسری صدی سے چودھویں صدی تک", file: "ایک مخفی حقیقت دوسری صدی سے چودھویں صدی تک کی 20 حوالہ جات کے ساتھ.pdf", size: "16.0 MB" },
+  { title: "بیعت یزید سے انکار کا سبب", file: "بیعت یزید سے انکار کا سبب .pdf", size: "29.8 MB" },
+  { title: "بیعت یزید سے انکار کا سبب (طبع دوم)", file: "بیعت یزید سے انکار کا سبب طبع دوم.pdf", size: "38.1 MB" },
+  { title: "تعلیم کے تیزاب میں ڈال اس کی خودی کو", file: "تعلیم کے تیزاب میں ڈال اس کی خودی کو ۔۔۔ .pdf", size: "50.7 MB" },
+  { title: "توحید (جواہر اقبال 2)", file: "توحید جواہر اقبال 2.pdf", size: "614 KB" },
+  { title: "تیری حریف ہے یا رب سیاست افرنگ (جواہر اقبال 2)", file: "تیری حریف ہے یا رب سیاست افرنگ جواہر اقبال 2.pdf", size: "593 KB" },
+  { title: "جدید ذرائع ابلاغ سے رویت ہلال (حضور تاج الشریعہ)", file: "جدید ذرائع ابلاغ سے رویت ہلال کے ثبوت کی شرعی حیثیت - حضور تاج الشریعہ.pdf", size: "5.2 MB" },
+  { title: "جلسوں میں عورتوں کی شرکت کی حوصلہ افزائی", file: "جلسوں میں عورتوں کی شرکت کی حوصلہ افزائی.pdf", size: "492 KB" },
+  { title: "جمہوریت ایک دین جدید ہے", file: "جمھوریت ایک دین جدید ہے۔.pdf", size: "687 KB" },
+  { title: "جمہور کے ابلیس (جواہر اقبال 2)", file: "جمہور کے ابلیس جواہر اقبال 2.pdf", size: "585 KB" },
+  { title: "جمہوریت مسلمانوں کے فکری قاتل (عامر خاں رضوی)", file: "جمہوریت . مسلمانوں کے فکری قاتل . عامر خاں رضوی .pdf", size: "1.4 MB" },
+  { title: "جمہوریت ایک سراب (دختر جنرل حمید گل)", file: "جمہوریت ایک سراب . دُختر جنرل حمید گل .pdf", size: "51 KB" },
+  { title: "جمہوریت ایک پر فریب طاغوتی نظام", file: "جمہوریت ایک پر فریب طاغوتی نظام.pdf", size: "1.7 MB" },
+  { title: "جمہوریت پر تلوار", file: "جمہوریت پر تلوار.pdf", size: "1.9 MB" },
+  { title: "جمہوریت", file: "جمہوریت.pdf", size: "1.1 MB" },
+  { title: "حقیقت جمہوریت", file: "حقیقت جمھوریت.pdf", size: "1.2 MB" },
+  { title: "حیا اور اس کے تقاضے", file: "حيا اور اس كے تقاضے.pdf", size: "849 KB" },
+  { title: "خالص اسلامی حکومت ایک لمحے کے لیے (لارڈ کرومر)", file: "خالص اسلامی حکومت ایک لمحے کے لیے لارڈ کرومر.pdf", size: "567 KB" },
+  { title: "خطبات شیر ربانی", file: "خطبات شیر ربانی.pdf", size: "5.8 MB" },
+  { title: "خلفائے اسلام پر تہمت کی حقیقت", file: "خلفائے اسلام پر تہمت کی حقیقت .pdf", size: "22.0 MB" },
+  { title: "خواتین کو ٹکٹ نہ دینے والی جماعتیں (1)", file: "خواتین کو ٹکٹ نہ دینے والی جماعتیں الیکشن نہیں لڑ سکیں گی (1).pdf", size: "185 KB" },
+  { title: "خواتین کو ٹکٹ نہ دینے والی جماعتیں", file: "خواتین کو ٹکٹ نہ دینے والی جماعتیں الیکشن نہیں لڑ سکیں گی.pdf", size: "258 KB" },
+  { title: "سکول کی کتاب میں بدترین کفریہ کلمات", file: "سکول کی کتاب میں بدترین کفریہ کلمات ۔.pdf", size: "2.7 MB" },
+  { title: "سکولوں کالجوں کی تباہ کاریاں", file: "سکولوں کالجوں کی تباہ کاریاں .pdf", size: "27.7 MB" },
+  { title: "سکولوں کے متعلق فتوے (فتاویٰ فقیہ ملت)", file: "سکولوں کے متعلق فتوے (فتاوی فقیہ ملت).pdf", size: "158 KB" },
+  { title: "سیکولرازم کے فتنے", file: "سیکولرازم کے فتنے.pdf", size: "1.6 MB" },
+  { title: "سیکولرزم ایک تعارف", file: "سیکولرزم ایک تعارف.pdf", size: "3.9 MB" },
+  { title: "شطرنج 01", file: "شطرنج 01.pdf", size: "69.3 MB" },
+  { title: "طرق اثبات الہلال", file: "طرق اثبات الہلال یعنی ہلال ثابت ہونے کا طریقہ 10.7-Asbaat-e-Chand-K-Tariqy.pdf", size: "1.1 MB" },
+  { title: "طلاق ثلاثہ اور اجماع سلف", file: "طلاق ثلاثہ اور اجماع سلف.pdf", size: "21.2 MB" },
+  { title: "علامہ محمد اقبالؒ اور جمہوریت", file: "علامہ محمد اقبال رحمتہ اللہ علیہ اور جمہوریت.pdf", size: "260 KB" },
+  { title: "لا دین سیاست (جواہر اقبال 2)", file: "لا دین سیاست جواہر اقبال 2.pdf", size: "593 KB" },
+  { title: "لیگ والوں نے بنایا ہے (کلیات باقیات شعر اقبال 2)", file: "لیگ والوں نے بنایا ہے ...کلیات باقیات شعر اقبال 2.pdf", size: "352 KB" },
+  { title: "مثنوی جلال الدین رومی مترجم", file: "مثنوی جلال الدین رومی مترجم.pdf", size: "8.2 MB" },
+  { title: "مسئلہ سیاہ خضاب", file: "مسئلہ سیاہ خضاب ۔.pdf", size: "27.5 MB" },
+  { title: "مسئلہ یزید میں فقیر چشتی کا آخری مؤقف", file: "مسئلہ یزید میں فقیر چشتی کا آخری مؤقف.pdf", size: "20.5 MB" },
+  { title: "مغربی جمہوریت اور اسلامی ریاست کا فرق (غلام رسول سعیدی)", file: "مغربی جمہوریت اور اسلامی ریاست کا فرق غلام رسول سعیدی.pdf", size: "126 KB" },
+  { title: "مغربی استعمار نو اور اس کے اسلام مخالف حربے", file: "مغربی_استعمار_نَو_اور_اس_کے_اسلام_مخالف_حربے.pdf", size: "552 KB" },
+  { title: "مفتی احمد یار نعیمی (جمہوریت فتویٰ)", file: "مفتی احمد یار نعیمی (جمہوریت فتوی).pdf", size: "1.0 MB" },
+  { title: "مفتی برادران اور دین جمہوریت", file: "مفتی برادران اور دین جمہوریت.pdf", size: "643 KB" },
+  { title: "مقالہ مسئلہ خطاء از امام الغیرت", file: "مقالہ مسئلہ خطاء از امام الغیرت .pdf", size: "11.3 MB" },
+  { title: "منشور تحریک لبیک یارسول اللہ پاکستان-1", file: "منشور تحریک لبیک یارسول اللہ پاکستان-1.pdf", size: "417 KB" },
+  { title: "موجودہ حالات میں اسلام کا مستقبل", file: "موجودہ حالات میں اسلام کا مستقبل.pdf", size: "2.2 MB" },
+  { title: "نظام اسلامی سے جمہوریت کا ٹکراؤ", file: "نظام اسلامی سے جمہوریت کا ٹکراؤ .pdf", size: "4.0 MB" },
+  { title: "نظام جمہوریت قرآن و سنت کی روشنی میں", file: "نظام جمہوریت قرآن و سنت کی روشنی میں.pdf", size: "442 KB" },
+  { title: "ووٹ ووٹر اور ووٹ کی شرعی حیثیت", file: "ووٹ ووٹر اور ووٹ کی شرعی حیثیت کتاب کے خصوصی نکات .pdf", size: "1.5 MB" },
+  { title: "ووٹوں کے ذریعے سے قیامت تک اسلام نافذ نہیں ہو سکتا", file: "ووٹوں کے ذریعے سے قیامت تک اسلام نافذ نہیں ہو سکتا.pdf", size: "323 KB" },
+  { title: "پاکستان کا آئین", file: "پاکستان کا آئیںن.pdf", size: "2.9 MB" },
+  { title: "کیا ووٹ مقدس امانت ہے؟", file: "کیا ووٹ مقدس امانت ہے؟.pdf", size: "1.4 MB" },
+  { title: "یہودی فتنوں سے بچنے کا چشتی نسخہ", file: "یہودی فتنوں سے بچنے کا چشتی نسخہ۔.pdf", size: "1.9 MB" }
+];
+
+function renderRareBooks(list) {
+  const container = document.getElementById("books-list");
+  const countEl = document.getElementById("books-count");
+  if (!container) return;
+  container.innerHTML = "";
+  countEl.textContent = "کل کتب: " + list.length;
+
+  list.forEach((book, idx) => {
+    const pdfUrl = BOOKS_BASE + encodeURIComponent(book.file);
+    const card = document.createElement("div");
+    card.className = "book-item";
+    card.innerHTML = `
+      <div class="book-cover">
+        <img src="./fekre-islam.png" alt="${book.title}">
+      </div>
+      <h3>${book.title}</h3>
+      <div class="book-meta">کتاب نمبر ${idx + 1} • سائز: ${book.size}</div>
+      <div class="book-actions">
+        <a href="${pdfUrl}" target="_blank" rel="noopener" class="btn">آن لائن پڑھیں</a>
+        <a href="${pdfUrl}" download class="btn btn-outline">ڈاؤن لوڈ</a>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function showBooksSection() {
+  document.getElementById("home-section").classList.add("hidden");
+  document.getElementById("video-section").classList.add("hidden");
+  document.getElementById("scholar-videos-section").classList.add("hidden");
+  document.getElementById("references-section").classList.add("hidden");
+  document.getElementById("books-section").classList.remove("hidden");
+  renderRareBooks(RARE_BOOKS);
+  window.scrollTo({ top: document.getElementById("books-section").offsetTop - 10, behavior: "smooth" });
+}
+
+function showHomeAndBooks() {
+  document.getElementById("books-section").classList.add("hidden");
+  if (typeof showHome === "function") {
+    showHome();
+  } else {
+    document.getElementById("home-section").classList.remove("hidden");
+  }
+}
+
+document.getElementById("book-search-input").addEventListener("input", function () {
+  const q = this.value.trim().toLowerCase();
+  const filtered = RARE_BOOKS.filter(b => b.title.toLowerCase().includes(q) || b.file.toLowerCase().includes(q));
+  renderRareBooks(filtered);
+});
+</script>
 </body>
 </html>
