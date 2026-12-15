@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -7,44 +8,186 @@
 <meta name="description" content="عقائد، صحابہ کرامؓ، فتنوں کے رد اور تحقیقی مضامین پر مشتمل PDF کتب کا مجموعہ">
 <link rel="icon" type="image/png" href="./fekre-islam.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}body,button,a,h1,h2,h3,p,div,span,input{font-family:'Noto Nastaliq Urdu',serif}
+*{box-sizing:border-box}
+body,button,a,h1,h2,h3,p,div,span,input{font-family:'Noto Nastaliq Urdu',serif}
 body{margin:0;direction:rtl;text-align:center;color:#3d3024;background:#fff4d9;line-height:1.9}
 .site-header{color:white;padding:17px 12px 19px;background:linear-gradient(140deg,#31051f,#650b43,#31051f);border-bottom:4px solid #e8b94e;box-shadow:0 4px 16px #0008}
-.site-name{color:#ffdf91;font-size:22px;margin:2px 0}.tagline{font-size:13.5px;margin:0}
-main{max-width:920px;margin:auto;padding:15px 10px 30px}.top-controls{display:flex;flex-direction:column;align-items:center;gap:7px;margin-bottom:13px}
+.site-name{color:#ffdf91;font-size:22px;margin:2px 0}
+.tagline{font-size:13.5px;margin:0}
+main{max-width:920px;margin:auto;padding:15px 10px 30px}
+.top-controls{display:flex;flex-direction:column;align-items:center;gap:7px;margin-bottom:13px}
 .back-btn{display:inline-block;padding:6px 18px;color:#381329;background:linear-gradient(135deg,#fff0b1,#d9a638);border:1px solid #fff0b1;border-radius:13px;text-decoration:none;font-size:13px;font-weight:bold}
-.page-title{color:#53083f;font-size:20px;margin:2px 0}.search-input{width:min(100%,440px);padding:7px 14px;border:2px solid #d8b653;border-radius:14px;background:#fff;color:#2b1846;font-size:13.5px;outline:none;text-align:center}
-.books-count{font-size:12.5px;color:#5a4630;font-weight:bold}.books-list{display:grid;grid-template-columns:1fr;gap:10px;max-width:720px;margin:8px auto 0}
-.book-strip{position:relative;isolation:isolate;overflow:hidden;border:2px solid #d8b653;border-radius:20px;background:#240638;padding:10px 14px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;box-shadow:0 5px 14px #0004}
-.book-strip:before{content:"";position:absolute;z-index:-2;width:240%;height:240%;top:-70%;left:-70%;background:conic-gradient(transparent,#fff176,#ff9800,transparent,#ff4081,#b388ff,transparent,#40c4ff,#00e5ff,transparent,#69f0ae,#eeff41,transparent,#ffd740,#ff5252,transparent,#ea80fc,#64ffda,transparent);animation:colorLight 6s linear infinite}
-.book-strip:after{content:"";position:absolute;z-index:-1;inset:3.5px;border-radius:16.5px;background:linear-gradient(145deg,#27073d,#4d0e72,#220434)}
-@keyframes colorLight{to{transform:rotate(360deg)}}
-.book-info{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0;text-align:right}.book-num{font-size:12px;color:#ffdf83;white-space:nowrap;line-height:1.8}
-.book-title{color:#ffe49b;font-size:14.5px;margin:0;line-height:1.85;word-break:break-word}.book-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.page-title{color:#53083f;font-size:20px;margin:2px 0}
+.search-input{width:min(100%,440px);padding:7px 14px;border:2px solid #d8b653;border-radius:14px;background:#fff;color:#2b1846;font-size:13.5px;outline:none;text-align:center}
+.books-count{font-size:12.5px;color:#5a4630;font-weight:bold}
+.books-list{display:grid;grid-template-columns:1fr;gap:10px;max-width:720px;margin:8px auto 0}
+
+/* کتابوں کا سادہ جامنی ڈیزائن */
+.book-strip{
+ position:relative;
+ overflow:hidden;
+ border:2px solid #d8b653;
+ border-radius:20px;
+ background:linear-gradient(145deg,#27073d,#4d0e72,#220434);
+ padding:10px 14px;
+ color:#fff;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ min-height:54px;
+ box-shadow:0 5px 14px #0004
+}
+.book-info{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:0;text-align:right}
+.book-num{font-size:12px;color:#ffdf83;white-space:nowrap;line-height:1.8}
+.book-title{color:#ffe49b;font-size:14.5px;margin:0;line-height:1.85;word-break:break-word}
+.book-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .dl-btn,.read-btn{display:inline-block;padding:4px 10px;border-radius:11px;font-size:11.5px;font-weight:bold;text-decoration:none;line-height:1.8;white-space:nowrap;cursor:pointer}
-.dl-btn{color:#381329;background:linear-gradient(135deg,#fff0b1,#d9a638);border:1px solid #fff0b1}.read-btn{color:#ffe49b;background:transparent;border:1.2px solid #f5b82e}
-.read-btn:disabled{opacity:.45;cursor:not-allowed}.site-signature{margin:22px auto 0;padding:15px 10px;border-top:1px solid #d5ad54;background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);color:#ffe2a0;line-height:2.3}
-.dua-line{font-size:15px;color:#f5d99b}.owner-name{font-size:20px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
+.dl-btn{color:#381329;background:linear-gradient(135deg,#fff0b1,#d9a638);border:1px solid #fff0b1}
+.read-btn{color:#ffe49b;background:transparent;border:1.2px solid #f5b82e}
+.read-btn:disabled{opacity:.45;cursor:not-allowed}
+
+.site-signature{margin:22px auto 0;padding:15px 10px;border-top:1px solid #d5ad54;background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);color:#ffe2a0;line-height:2.3}
+.dua-line{font-size:15px;color:#f5d99b}
+.owner-name{font-size:20px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
 footer{padding:15px 10px;background:#fff4d9;color:#5a4630;line-height:2.1;border-top:2px solid #c5a45a;font-size:13px}
-@media(max-width:480px){.book-strip{padding:9px 10px;gap:6px}.book-title{font-size:13.5px}.dl-btn,.read-btn{padding:3px 8px;font-size:10.5px}}
-@media(prefers-reduced-motion:reduce){.book-strip:before{animation:none}}
+
+/* PDF ریڈر */
+.reader-modal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:#170d19;
+ padding:10px;
+ overflow:auto
+}
+.reader-modal.active{display:flex;flex-direction:column}
+.reader-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+ background:#31051f;
+ color:#ffe2a0;
+ padding:9px;
+ border:1px solid #d8b653;
+ border-radius:12px
+}
+.reader-title{font-size:14px;margin:0;flex:1}
+.reader-controls{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.reader-controls button,.reader-controls a{
+ background:linear-gradient(135deg,#fff0b1,#d9a638);
+ color:#381329;
+ border:1px solid #fff0b1;
+ border-radius:8px;
+ padding:5px 10px;
+ font-size:12px;
+ text-decoration:none;
+ cursor:pointer
+}
+.reader-controls button:disabled{opacity:.4}
+#pageInfo{color:#fff;font-size:12px;min-width:75px}
+#pdfStatus{color:#ffe49b;font-size:13px;padding:12px}
+.pdf-area{
+ flex:1;
+ min-height:65vh;
+ overflow:auto;
+ margin-top:10px;
+ background:#555;
+ border-radius:10px;
+ padding:12px;
+ text-align:center
+}
+#pdfCanvas{
+ background:white;
+ max-width:100%;
+ height:auto;
+ box-shadow:0 2px 12px #0008
+}
+.reader-fallback{
+ display:none;
+ color:#fff;
+ padding:20px;
+ line-height:2.2
+}
+.reader-fallback a{color:#ffe49b;text-decoration:underline}
+.close-reader{
+ background:#a91d36!important;
+ color:white!important;
+ border-color:#ffb5b5!important
+}
+
+@media(max-width:480px){
+ .book-strip{padding:9px 10px;gap:6px}
+ .book-title{font-size:13.5px}
+ .dl-btn,.read-btn{padding:3px 8px;font-size:10.5px}
+ .reader-modal{padding:5px}
+ .reader-top{padding:7px}
+ .reader-controls button,.reader-controls a{padding:4px 7px;font-size:11px}
+}
 </style>
 </head>
+
 <body>
-<header class="site-header"><div class="site-name">مرکزِ فیضانِ اسلام</div><p class="tagline">قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز</p></header>
-<main><div class="top-controls">
-<a href="index.html" class="back-btn">← واپس مرکزی صفحہ</a>
-<h1 class="page-title">نایاب علمی و فکری کتب کا مجموعہ</h1>
-<input id="searchInput" class="search-input" type="text" placeholder="کتاب کا عنوان لکھ کر تلاش کریں...">
-<div id="booksCount" class="books-count">کتب کی فہرست تیار ہو رہی ہے...</div>
-</div><div id="booksList" class="books-list"></div></main>
-<div class="site-signature"><div class="dua-line">آپ کی دعاؤں کا طلبگار بندہ</div><div class="owner-name">حقیر محمد عدنان چشتی</div></div>
-<footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>
+
+<header class="site-header">
+ <div class="site-name">فکرِ اسلام مرکزِ فیضانِ چشتیہ</div>
+ <p class="tagline">قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز</p>
+</header>
+
+<main>
+ <div class="top-controls">
+  <a href="index.html" class="back-btn">← واپس مرکزی صفحہ</a>
+  <h1 class="page-title">نایاب علمی و فکری کتب کا مجموعہ</h1>
+  <input id="searchInput" class="search-input" type="text" placeholder="کتاب کا عنوان لکھ کر تلاش کریں...">
+  <div id="booksCount" class="books-count">کتب کی فہرست تیار ہو رہی ہے...</div>
+ </div>
+ <div id="booksList" class="books-list"></div>
+</main>
+
+<div class="site-signature">
+ <div class="dua-line">آپ کی دعاؤں کا طلبگار بندہ</div>
+ <div class="owner-name">حقیر محمد عدنان چشتی</div>
+</div>
+
+<footer>
+ <strong>فکرِ اسلام مرکزِ فیضانِ چشتیہ</strong><br>
+ جملہ حقوق محفوظ ہیں © 2026
+</footer>
+
+<!-- PDF ریڈر ونڈو -->
+<div id="readerModal" class="reader-modal">
+ <div class="reader-top">
+  <h3 id="readerTitle" class="reader-title">کتاب کا مطالعہ</h3>
+  <div class="reader-controls">
+   <button id="prevPage">پچھلا صفحہ</button>
+   <span id="pageInfo">صفحہ 1</span>
+   <button id="nextPage">اگلا صفحہ</button>
+   <button id="zoomOut">− زوم</button>
+   <button id="zoomIn">+ زوم</button>
+   <a id="openOriginal" href="#" target="_blank" rel="noopener">اصل PDF</a>
+   <button id="closeReader" class="close-reader">بند کریں ✕</button>
+  </div>
+ </div>
+ <div id="pdfStatus">PDF لوڈ ہو رہی ہے، براہِ کرم انتظار کریں...</div>
+ <div class="pdf-area" id="pdfArea">
+  <canvas id="pdfCanvas"></canvas>
+  <div id="readerFallback" class="reader-fallback"></div>
+ </div>
+</div>
+
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <script>
 const IDENTIFIER="vid-20240610-wa-0020";
 const METADATA_URL="https://archive.org/metadata/"+IDENTIFIER;
 const BASE_URL="https://archive.org/download/"+IDENTIFIER+"/";
+
 const BOOKS=[
 ["قراردادِ مقاصد پر تبصرہ","قراردادِ مقاصد پر تبصرہ.pdf","14.3 MB"],
 ["ہر صحابیِ نبیﷺ جنتی","ہر صحابیِ نبیﷺ جنتی جنتی .pdf","15.2 MB"],
@@ -116,9 +259,25 @@ const BOOKS=[
 ["کیا ووٹ مقدس امانت ہے؟","کیا ووٹ مقدس امانت ہے؟.pdf","1.4 MB"],
 ["یہودی فتنوں سے بچنے کا چشتی نسخہ","یہودی فتنوں سے بچنے کا چشتی نسخہ۔.pdf","1.9 MB"]
 ];
-const listEl=document.getElementById("booksList"),countEl=document.getElementById("booksCount"),searchInput=document.getElementById("searchInput");
-let actualFiles=[],currentBooks=BOOKS.slice(),metadataLoaded=false;
-function normalizeName(v){return String(v||"").normalize("NFKC").toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[يى]/g,"ی").replace(/[ۀة]/g,"ہ").replace(/[ؤ]/g,"و").replace(/[أإآ]/g,"ا").replace(/[ئ]/g,"ی").replace(/ـ/g,"").replace(/[._\-،؛:!؟()[\]{}"'’”“+]/g,"").replace(/\s+/g,"").trim()}
+
+const listEl=document.getElementById("booksList");
+const countEl=document.getElementById("booksCount");
+const searchInput=document.getElementById("searchInput");
+
+let actualFiles=[];
+let currentBooks=BOOKS.slice();
+let metadataLoaded=false;
+
+function normalizeName(v){
+ return String(v||"").normalize("NFKC").toLowerCase()
+ .replace(/[\u064B-\u065F\u0670]/g,"")
+ .replace(/[يى]/g,"ی").replace(/[ۀة]/g,"ہ")
+ .replace(/[ؤ]/g,"و").replace(/[أإآ]/g,"ا")
+ .replace(/[ئ]/g,"ی").replace(/ـ/g,"")
+ .replace(/[._\-،؛:!؟()[\]{}"'’”“+]/g,"")
+ .replace(/\s+/g,"").trim();
+}
+
 function findActualFile(filename){
  const wanted=normalizeName(filename);
  let found=actualFiles.filter(f=>normalizeName(f.name)===wanted);
@@ -127,39 +286,281 @@ function findActualFile(filename){
  found=actualFiles.filter(f=>strip(f.name)===strip(filename));
  return found.length===1?found[0].name:null;
 }
-function fileUrl(filename){return BASE_URL+filename.split("/").map(encodeURIComponent).join("/")}
+
+function fileUrl(filename){
+ return BASE_URL+filename.split("/").map(encodeURIComponent).join("/");
+}
+
 function renderBooks(items){
  listEl.innerHTML="";
  const available=BOOKS.filter(b=>b.actualFile).length;
- countEl.textContent=metadataLoaded?`کل کتب: ${BOOKS.length} | دستیاب PDF: ${available} | دکھائی گئی: ${items.length}`:"کل کتب: "+BOOKS.length+" | اصل PDF فائلوں کے نام حاصل کیے جا رہے ہیں...";
+
+ countEl.textContent=metadataLoaded
+ ?`کل کتب: ${BOOKS.length} | دستیاب PDF: ${available} | دکھائی گئی: ${items.length}`
+ :"کل کتب: "+BOOKS.length+" | اصل PDF فائلوں کے نام حاصل کیے جا رہے ہیں...";
+
  items.forEach(book=>{
-  const row=document.createElement("div");row.className="book-strip";
-  const info=document.createElement("div");info.className="book-info";
-  const num=document.createElement("span");num.className="book-num";num.textContent=(BOOKS.indexOf(book)+1)+".";
-  const title=document.createElement("h3");title.className="book-title";title.textContent=book[0];info.append(num,title);
-  const actions=document.createElement("div");actions.className="book-actions";
-  const read=document.createElement("button");read.type="button";read.className="read-btn";read.textContent=book.actualFile?"کتاب پڑھیں":(metadataLoaded?"فائل دستیاب نہیں":"انتظار کریں");read.disabled=!book.actualFile;
-  read.addEventListener("click",()=>{if(book.actualFile)window.open(fileUrl(book.actualFile),"_blank","noopener")});
+  const row=document.createElement("div");
+  row.className="book-strip";
+
+  const info=document.createElement("div");
+  info.className="book-info";
+
+  const num=document.createElement("span");
+  num.className="book-num";
+  num.textContent=(BOOKS.indexOf(book)+1)+".";
+
+  const title=document.createElement("h3");
+  title.className="book-title";
+  title.textContent=book[0];
+
+  info.append(num,title);
+
+  const actions=document.createElement("div");
+  actions.className="book-actions";
+
+  const read=document.createElement("button");
+  read.type="button";
+  read.className="read-btn";
+  read.textContent=book.actualFile
+  ?"کتاب پڑھیں"
+  :(metadataLoaded?"فائل دستیاب نہیں":"انتظار کریں");
+  read.disabled=!book.actualFile;
+
+  read.addEventListener("click",()=>{
+   if(book.actualFile)openPdfReader(book);
+  });
+
   actions.appendChild(read);
-  if(book.actualFile){const dl=document.createElement("a");dl.className="dl-btn";dl.textContent="ڈاؤن لوڈ";dl.href=fileUrl(book.actualFile)+"?download=1";dl.target="_blank";dl.rel="noopener";actions.appendChild(dl)}
-  row.append(info,actions);listEl.appendChild(row);
+
+  if(book.actualFile){
+   const dl=document.createElement("a");
+   dl.className="dl-btn";
+   dl.textContent="ڈاؤن لوڈ";
+   dl.href=fileUrl(book.actualFile)+"?download=1";
+   dl.target="_blank";
+   dl.rel="noopener";
+   actions.appendChild(dl);
+  }
+
+  row.append(info,actions);
+  listEl.appendChild(row);
  });
- if(!items.length)listEl.innerHTML='<p style="color:#53083f">اس نام سے کوئی کتاب نہیں ملی۔</p>';
-}
-async function loadActualFileNames(){
- try{
-  const response=await fetch(METADATA_URL,{cache:"no-store"});if(!response.ok)throw new Error("Metadata "+response.status);
-  const data=await response.json();actualFiles=(data.files||[]).filter(f=>f.name&&/\.pdf$/i.test(f.name));
-  if(!actualFiles.length)throw new Error("PDF list empty");
-  BOOKS.forEach(book=>book.actualFile=findActualFile(book[1]));metadataLoaded=true;renderBooks(currentBooks);
- }catch(err){
-  console.error("Archive.org metadata error:",err);metadataLoaded=false;
-  countEl.textContent="Archive.org سے اصل فائل نام حاصل نہیں ہو سکے؛ انٹرنیٹ چیک کرکے صفحہ دوبارہ کھولیں۔";
-  listEl.innerHTML='<p style="color:#53083f">فائلوں کی فہرست اس وقت حاصل نہیں ہو سکی۔ کچھ دیر بعد دوبارہ کوشش کریں۔</p>';
+
+ if(!items.length){
+  listEl.innerHTML='<p style="color:#53083f">اس نام سے کوئی کتاب نہیں ملی۔</p>';
  }
 }
-searchInput.addEventListener("input",()=>{const q=searchInput.value.trim().toLowerCase();currentBooks=BOOKS.filter(b=>b[0].toLowerCase().includes(q)||b[1].toLowerCase().includes(q));renderBooks(currentBooks)});
-renderBooks(BOOKS);loadActualFileNames();
+
+/* PDF ریڈر کا نظام */
+const readerModal=document.getElementById("readerModal");
+const readerTitle=document.getElementById("readerTitle");
+const pdfStatus=document.getElementById("pdfStatus");
+const pdfCanvas=document.getElementById("pdfCanvas");
+const pdfContext=pdfCanvas.getContext("2d");
+const pageInfo=document.getElementById("pageInfo");
+const prevPageBtn=document.getElementById("prevPage");
+const nextPageBtn=document.getElementById("nextPage");
+const readerFallback=document.getElementById("readerFallback");
+const openOriginal=document.getElementById("openOriginal");
+
+let pdfDocument=null;
+let pageNumber=1;
+let zoomScale=1.2;
+let rendering=false;
+let pendingPage=null;
+
+if(window.pdfjsLib){
+ pdfjsLib.GlobalWorkerOptions.workerSrc=
+ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+function updatePageControls(){
+ if(!pdfDocument)return;
+ pageInfo.textContent="صفحہ "+pageNumber+" / "+pdfDocument.numPages;
+ prevPageBtn.disabled=pageNumber<=1;
+ nextPageBtn.disabled=pageNumber>=pdfDocument.numPages;
+}
+
+async function renderPdfPage(number){
+ if(!pdfDocument)return;
+
+ if(rendering){
+  pendingPage=number;
+  return;
+ }
+
+ rendering=true;
+ pdfStatus.textContent="صفحہ لوڈ ہو رہا ہے...";
+ pdfStatus.style.display="block";
+
+ try{
+  const page=await pdfDocument.getPage(number);
+  const viewport=page.getViewport({scale:zoomScale});
+  const pixelRatio=window.devicePixelRatio||1;
+
+  pdfCanvas.width=Math.floor(viewport.width*pixelRatio);
+  pdfCanvas.height=Math.floor(viewport.height*pixelRatio);
+  pdfCanvas.style.width=viewport.width+"px";
+  pdfCanvas.style.height=viewport.height+"px";
+
+  await page.render({
+   canvasContext:pdfContext,
+   viewport:viewport,
+   transform:pixelRatio!==1?[pixelRatio,0,0,pixelRatio,0,0]:null
+  }).promise;
+
+  pageNumber=number;
+  updatePageControls();
+  pdfStatus.style.display="none";
+
+ }catch(error){
+  console.error("PDF page render error:",error);
+  pdfStatus.textContent="صفحہ دکھانے میں مسئلہ پیش آیا۔";
+ }finally{
+  rendering=false;
+  if(pendingPage!==null){
+   const next=pendingPage;
+   pendingPage=null;
+   renderPdfPage(next);
+  }
+ }
+}
+
+async function openPdfReader(book){
+ const url=fileUrl(book.actualFile);
+
+ readerModal.classList.add("active");
+ document.body.style.overflow="hidden";
+
+ readerTitle.textContent=book[0];
+ openOriginal.href=url;
+ pdfStatus.textContent="PDF لوڈ ہو رہی ہے، براہِ کرم انتظار کریں...";
+ pdfStatus.style.display="block";
+ pdfCanvas.style.display="none";
+ readerFallback.style.display="none";
+
+ pdfDocument=null;
+ pageNumber=1;
+ zoomScale=1.2;
+ pendingPage=null;
+
+ if(!window.pdfjsLib){
+  showReaderFallback(url);
+  return;
+ }
+
+ try{
+  const loadingTask=pdfjsLib.getDocument({
+   url:url,
+   withCredentials:false
+  });
+
+  pdfDocument=await loadingTask.promise;
+
+  pdfCanvas.style.display="inline-block";
+  await renderPdfPage(1);
+
+ }catch(error){
+  console.error("PDF loading error:",error);
+  showReaderFallback(url);
+ }
+}
+
+function showReaderFallback(url){
+ pdfStatus.style.display="none";
+ pdfCanvas.style.display="none";
+ readerFallback.style.display="block";
+ readerFallback.innerHTML=
+ '<p>معذرت! یہ PDF ویب سائٹ کے اندر نہیں کھل سکی۔</p>'+
+ '<p>ممکن ہے Archive.org کی طرف سے اندرونی رسائی کی اجازت نہ ہو۔</p>'+
+ '<p><a href="'+url+'" target="_blank" rel="noopener">اصل PDF یہاں کھولیں</a></p>'+
+ '<p>آپ ڈاؤن لوڈ کے بٹن سے کتاب محفوظ بھی کر سکتے ہیں۔</p>';
+}
+
+prevPageBtn.addEventListener("click",()=>{
+ if(pdfDocument&&pageNumber>1)renderPdfPage(pageNumber-1);
+});
+
+nextPageBtn.addEventListener("click",()=>{
+ if(pdfDocument&&pageNumber<pdfDocument.numPages)renderPdfPage(pageNumber+1);
+});
+
+document.getElementById("zoomIn").addEventListener("click",()=>{
+ if(pdfDocument){
+  zoomScale=Math.min(zoomScale+0.2,3);
+  renderPdfPage(pageNumber);
+ }
+});
+
+document.getElementById("zoomOut").addEventListener("click",()=>{
+ if(pdfDocument){
+  zoomScale=Math.max(zoomScale-0.2,0.5);
+  renderPdfPage(pageNumber);
+ }
+});
+
+function closePdfReader(){
+ readerModal.classList.remove("active");
+ document.body.style.overflow="";
+ pdfDocument=null;
+ pendingPage=null;
+}
+
+document.getElementById("closeReader").addEventListener("click",closePdfReader);
+
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&readerModal.classList.contains("active")){
+  closePdfReader();
+ }
+});
+
+/* Archive.org سے اصل PDF فائلوں کے نام حاصل کرنا */
+async function loadActualFileNames(){
+ try{
+  const response=await fetch(METADATA_URL,{cache:"no-store"});
+  if(!response.ok)throw new Error("Metadata "+response.status);
+
+  const data=await response.json();
+
+  actualFiles=(data.files||[]).filter(
+   f=>f.name&&/\.pdf$/i.test(f.name)
+  );
+
+  if(!actualFiles.length)throw new Error("PDF list empty");
+
+  BOOKS.forEach(book=>{
+   book.actualFile=findActualFile(book[1]);
+  });
+
+  metadataLoaded=true;
+  renderBooks(currentBooks);
+
+ }catch(err){
+  console.error("Archive.org metadata error:",err);
+  metadataLoaded=false;
+
+  countEl.textContent="Archive.org سے اصل فائل نام حاصل نہیں ہو سکے؛ انٹرنیٹ چیک کرکے صفحہ دوبارہ کھولیں۔";
+
+  listEl.innerHTML=
+  '<p style="color:#53083f">فائلوں کی فہرست اس وقت حاصل نہیں ہو سکی۔ کچھ دیر بعد دوبارہ کوشش کریں۔</p>';
+ }
+}
+
+searchInput.addEventListener("input",()=>{
+ const q=searchInput.value.trim().toLowerCase();
+
+ currentBooks=BOOKS.filter(b=>
+  b[0].toLowerCase().includes(q)||
+  b[1].toLowerCase().includes(q)
+ );
+
+ renderBooks(currentBooks);
+});
+
+renderBooks(BOOKS);
+loadActualFileNames();
 </script>
+
 </body>
 </html>
