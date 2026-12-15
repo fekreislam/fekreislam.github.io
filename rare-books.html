@@ -24,7 +24,6 @@ main{max-width:920px;margin:auto;padding:15px 10px 30px}
 .books-count{font-size:12.5px;color:#5a4630;font-weight:bold}
 .books-list{display:grid;grid-template-columns:1fr;gap:10px;max-width:720px;margin:8px auto 0}
 
-/* کتابوں کا سادہ جامنی ڈیزائن */
 .book-strip{
  position:relative;
  overflow:hidden;
@@ -54,14 +53,14 @@ main{max-width:920px;margin:auto;padding:15px 10px 30px}
 .owner-name{font-size:20px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
 footer{padding:15px 10px;background:#fff4d9;color:#5a4630;line-height:2.1;border-top:2px solid #c5a45a;font-size:13px}
 
-/* PDF ریڈر */
+/* کتاب کا اندرونی ریڈر */
 .reader-modal{
  display:none;
  position:fixed;
  inset:0;
  z-index:9999;
  background:#170d19;
- padding:10px;
+ padding:8px;
  overflow:auto
 }
 .reader-modal.active{display:flex;flex-direction:column}
@@ -89,45 +88,42 @@ footer{padding:15px 10px;background:#fff4d9;color:#5a4630;line-height:2.1;border
  text-decoration:none;
  cursor:pointer
 }
-.reader-controls button:disabled{opacity:.4}
-#pageInfo{color:#fff;font-size:12px;min-width:75px}
-#pdfStatus{color:#ffe49b;font-size:13px;padding:12px}
-.pdf-area{
- flex:1;
- min-height:65vh;
- overflow:auto;
- margin-top:10px;
- background:#555;
- border-radius:10px;
- padding:12px;
- text-align:center
-}
-#pdfCanvas{
- background:white;
- max-width:100%;
- height:auto;
- box-shadow:0 2px 12px #0008
-}
-.reader-fallback{
- display:none;
- color:#fff;
- padding:20px;
- line-height:2.2
-}
-.reader-fallback a{color:#ffe49b;text-decoration:underline}
 .close-reader{
  background:#a91d36!important;
  color:white!important;
  border-color:#ffb5b5!important
+}
+.reader-frame-area{
+ flex:1;
+ min-height:70vh;
+ margin-top:8px;
+ background:#fff;
+ border-radius:10px;
+ overflow:hidden;
+}
+#archiveReader{
+ width:100%;
+ height:100%;
+ min-height:75vh;
+ border:0;
+ display:block;
+ background:white
+}
+.reader-note{
+ color:#ffe49b;
+ font-size:12px;
+ padding:5px;
 }
 
 @media(max-width:480px){
  .book-strip{padding:9px 10px;gap:6px}
  .book-title{font-size:13.5px}
  .dl-btn,.read-btn{padding:3px 8px;font-size:10.5px}
- .reader-modal{padding:5px}
+ .reader-modal{padding:4px}
  .reader-top{padding:7px}
  .reader-controls button,.reader-controls a{padding:4px 7px;font-size:11px}
+ .reader-frame-area{min-height:75vh}
+ #archiveReader{min-height:75vh}
 }
 </style>
 </head>
@@ -159,29 +155,20 @@ footer{padding:15px 10px;background:#fff4d9;color:#5a4630;line-height:2.1;border
  جملہ حقوق محفوظ ہیں © 2026
 </footer>
 
-<!-- PDF ریڈر ونڈو -->
+<!-- اندرونی کتاب ریڈر -->
 <div id="readerModal" class="reader-modal">
  <div class="reader-top">
   <h3 id="readerTitle" class="reader-title">کتاب کا مطالعہ</h3>
   <div class="reader-controls">
-   <button id="prevPage">پچھلا صفحہ</button>
-   <span id="pageInfo">صفحہ 1</span>
-   <button id="nextPage">اگلا صفحہ</button>
-   <button id="zoomOut">− زوم</button>
-   <button id="zoomIn">+ زوم</button>
    <a id="openOriginal" href="#" target="_blank" rel="noopener">اصل PDF</a>
    <button id="closeReader" class="close-reader">بند کریں ✕</button>
   </div>
  </div>
- <div id="pdfStatus">PDF لوڈ ہو رہی ہے، براہِ کرم انتظار کریں...</div>
- <div class="pdf-area" id="pdfArea">
-  <canvas id="pdfCanvas"></canvas>
-  <div id="readerFallback" class="reader-fallback"></div>
+ <div class="reader-note">کتاب Internet Archive کے ریڈر میں کھل رہی ہے۔ صفحہ اور زوم کے کنٹرول ریڈر کے اندر موجود ہیں۔</div>
+ <div class="reader-frame-area">
+  <iframe id="archiveReader" title="کتاب کا مطالعہ" allowfullscreen></iframe>
  </div>
 </div>
-
-<!-- PDF.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <script>
 const IDENTIFIER="vid-20240610-wa-0020";
@@ -352,159 +339,35 @@ function renderBooks(items){
  }
 }
 
-/* PDF ریڈر کا نظام */
+/* Internet Archive BookReader */
 const readerModal=document.getElementById("readerModal");
 const readerTitle=document.getElementById("readerTitle");
-const pdfStatus=document.getElementById("pdfStatus");
-const pdfCanvas=document.getElementById("pdfCanvas");
-const pdfContext=pdfCanvas.getContext("2d");
-const pageInfo=document.getElementById("pageInfo");
-const prevPageBtn=document.getElementById("prevPage");
-const nextPageBtn=document.getElementById("nextPage");
-const readerFallback=document.getElementById("readerFallback");
 const openOriginal=document.getElementById("openOriginal");
+const archiveReader=document.getElementById("archiveReader");
 
-let pdfDocument=null;
-let pageNumber=1;
-let zoomScale=1.2;
-let rendering=false;
-let pendingPage=null;
+function openPdfReader(book){
+ const filename=book.actualFile;
 
-if(window.pdfjsLib){
- pdfjsLib.GlobalWorkerOptions.workerSrc=
- "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-}
+ const readerUrl=
+ "https://archive.org/stream/"+
+ IDENTIFIER+"/"+
+ encodeURIComponent(filename)+
+ "?ui=embed";
 
-function updatePageControls(){
- if(!pdfDocument)return;
- pageInfo.textContent="صفحہ "+pageNumber+" / "+pdfDocument.numPages;
- prevPageBtn.disabled=pageNumber<=1;
- nextPageBtn.disabled=pageNumber>=pdfDocument.numPages;
-}
+ const directPdf=fileUrl(filename);
 
-async function renderPdfPage(number){
- if(!pdfDocument)return;
-
- if(rendering){
-  pendingPage=number;
-  return;
- }
-
- rendering=true;
- pdfStatus.textContent="صفحہ لوڈ ہو رہا ہے...";
- pdfStatus.style.display="block";
-
- try{
-  const page=await pdfDocument.getPage(number);
-  const viewport=page.getViewport({scale:zoomScale});
-  const pixelRatio=window.devicePixelRatio||1;
-
-  pdfCanvas.width=Math.floor(viewport.width*pixelRatio);
-  pdfCanvas.height=Math.floor(viewport.height*pixelRatio);
-  pdfCanvas.style.width=viewport.width+"px";
-  pdfCanvas.style.height=viewport.height+"px";
-
-  await page.render({
-   canvasContext:pdfContext,
-   viewport:viewport,
-   transform:pixelRatio!==1?[pixelRatio,0,0,pixelRatio,0,0]:null
-  }).promise;
-
-  pageNumber=number;
-  updatePageControls();
-  pdfStatus.style.display="none";
-
- }catch(error){
-  console.error("PDF page render error:",error);
-  pdfStatus.textContent="صفحہ دکھانے میں مسئلہ پیش آیا۔";
- }finally{
-  rendering=false;
-  if(pendingPage!==null){
-   const next=pendingPage;
-   pendingPage=null;
-   renderPdfPage(next);
-  }
- }
-}
-
-async function openPdfReader(book){
- const url=fileUrl(book.actualFile);
+ readerTitle.textContent=book[0];
+ openOriginal.href=directPdf;
+ archiveReader.src=readerUrl;
 
  readerModal.classList.add("active");
  document.body.style.overflow="hidden";
-
- readerTitle.textContent=book[0];
- openOriginal.href=url;
- pdfStatus.textContent="PDF لوڈ ہو رہی ہے، براہِ کرم انتظار کریں...";
- pdfStatus.style.display="block";
- pdfCanvas.style.display="none";
- readerFallback.style.display="none";
-
- pdfDocument=null;
- pageNumber=1;
- zoomScale=1.2;
- pendingPage=null;
-
- if(!window.pdfjsLib){
-  showReaderFallback(url);
-  return;
- }
-
- try{
-  const loadingTask=pdfjsLib.getDocument({
-   url:url,
-   withCredentials:false
-  });
-
-  pdfDocument=await loadingTask.promise;
-
-  pdfCanvas.style.display="inline-block";
-  await renderPdfPage(1);
-
- }catch(error){
-  console.error("PDF loading error:",error);
-  showReaderFallback(url);
- }
 }
-
-function showReaderFallback(url){
- pdfStatus.style.display="none";
- pdfCanvas.style.display="none";
- readerFallback.style.display="block";
- readerFallback.innerHTML=
- '<p>معذرت! یہ PDF ویب سائٹ کے اندر نہیں کھل سکی۔</p>'+
- '<p>ممکن ہے Archive.org کی طرف سے اندرونی رسائی کی اجازت نہ ہو۔</p>'+
- '<p><a href="'+url+'" target="_blank" rel="noopener">اصل PDF یہاں کھولیں</a></p>'+
- '<p>آپ ڈاؤن لوڈ کے بٹن سے کتاب محفوظ بھی کر سکتے ہیں۔</p>';
-}
-
-prevPageBtn.addEventListener("click",()=>{
- if(pdfDocument&&pageNumber>1)renderPdfPage(pageNumber-1);
-});
-
-nextPageBtn.addEventListener("click",()=>{
- if(pdfDocument&&pageNumber<pdfDocument.numPages)renderPdfPage(pageNumber+1);
-});
-
-document.getElementById("zoomIn").addEventListener("click",()=>{
- if(pdfDocument){
-  zoomScale=Math.min(zoomScale+0.2,3);
-  renderPdfPage(pageNumber);
- }
-});
-
-document.getElementById("zoomOut").addEventListener("click",()=>{
- if(pdfDocument){
-  zoomScale=Math.max(zoomScale-0.2,0.5);
-  renderPdfPage(pageNumber);
- }
-});
 
 function closePdfReader(){
  readerModal.classList.remove("active");
  document.body.style.overflow="";
- pdfDocument=null;
- pendingPage=null;
+ archiveReader.src="about:blank";
 }
 
 document.getElementById("closeReader").addEventListener("click",closePdfReader);
