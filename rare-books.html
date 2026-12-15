@@ -27,75 +27,75 @@ body{
   text-align:center;
   color:#3d3024;
   background:#fff4d9;
-  line-height:1.8;
+  line-height:1.9;
 }
 .site-header{
   color:white;
-  padding:16px 12px 18px;
+  padding:17px 12px 19px;
   background:linear-gradient(140deg,#31051f,#650b43,#31051f);
   border-bottom:4px solid #e8b94e;
   box-shadow:0 4px 16px #0008;
 }
 .site-name{
   color:#ffdf91;
-  font-size:21px;
+  font-size:22px;
   margin:2px 0;
 }
 .tagline{
-  font-size:13px;
+  font-size:13.5px;
   margin:0;
 }
 main{
   max-width:920px;
   margin:auto;
-  padding:14px 10px 28px;
+  padding:15px 10px 30px;
 }
 .top-controls{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:6px;
-  margin-bottom:12px;
+  gap:7px;
+  margin-bottom:13px;
 }
 .back-btn{
   display:inline-block;
-  padding:5px 16px;
+  padding:6px 18px;
   color:#381329;
   background:linear-gradient(135deg,#fff0b1,#d9a638);
   border:1px solid #fff0b1;
   border-radius:13px;
   text-decoration:none;
-  font-size:12.5px;
+  font-size:13px;
   font-weight:bold;
 }
 .page-title{
   color:#53083f;
-  font-size:19px;
+  font-size:20px;
   margin:2px 0;
 }
 .search-input{
-  width:min(100%,420px);
-  padding:6px 12px;
+  width:min(100%,440px);
+  padding:7px 14px;
   border:2px solid #d8b653;
   border-radius:14px;
   background:#fff;
   color:#2b1846;
-  font-size:13px;
+  font-size:13.5px;
   outline:none;
   text-align:center;
 }
 .books-count{
-  font-size:12px;
+  font-size:12.5px;
   color:#5a4630;
   font-weight:bold;
 }
 
-/* چھوٹی اور پتلی پٹی والے ڈبے */
+/* قدرے بڑھا ہوا اور مکمل نظر آنے والا پٹی ڈیزائن */
 .books-list{
   display:grid;
   grid-template-columns:1fr;
-  gap:8px;
-  max-width:680px;
+  gap:10px;
+  max-width:720px;
   margin:8px auto 0;
 }
 .book-strip{
@@ -103,16 +103,16 @@ main{
   isolation:isolate;
   overflow:hidden;
   border:2px solid #d8b653;
-  border-radius:18px;
+  border-radius:20px;
   background:#240638;
-  padding:7px 12px;
+  padding:10px 14px;
   color:#fff;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  min-height:46px;
-  box-shadow:0 4px 12px #0004;
+  min-height:54px;
+  box-shadow:0 5px 14px #0004;
 }
 .book-strip::before{
   content:"";
@@ -136,8 +136,8 @@ main{
   content:"";
   position:absolute;
   z-index:-1;
-  inset:3px;
-  border-radius:15px;
+  inset:3.5px;
+  border-radius:16.5px;
   background:linear-gradient(145deg,#27073d,#4d0e72,#220434);
 }
 @keyframes colorLight{
@@ -146,77 +146,91 @@ main{
 }
 .book-info{
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   gap:8px;
   flex:1;
   min-width:0;
   text-align:right;
 }
 .book-num{
-  font-size:11px;
+  font-size:12px;
   color:#ffdf83;
   white-space:nowrap;
+  line-height:1.8;
 }
 .book-title{
   color:#ffe49b;
-  font-size:13.5px;
+  font-size:14.5px;
   margin:0;
-  line-height:1.6;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  line-height:1.85;
+  word-break:break-word;
 }
-.book-size{
-  font-size:10.5px;
-  color:#e9d8ff;
-  white-space:nowrap;
+.book-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
 }
 .dl-btn{
   display:inline-block;
-  padding:3px 12px;
+  padding:4px 12px;
   color:#381329;
   background:linear-gradient(135deg,#fff0b1,#d9a638);
   border:1px solid #fff0b1;
   border-radius:11px;
+  font-size:12px;
+  font-weight:bold;
+  text-decoration:none;
+  line-height:1.8;
+  white-space:nowrap;
+}
+.alt-btn{
+  display:inline-block;
+  padding:4px 10px;
+  color:#ffe49b;
+  background:transparent;
+  border:1.2px solid #f5b82e;
+  border-radius:11px;
   font-size:11.5px;
   font-weight:bold;
   text-decoration:none;
-  line-height:1.7;
+  line-height:1.8;
   white-space:nowrap;
-  flex-shrink:0;
 }
 
 .site-signature{
-  margin:20px auto 0;
-  padding:14px 10px;
+  margin:22px auto 0;
+  padding:15px 10px;
   border-top:1px solid #d5ad54;
   background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);
   color:#ffe2a0;
-  line-height:2.2;
+  line-height:2.3;
 }
-.site-signature .dua-line{font-size:14.5px;color:#f5d99b}
-.site-signature .owner-name{font-size:19px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
+.site-signature .dua-line{font-size:15px;color:#f5d99b}
+.site-signature .owner-name{font-size:20px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
 footer{
-  padding:14px 10px;
+  padding:15px 10px;
   background:#fff4d9;
   color:#5a4630;
-  line-height:2;
+  line-height:2.1;
   border-top:2px solid #c5a45a;
   font-size:13px;
 }
 
 @media(max-width:480px){
   .book-strip{
-    padding:6px 9px;
+    padding:9px 10px;
     gap:6px;
   }
   .book-title{
-    font-size:12.5px;
-  }
-  .book-size{
-    display:none;
+    font-size:13.5px;
   }
   .dl-btn{
-    padding:2px 10px;
+    padding:3px 10px;
+    font-size:11.5px;
+  }
+  .alt-btn{
+    padding:3px 8px;
     font-size:11px;
   }
 }
@@ -248,6 +262,7 @@ footer{
 
 <script>
 const BASE_URL = "https://archive.org/download/vid-20240610-wa-0020/";
+const DETAILS_URL = "https://archive.org/details/vid-20240610-wa-0020";
 
 const BOOKS = [
   ["قراردادِ مقاصد پر تبصرہ", "قراردادِ مقاصد پر تبصرہ.pdf", "14.3 MB"],
@@ -332,7 +347,6 @@ function renderBooks(items) {
   items.forEach((book, i) => {
     const title = book[0];
     const file = book[1];
-    const size = book[2];
     const directUrl = BASE_URL + encodeURIComponent(file);
 
     const row = document.createElement("div");
@@ -341,9 +355,11 @@ function renderBooks(items) {
       <div class="book-info">
         <span class="book-num">${i + 1}.</span>
         <h3 class="book-title">${title}</h3>
-        <span class="book-size">(${size})</span>
       </div>
-      <a href="${directUrl}" download="${file}" target="_blank" rel="noopener" class="dl-btn">ڈاؤن لوڈ</a>
+      <div class="book-actions">
+        <a href="${directUrl}" download="${file}" target="_blank" rel="noopener" class="dl-btn">ڈاؤن لوڈ</a>
+        <a href="${DETAILS_URL}" target="_blank" rel="noopener" class="alt-btn">صفحہ</a>
+      </div>
     `;
     listEl.appendChild(row);
   });
