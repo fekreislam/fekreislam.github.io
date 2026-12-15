@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نایاب علمی و فکری کتب کا مجموعہ | فکرِ اسلام</title>
+<meta name="description" content="عقائد، صحابہ کرامؓ، فتنوں کے رد اور تحقیقی مضامین پر مشتمل PDF کتب کا مجموعہ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="نایاب علمی و فکری کتب کا مجموعہ | فکرِ اسلام">
+<meta property="og:description" content="عقائد، صحابہ کرامؓ، فتنوں کے رد اور تحقیقی مضامین کی PDF کتب">
+<meta property="og:image" content="https://fekreislam.github.io/fekre-islam.png">
+
+<link rel="icon" type="image/png" href="./fekre-islam.png">
+<link rel="apple-touch-icon" href="./fekre-islam.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body,button,a,h1,h2,h3,p,div,span,input{
+  font-family:'Noto Nastaliq Urdu',serif;
+}
+body{
+  margin:0;
+  direction:rtl;
+  text-align:center;
+  color:#3d3024;
+  background:#fff4d9;
+  line-height:2.1;
+}
+.site-header{
+  color:white;
+  padding:20px 15px 24px;
+  background:linear-gradient(140deg,#31051f,#650b43,#31051f);
+  border-bottom:5px solid #e8b94e;
+  box-shadow:0 5px 20px #0008;
+}
+.header-logo{
+  display:block;
+  width:min(100%,420px);
+  height:auto;
+  max-height:220px;
+  object-fit:contain;
+  margin:0 auto 10px;
+  border-radius:12px;
+}
+.site-name{
+  color:#ffdf91;
+  font-size:22px;
+  margin:6px 0;
+}
+.tagline{
+  font-size:14px;
+  margin:4px 0 0;
+}
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:20px 14px 36px;
+}
+.top-controls{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.back-btn{
+  display:inline-block;
+  padding:8px 22px;
+  color:#381329;
+  background:linear-gradient(135deg,#fff0b1,#d9a638);
+  border:1px solid #fff0b1;
+  border-radius:15px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+  box-shadow:0 4px 12px #0003;
+}
+.page-title{
+  color:#53083f;
+  font-size:22px;
+  margin:6px 0 2px;
+}
+.search-input{
+  width:min(100%,480px);
+  padding:9px 16px;
+  border:2px solid #d8b653;
+  border-radius:16px;
+  background:#fff;
+  color:#2b1846;
+  font-size:14px;
+  outline:none;
+  text-align:center;
+}
+.books-count{
+  font-size:13px;
+  color:#5a4630;
+  font-weight:bold;
+}
+.books-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:16px;
+  margin-top:14px;
+}
+.book-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:2px solid #d8b653;
+  border-radius:28px;
+  background:#240638;
+  padding:20px 16px;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 8px 22px #0005;
+  transition:transform .3s ease,filter .3s ease;
+}
+.book-card::before{
+  content:"";
+  position:absolute;
+  z-index:-2;
+  width:230%;
+  height:230%;
+  top:-65%;
+  left:-65%;
+  background:conic-gradient(
+    transparent 0deg,#fff176 14deg,#ff9800 28deg,transparent 42deg,
+    transparent 58deg,#ff4081 74deg,#b388ff 90deg,transparent 106deg,
+    transparent 124deg,#40c4ff 140deg,#00e5ff 156deg,transparent 172deg,
+    transparent 190deg,#69f0ae 206deg,#eeff41 222deg,transparent 238deg,
+    transparent 256deg,#ffd740 272deg,#ff5252 288deg,transparent 304deg,
+    transparent 322deg,#ea80fc 338deg,#64ffda 352deg,transparent 360deg
+  );
+  animation:colorLight 6s linear infinite;
+}
+.book-card::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:4.5px;
+  border-radius:23.5px;
+  background:linear-gradient(145deg,#27073d,#4d0e72,#220434);
+}
+@keyframes colorLight{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.book-card:hover{
+  transform:translateY(-3px);
+  filter:brightness(1.1);
+}
+.book-cover{
+  width:84px;
+  height:106px;
+  margin:0 auto 10px;
+  border-radius:14px;
+  border:2px solid #f5b82e;
+  background:linear-gradient(145deg,#3b0a59,#1a0329);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  box-shadow:0 4px 12px #0006;
+}
+.book-cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.book-num{
+  font-size:12px;
+  color:#ffdf83;
+}
+.book-title{
+  color:#ffe49b;
+  font-size:16px;
+  margin:2px 0 6px;
+  line-height:2;
+}
+.book-size{
+  font-size:12px;
+  color:#f3e8ff;
+  margin-bottom:12px;
+}
+.book-actions{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  width:100%;
+}
+.btn{
+  display:inline-block;
+  padding:5px 15px;
+  color:#381329;
+  background:linear-gradient(135deg,#fff0b1,#d9a638);
+  border:1px solid #fff0b1;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:bold;
+  text-decoration:none;
+  line-height:2;
+}
+.site-signature{
+  margin:25px auto 0;
+  padding:18px 10px;
+  border-top:1px solid #d5ad54;
+  background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);
+  color:#ffe2a0;
+  line-height:2.5;
+}
+.site-signature .dua-line{font-size:16px;color:#f5d99b}
+.site-signature .owner-name{font-size:22px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
+footer{
+  padding:18px 12px;
+  background:#fff4d9;
+  color:#5a4630;
+  line-height:2.2;
+  border-top:2px solid #c5a45a;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <img class="header-logo" src="./fekre-islam.png" alt="فکرِ اسلام لوگو">
+  <div class="site-name">مرکزِ فیضانِ اسلام</div>
+  <p class="tagline">قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز</p>
+</header>
+
+<main>
+  <div class="top-controls">
+    <a href="index.html" class="back-btn">← واپس مرکزی صفحہ</a>
+    <h1 class="page-title">نایاب علمی و فکری کتب کا مجموعہ</h1>
+    <input type="text" id="searchInput" class="search-input" placeholder="کتاب کا عنوان لکھ کر تلاش کریں...">
+    <div id="booksCount" class="books-count">کل کتب: 0</div>
+  </div>
+
+  <div id="booksGrid" class="books-grid"></div>
+</main>
+
+<div class="site-signature">
+  <div class="dua-line">آپ کی دعاؤں کا طلبگار بندہ</div>
+  <div class="owner-name">حقیر محمد عدنان چشتی</div>
+</div>
+
+<footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>
+
+<script>
+const ITEM_PAGE = "https://archive.org/details/vid-20240610-wa-0020";
+
+const BOOKS = [
+  { title: "قراردادِ مقاصد پر تبصرہ", size: "14.3 MB", cover: "" },
+  { title: "ہر صحابیِ نبیﷺ جنتی", size: "15.2 MB", cover: "" },
+  { title: "Al-Qaul Al-Sadeed Fi Ilm-ul-Tajweed", size: "8.2 MB", cover: "" },
+  { title: "Arbaeen E Shiddat", size: "16.0 MB", cover: "" },
+  { title: "آرمی اور جمہوریت (انگریزی کتاب)", size: "2.2 MB", cover: "" },
+  { title: "ابلیس کا فرمان + جمہوریت (جواہر اقبال 2)", size: "738 KB", cover: "" },
+  { title: "ابلیس کی مجلس شوریٰ", size: "513 KB", cover: "" },
+  { title: "اسلاف کی سیاست و جمہوریت", size: "2.8 MB", cover: "" },
+  { title: "اسلام اور جمہوریت", size: "2.3 MB", cover: "" },
+  { title: "اسلام اور چاند کا سفر (شریف الحق امجدی)", size: "20.9 MB", cover: "" },
+  { title: "اسلام جمہوریت اور پاکستان", size: "2.4 MB", cover: "" },
+  { title: "اصول تکفیر — نظامِ جمہوریت", size: "188 KB", cover: "" },
+  { title: "اقبال اور جمہوریت", size: "985 KB", cover: "" },
+  { title: "الیکشن کی شرعی حیثیت", size: "217 KB", cover: "" },
+  { title: "انتخابات سے دور رہیں اور ایمان بچائیں", size: "1.1 MB", cover: "" },
+  { title: "انکشاف یہود نصاریٰ کی نصاب تعلیم میں زہریلی سازش", size: "37.0 MB", cover: "" },
+  { title: "اٹھا کر پھینک دو باہر گلی میں (جواہر اقبال)", size: "209 KB", cover: "" },
+  { title: "اپنی جمہوریت یہ تو دنیا نہ آخرت", size: "1.3 MB", cover: "" },
+  { title: "اکیسویں صدی میں جمہوری نظام", size: "2.5 MB", cover: "" },
+  { title: "ایک مخفی حقیقت دوسری صدی سے چودھویں صدی تک", size: "16.0 MB", cover: "" },
+  { title: "بیعت یزید سے انکار کا سبب", size: "29.8 MB", cover: "" },
+  { title: "بیعت یزید سے انکار کا سبب (طبع دوم)", size: "38.1 MB", cover: "" },
+  { title: "تعلیم کے تیزاب میں ڈال اس کی خودی کو", size: "50.7 MB", cover: "" },
+  { title: "توحید (جواہر اقبال 2)", size: "614 KB", cover: "" },
+  { title: "تیری حریف ہے یا رب سیاست افرنگ (جواہر اقبال 2)", size: "593 KB", cover: "" },
+  { title: "جدید ذرائع ابلاغ سے رویت ہلال (حضور تاج الشریعہ)", size: "5.2 MB", cover: "" },
+  { title: "جلسوں میں عورتوں کی شرکت کی حوصلہ افزائی", size: "492 KB", cover: "" },
+  { title: "جمہوریت ایک دین جدید ہے", size: "687 KB", cover: "" },
+  { title: "جمہور کے ابلیس (جواہر اقبال 2)", size: "585 KB", cover: "" },
+  { title: "جمہوریت مسلمانوں کے فکری قاتل (عامر خاں رضوی)", size: "1.4 MB", cover: "" },
+  { title: "جمہوریت ایک سراب (دختر جنرل حمید گل)", size: "51 KB", cover: "" },
+  { title: "جمہوریت ایک پر فریب طاغوتی نظام", size: "1.7 MB", cover: "" },
+  { title: "جمہوریت پر تلوار", size: "1.9 MB", cover: "" },
+  { title: "جمہوریت", size: "1.1 MB", cover: "" },
+  { title: "حقیقت جمہوریت", size: "1.2 MB", cover: "" },
+  { title: "حیا اور اس کے تقاضے", size: "849 KB", cover: "" },
+  { title: "خالص اسلامی حکومت ایک لمحے کے لیے (لارڈ کرومر)", size: "567 KB", cover: "" },
+  { title: "خطبات شیر ربانی", size: "5.8 MB", cover: "" },
+  { title: "خلفائے اسلام پر تہمت کی حقیقت", size: "22.0 MB", cover: "" },
+  { title: "خواتین کو ٹکٹ نہ دینے والی جماعتیں (1)", size: "185 KB", cover: "" },
+  { title: "خواتین کو ٹکٹ نہ دینے والی جماعتیں", size: "258 KB", cover: "" },
+  { title: "سکول کی کتاب میں بدترین کفریہ کلمات", size: "2.7 MB", cover: "" },
+  { title: "سکولوں کالجوں کی تباہ کاریاں", size: "27.7 MB", cover: "" },
+  { title: "سکولوں کے متعلق فتوے (فتاویٰ فقیہ ملت)", size: "158 KB", cover: "" },
+  { title: "سیکولرازم کے فتنے", size: "1.6 MB", cover: "" },
+  { title: "سیکولرزم ایک تعارف", size: "3.9 MB", cover: "" },
+  { title: "شطرنج 01", size: "69.3 MB", cover: "" },
+  { title: "طرق اثبات الہلال", size: "1.1 MB", cover: "" },
+  { title: "طلاق ثلاثہ اور اجماع سلف", size: "21.2 MB", cover: "" },
+  { title: "علامہ محمد اقبالؒ اور جمہوریت", size: "260 KB", cover: "" },
+  { title: "لا دین سیاست (جواہر اقبال 2)", size: "593 KB", cover: "" },
+  { title: "لیگ والوں نے بنایا ہے (کلیات باقیات شعر اقبال 2)", size: "352 KB", cover: "" },
+  { title: "مثنوی جلال الدین رومی مترجم", size: "8.2 MB", cover: "" },
+  { title: "مسئلہ سیاہ خضاب", size: "27.5 MB", cover: "" },
+  { title: "مسئلہ یزید میں فقیر چشتی کا آخری مؤقف", size: "20.5 MB", cover: "" },
+  { title: "مغربی جمہوریت اور اسلامی ریاست کا فرق (غلام رسول سعیدی)", size: "126 KB", cover: "" },
+  { title: "مغربی استعمار نو اور اس کے اسلام مخالف حربے", size: "552 KB", cover: "" },
+  { title: "مفتی احمد یار نعیمی (جمہوریت فتویٰ)", size: "1.0 MB", cover: "" },
+  { title: "مفتی برادران اور دین جمہوریت", size: "643 KB", cover: "" },
+  { title: "مقالہ مسئلہ خطاء از امام الغیرت", size: "11.3 MB", cover: "" },
+  { title: "منشور تحریک لبیک یارسول اللہ پاکستان-1", size: "417 KB", cover: "" },
+  { title: "موجودہ حالات میں اسلام کا مستقبل", size: "2.2 MB", cover: "" },
+  { title: "نظام اسلامی سے جمہوریت کا ٹکراؤ", size: "4.0 MB", cover: "" },
+  { title: "نظام جمہوریت قرآن و سنت کی روشنی میں", size: "442 KB", cover: "" },
+  { title: "ووٹ ووٹر اور ووٹ کی شرعی حیثیت", size: "1.5 MB", cover: "" },
+  { title: "ووٹوں کے ذریعے سے قیامت تک اسلام نافذ نہیں ہو سکتا", size: "323 KB", cover: "" },
+  { title: "پاکستان کا آئین", size: "2.9 MB", cover: "" },
+  { title: "کیا ووٹ مقدس امانت ہے؟", size: "1.4 MB", cover: "" },
+  { title: "یہودی فتنوں سے بچنے کا چشتی نسخہ", size: "1.9 MB", cover: "" }
+];
+
+const grid = document.getElementById("booksGrid");
+const countEl = document.getElementById("booksCount");
+const searchInput = document.getElementById("searchInput");
+
+function renderBooks(list) {
+  grid.innerHTML = "";
+  countEl.textContent = "کل کتب: " + list.length;
+
+  list.forEach((book, idx) => {
+    const coverSrc = book.cover && book.cover.trim() !== "" ? book.cover : "./fekre-islam.png";
+    const card = document.createElement("div");
+    card.className = "book-card";
+    card.innerHTML = `
+      <div>
+        <div class="book-cover">
+          <img src="${coverSrc}" alt="${book.title}">
+        </div>
+        <div class="book-num">کتاب نمبر ${idx + 1}</div>
+        <h3 class="book-title">${book.title}</h3>
+        <div class="book-size">فائل سائز: ${book.size}</div>
+      </div>
+      <div class="book-actions">
+        <a href="${ITEM_PAGE}" target="_blank" rel="noopener" class="btn">مطالعہ / ڈاؤن لوڈ</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value.trim().toLowerCase();
+  const filtered = BOOKS.filter(b => b.title.toLowerCase().includes(q));
+  renderBooks(filtered);
+});
+
+renderBooks(BOOKS);
+</script>
+</body>
+</html>
