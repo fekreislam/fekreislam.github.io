@@ -27,111 +27,110 @@ body{
   text-align:center;
   color:#3d3024;
   background:#fff4d9;
-  line-height:1.9;
+  line-height:1.8;
 }
 .site-header{
   color:white;
-  padding:18px 14px 20px;
+  padding:16px 12px 18px;
   background:linear-gradient(140deg,#31051f,#650b43,#31051f);
-  border-bottom:5px solid #e8b94e;
-  box-shadow:0 5px 20px #0008;
+  border-bottom:4px solid #e8b94e;
+  box-shadow:0 4px 16px #0008;
 }
 .header-logo{
   display:block;
-  width:min(100%,380px);
+  width:min(100%,340px);
   height:auto;
-  max-height:190px;
+  max-height:160px;
   object-fit:contain;
-  margin:0 auto 8px;
-  border-radius:12px;
+  margin:0 auto 6px;
+  border-radius:10px;
 }
 .site-name{
   color:#ffdf91;
-  font-size:21px;
-  margin:4px 0;
+  font-size:20px;
+  margin:2px 0;
 }
 .tagline{
-  font-size:13.5px;
-  margin:2px 0 0;
+  font-size:13px;
+  margin:0;
 }
 main{
-  max-width:960px;
+  max-width:920px;
   margin:auto;
-  padding:16px 12px 30px;
+  padding:14px 10px 28px;
 }
 .top-controls{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:8px;
-  margin-bottom:14px;
+  gap:6px;
+  margin-bottom:12px;
 }
 .back-btn{
   display:inline-block;
-  padding:6px 18px;
+  padding:5px 16px;
   color:#381329;
   background:linear-gradient(135deg,#fff0b1,#d9a638);
   border:1px solid #fff0b1;
-  border-radius:14px;
+  border-radius:13px;
   text-decoration:none;
-  font-size:13px;
+  font-size:12.5px;
   font-weight:bold;
-  box-shadow:0 4px 10px #0003;
 }
 .page-title{
   color:#53083f;
-  font-size:20px;
-  margin:4px 0 2px;
+  font-size:19px;
+  margin:2px 0;
 }
 .search-input{
-  width:min(100%,440px);
-  padding:7px 14px;
+  width:min(100%,420px);
+  padding:6px 12px;
   border:2px solid #d8b653;
-  border-radius:15px;
+  border-radius:14px;
   background:#fff;
   color:#2b1846;
-  font-size:13.5px;
+  font-size:13px;
   outline:none;
   text-align:center;
 }
 .books-count{
-  font-size:12.5px;
+  font-size:12px;
   color:#5a4630;
   font-weight:bold;
 }
 
-/* چھوٹے اور نفیس ڈبے */
-.books-grid{
+/* چھوٹی اور پتلی پٹی والے ڈبے */
+.books-list{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:10px;
-  margin-top:10px;
+  grid-template-columns:1fr;
+  gap:8px;
+  max-width:680px;
+  margin:8px auto 0;
 }
-.book-card{
+.book-strip{
   position:relative;
   isolation:isolate;
   overflow:hidden;
   border:2px solid #d8b653;
-  border-radius:22px;
+  border-radius:18px;
   background:#240638;
-  padding:10px 12px;
+  padding:7px 12px;
   color:#fff;
   display:flex;
-  flex-direction:column;
-  justify-content:center;
   align-items:center;
-  min-height:110px;
-  box-shadow:0 6px 16px #0005;
-  transition:transform .25s ease,filter .25s ease;
+  justify-content:space-between;
+  gap:10px;
+  min-height:46px;
+  box-shadow:0 4px 12px #0004;
 }
-.book-card::before{
+.book-strip::before{
   content:"";
   position:absolute;
   z-index:-2;
-  width:230%;
-  height:230%;
-  top:-65%;
-  left:-65%;
+  width:240%;
+  height:240%;
+  top:-70%;
+  left:-70%;
   background:conic-gradient(
     transparent 0deg,#fff176 14deg,#ff9800 28deg,transparent 42deg,
     transparent 58deg,#ff4081 74deg,#b388ff 90deg,transparent 106deg,
@@ -142,122 +141,92 @@ main{
   );
   animation:colorLight 6s linear infinite;
 }
-.book-card::after{
+.book-strip::after{
   content:"";
   position:absolute;
   z-index:-1;
-  inset:4px;
-  border-radius:18px;
+  inset:3px;
+  border-radius:15px;
   background:linear-gradient(145deg,#27073d,#4d0e72,#220434);
 }
 @keyframes colorLight{
   from{transform:rotate(0deg)}
   to{transform:rotate(360deg)}
 }
-.book-card:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.1);
-}
-.book-cover{
-  width:46px;
-  height:58px;
-  margin:0 auto 4px;
-  border-radius:8px;
-  border:1.5px solid #f5b82e;
-  background:linear-gradient(145deg,#3b0a59,#1a0329);
+.book-info{
   display:flex;
   align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  box-shadow:0 3px 8px #0006;
-}
-.book-cover img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
+  gap:8px;
+  flex:1;
+  min-width:0;
+  text-align:right;
 }
 .book-num{
   font-size:11px;
   color:#ffdf83;
-  line-height:1.5;
+  white-space:nowrap;
 }
 .book-title{
   color:#ffe49b;
-  font-size:14.5px;
-  margin:1px 0 2px;
-  line-height:1.75;
+  font-size:13.5px;
+  margin:0;
+  line-height:1.6;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .book-size{
-  font-size:11px;
-  color:#f3e8ff;
-  margin-bottom:6px;
-  line-height:1.5;
+  font-size:10.5px;
+  color:#e9d8ff;
+  white-space:nowrap;
 }
-.book-actions{
-  display:flex;
-  justify-content:center;
-  gap:6px;
-  flex-wrap:wrap;
-  width:100%;
-}
-.btn{
+.dl-btn{
   display:inline-block;
-  padding:3px 11px;
+  padding:3px 12px;
   color:#381329;
   background:linear-gradient(135deg,#fff0b1,#d9a638);
   border:1px solid #fff0b1;
   border-radius:11px;
-  font-size:11px;
+  font-size:11.5px;
   font-weight:bold;
   text-decoration:none;
-  line-height:1.8;
-}
-.btn-outline{
-  background:transparent;
-  color:#ffe49b;
-  border:1.2px solid #f5b82e;
+  line-height:1.7;
+  white-space:nowrap;
+  flex-shrink:0;
 }
 
 .site-signature{
-  margin:22px auto 0;
-  padding:16px 10px;
+  margin:20px auto 0;
+  padding:14px 10px;
   border-top:1px solid #d5ad54;
   background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);
   color:#ffe2a0;
-  line-height:2.3;
+  line-height:2.2;
 }
-.site-signature .dua-line{font-size:15px;color:#f5d99b}
-.site-signature .owner-name{font-size:20px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
+.site-signature .dua-line{font-size:14.5px;color:#f5d99b}
+.site-signature .owner-name{font-size:19px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
 footer{
-  padding:16px 12px;
+  padding:14px 10px;
   background:#fff4d9;
   color:#5a4630;
-  line-height:2.1;
+  line-height:2;
   border-top:2px solid #c5a45a;
+  font-size:13px;
 }
 
-@media(max-width:500px){
-  .books-grid{
-    grid-template-columns:1fr;
-    gap:8px;
-    max-width:340px;
-    margin:8px auto 0;
-  }
-  .book-card{
-    padding:9px 10px;
-    border-radius:20px;
-    min-height:96px;
-  }
-  .book-card::after{
-    border-radius:16px;
-  }
-  .book-cover{
-    width:40px;
-    height:50px;
-    margin-bottom:3px;
+@media(max-width:480px){
+  .book-strip{
+    padding:6px 9px;
+    gap:6px;
   }
   .book-title{
-    font-size:14px;
+    font-size:12.5px;
+  }
+  .book-size{
+    display:none;
+  }
+  .dl-btn{
+    padding:2px 10px;
+    font-size:11px;
   }
 }
 </style>
@@ -277,7 +246,7 @@ footer{
     <div id="booksCount" class="books-count">کل کتب: 0</div>
   </div>
 
-  <div id="booksGrid" class="books-grid"></div>
+  <div id="booksList" class="books-list"></div>
 </main>
 
 <div class="site-signature">
@@ -288,118 +257,69 @@ footer{
 <footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>
 
 <script>
-const DOWNLOAD_FOLDER_LINK = "https://archive.org/download/vid-20240610-wa-0020";
-const DETAILS_PAGE_LINK = "https://archive.org/details/vid-20240610-wa-0020";
+const BASE_URL = "https://archive.org/download/vid-20240610-wa-0020/";
 
 const BOOKS = [
-  { title: "قراردادِ مقاصد پر تبصرہ", size: "14.3 MB", cover: "" },
-  { title: "ہر صحابیِ نبیﷺ جنتی", size: "15.2 MB", cover: "" },
-  { title: "Al-Qaul Al-Sadeed Fi Ilm-ul-Tajweed", size: "8.2 MB", cover: "" },
-  { title: "Arbaeen E Shiddat", size: "16.0 MB", cover: "" },
-  { title: "آرمی اور جمہوریت (انگریزی کتاب)", size: "2.2 MB", cover: "" },
-  { title: "ابلیس کا فرمان + جمہوریت (جواہر اقبال 2)", size: "738 KB", cover: "" },
-  { title: "ابلیس کی مجلس شوریٰ", size: "513 KB", cover: "" },
-  { title: "اسلاف کی سیاست و جمہوریت", size: "2.8 MB", cover: "" },
-  { title: "اسلام اور جمہوریت", size: "2.3 MB", cover: "" },
-  { title: "اسلام اور چاند کا سفر (شریف الحق امجدی)", size: "20.9 MB", cover: "" },
-  { title: "اسلام جمہوریت اور پاکستان", size: "2.4 MB", cover: "" },
-  { title: "اصول تکفیر — نظامِ جمہوریت", size: "188 KB", cover: "" },
-  { title: "اقبال اور جمہوریت", size: "985 KB", cover: "" },
-  { title: "الیکشن کی شرعی حیثیت", size: "217 KB", cover: "" },
-  { title: "انتخابات سے دور رہیں اور ایمان بچائیں", size: "1.1 MB", cover: "" },
-  { title: "انکشاف یہود نصاریٰ کی نصاب تعلیم میں زہریلی سازش", size: "37.0 MB", cover: "" },
-  { title: "اٹھا کر پھینک دو باہر گلی میں (جواہر اقبال)", size: "209 KB", cover: "" },
-  { title: "اپنی جمہوریت یہ تو دنیا نہ آخرت", size: "1.3 MB", cover: "" },
-  { title: "اکیسویں صدی میں جمہوری نظام", size: "2.5 MB", cover: "" },
-  { title: "ایک مخفی حقیقت دوسری صدی سے چودھویں صدی تک", size: "16.0 MB", cover: "" },
-  { title: "بیعت یزید سے انکار کا سبب", size: "29.8 MB", cover: "" },
-  { title: "بیعت یزید سے انکار کا سبب (طبع دوم)", size: "38.1 MB", cover: "" },
-  { title: "تعلیم کے تیزاب میں ڈال اس کی خودی کو", size: "50.7 MB", cover: "" },
-  { title: "توحید (جواہر اقبال 2)", size: "614 KB", cover: "" },
-  { title: "تیری حریف ہے یا رب سیاست افرنگ (جواہر اقبال 2)", size: "593 KB", cover: "" },
-  { title: "جدید ذرائع ابلاغ سے رویت ہلال (حضور تاج الشریعہ)", size: "5.2 MB", cover: "" },
-  { title: "جلسوں میں عورتوں کی شرکت کی حوصلہ افزائی", size: "492 KB", cover: "" },
-  { title: "جمہوریت ایک دین جدید ہے", size: "687 KB", cover: "" },
-  { title: "جمہور کے ابلیس (جواہر اقبال 2)", size: "585 KB", cover: "" },
-  { title: "جمہوریت مسلمانوں کے فکری قاتل (عامر خاں رضوی)", size: "1.4 MB", cover: "" },
-  { title: "جمہوریت ایک سراب (دختر جنرل حمید گل)", size: "51 KB", cover: "" },
-  { title: "جمہوریت ایک پر فریب طاغوتی نظام", size: "1.7 MB", cover: "" },
-  { title: "جمہوریت پر تلوار", size: "1.9 MB", cover: "" },
-  { title: "جمہوریت", size: "1.1 MB", cover: "" },
-  { title: "حقیقت جمہوریت", size: "1.2 MB", cover: "" },
-  { title: "حیا اور اس کے تقاضے", size: "849 KB", cover: "" },
-  { title: "خالص اسلامی حکومت ایک لمحے کے لیے (لارڈ کرومر)", size: "567 KB", cover: "" },
-  { title: "خطبات شیر ربانی", size: "5.8 MB", cover: "" },
-  { title: "خلفائے اسلام پر تہمت کی حقیقت", size: "22.0 MB", cover: "" },
-  { title: "خواتین کو ٹکٹ نہ دینے والی جماعتیں (1)", size: "185 KB", cover: "" },
-  { title: "خواتین کو ٹکٹ نہ دینے والی جماعتیں", size: "258 KB", cover: "" },
-  { title: "سکول کی کتاب میں بدترین کفریہ کلمات", size: "2.7 MB", cover: "" },
-  { title: "سکولوں کالجوں کی تباہ کاریاں", size: "27.7 MB", cover: "" },
-  { title: "سکولوں کے متعلق فتوے (فتاویٰ فقیہ ملت)", size: "158 KB", cover: "" },
-  { title: "سیکولرازم کے فتنے", size: "1.6 MB", cover: "" },
-  { title: "سیکولرزم ایک تعارف", size: "3.9 MB", cover: "" },
-  { title: "شطرنج 01", size: "69.3 MB", cover: "" },
-  { title: "طرق اثبات الہلال", size: "1.1 MB", cover: "" },
-  { title: "طلاق ثلاثہ اور اجماع سلف", size: "21.2 MB", cover: "" },
-  { title: "علامہ محمد اقبالؒ اور جمہوریت", size: "260 KB", cover: "" },
-  { title: "لا دین سیاست (جواہر اقبال 2)", size: "593 KB", cover: "" },
-  { title: "لیگ والوں نے بنایا ہے (کلیات باقیات شعر اقبال 2)", size: "352 KB", cover: "" },
-  { title: "مثنوی جلال الدین رومی مترجم", size: "8.2 MB", cover: "" },
-  { title: "مسئلہ سیاہ خضاب", size: "27.5 MB", cover: "" },
-  { title: "مسئلہ یزید میں فقیر چشتی کا آخری مؤقف", size: "20.5 MB", cover: "" },
-  { title: "مغربی جمہوریت اور اسلامی ریاست کا فرق (غلام رسول سعیدی)", size: "126 KB", cover: "" },
-  { title: "مغربی استعمار نو اور اس کے اسلام مخالف حربے", size: "552 KB", cover: "" },
-  { title: "مفتی احمد یار نعیمی (جمہوریت فتویٰ)", size: "1.0 MB", cover: "" },
-  { title: "مفتی برادران اور دین جمہوریت", size: "643 KB", cover: "" },
-  { title: "مقالہ مسئلہ خطاء از امام الغیرت", size: "11.3 MB", cover: "" },
-  { title: "منشور تحریک لبیک یارسول اللہ پاکستان-1", size: "417 KB", cover: "" },
-  { title: "موجودہ حالات میں اسلام کا مستقبل", size: "2.2 MB", cover: "" },
-  { title: "نظام اسلامی سے جمہوریت کا ٹکراؤ", size: "4.0 MB", cover: "" },
-  { title: "نظام جمہوریت قرآن و سنت کی روشنی میں", size: "442 KB", cover: "" },
-  { title: "ووٹ ووٹر اور ووٹ کی شرعی حیثیت", size: "1.5 MB", cover: "" },
-  { title: "ووٹوں کے ذریعے سے قیامت تک اسلام نافذ نہیں ہو سکتا", size: "323 KB", cover: "" },
-  { title: "پاکستان کا آئین", size: "2.9 MB", cover: "" },
-  { title: "کیا ووٹ مقدس امانت ہے؟", size: "1.4 MB", cover: "" },
-  { title: "یہودی فتنوں سے بچنے کا چشتی نسخہ", size: "1.9 MB", cover: "" }
-];
-
-const grid = document.getElementById("booksGrid");
-const countEl = document.getElementById("booksCount");
-const searchInput = document.getElementById("searchInput");
-
-function renderBooks(list) {
-  grid.innerHTML = "";
-  countEl.textContent = "کل کتب: " + list.length;
-
-  list.forEach((book, idx) => {
-    const coverSrc = book.cover && book.cover.trim() !== "" ? book.cover : "./fekre-islam.png";
-    const card = document.createElement("div");
-    card.className = "book-card";
-    card.innerHTML = `
-      <div>
-        <div class="book-cover">
-          <img src="${coverSrc}" alt="${book.title}">
-        </div>
-        <div class="book-num">کتاب نمبر ${idx + 1}</div>
-        <h3 class="book-title">${book.title}</h3>
-        <div class="book-size">فائل سائز: ${book.size}</div>
-      </div>
-      <div class="book-actions">
-        <a href="${DOWNLOAD_FOLDER_LINK}" target="_blank" rel="noopener" class="btn">ڈاؤن لوڈ فولڈر</a>
-        <a href="${DETAILS_PAGE_LINK}" target="_blank" rel="noopener" class="btn btn-outline">مطالعہ صفحہ</a>
-      </div>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-searchInput.addEventListener("input", () => {
-  const q = searchInput.value.trim().toLowerCase();
-  const filtered = BOOKS.filter(b => b.title.toLowerCase().includes(q));
-  renderBooks(filtered);
-});
-
-renderBooks(BOOKS);
-</script>
-</body>
-</html>
+  { title: "قراردادِ مقاصد پر تبصرہ", file: "قراردادِ مقاصد پر تبصرہ.pdf", size: "14.3 MB" },
+  { title: "ہر صحابیِ نبیﷺ جنتی", file: "ہر صحابیِ نبیﷺ جنتی جنتی .pdf", size: "15.2 MB" },
+  { title: "Al-Qaul Al-Sadeed Fi Ilm-ul-Tajweed", file: "Al-Qaul Al-Sadeed Fi Ilm-ul-Tajweed (Jadeed-Audition).pdf", size: "8.2 MB" },
+  { title: "Arbaeen E Shiddat", file: "Arbaeen E Shiddat.pdf", size: "16.0 MB" },
+  { title: "آرمی اور جمہوریت (انگریزی کتاب)", file: "آرمی اور جمہوریت . انگریزی کتاب .pdf", size: "2.2 MB" },
+  { title: "ابلیس کا فرمان + جمہوریت (جواہر اقبال 2)", file: "ابلیس کا فرمان + جمہوریت جواہر اقبال 2.pdf", size: "738 KB" },
+  { title: "ابلیس کی مجلس شوریٰ", file: "ابلیس کی مجلس شوری.pdf", size: "513 KB" },
+  { title: "اسلاف کی سیاست و جمہوریت", file: "اسلاف کی سیاست . جمہوریت . .pdf", size: "2.8 MB" },
+  { title: "اسلام اور جمہوریت", file: "اسلام اور جمہوریت.pdf", size: "2.3 MB" },
+  { title: "اسلام اور چاند کا سفر (شریف الحق امجدی)", file: "اسلام اور چاند کا سفر (شریف الحق امجدی).pdf", size: "20.9 MB" },
+  { title: "اسلام جمہوریت اور پاکستان", file: "اسلام جمہوریت اور پاکستان.pdf", size: "2.4 MB" },
+  { title: "اصول تکفیر — نظامِ جمہوریت", file: "اصول تکفیر نظامِ جمہوریت کو چلانے داٸر اسلام سے خارج ہیں.pdf", size: "188 KB" },
+  { title: "اقبال اور جمہوریت", file: "اقبال اور جمہوریت.pdf", size: "985 KB" },
+  { title: "الیکشن کی شرعی حیثیت", file: "الیکشن کی شرعی حیثیت.pdf", size: "217 KB" },
+  { title: "انتخابات سے دور رہیں اور ایمان بچائیں", file: "انتخابات سے دور رہیں۔ اور ایمان بچائیں.pdf", size: "1.1 MB" },
+  { title: "انکشاف یہود نصاریٰ کی نصاب تعلیم میں زہریلی سازش", file: "انکشاف یہود نصاریٰ کی نصاب تعلیم میں زہریلی سازش.pdf", size: "37.0 MB" },
+  { title: "اٹھا کر پھینک دو باہر گلی میں (جواہر اقبال)", file: "اٹھا کر پھینک دو باہر گلی میں -- جواہر اقبال.pdf", size: "209 KB" },
+  { title: "اپنی جمہوریت یہ تو دنیا نہ آخرت", file: "اپنی جمہوریت یہ تو دنیا نہ آخرت.pdf", size: "1.3 MB" },
+  { title: "اکیسویں صدی میں جمہوری نظام", file: "اکیسویں صدی میں جمہوری نظام .pdf", size: "2.5 MB" },
+  { title: "ایک مخفی حقیقت دوسری صدی سے چودھویں صدی تک", file: "ایک مخفی حقیقت دوسری صدی سے چودھویں صدی تک کی 20 حوالہ جات کے ساتھ.pdf", size: "16.0 MB" },
+  { title: "بیعت یزید سے انکار کا سبب", file: "بیعت یزید سے انکار کا سبب .pdf", size: "29.8 MB" },
+  { title: "بیعت یزید سے انکار کا سبب (طبع دوم)", file: "بیعت یزید سے انکار کا سبب طبع دوم.pdf", size: "38.1 MB" },
+  { title: "تعلیم کے تیزاب میں ڈال اس کی خودی کو", file: "تعلیم کے تیزاب میں ڈال اس کی خودی کو ۔۔۔ .pdf", size: "50.7 MB" },
+  { title: "توحید (جواہر اقبال 2)", file: "توحید جواہر اقبال 2.pdf", size: "614 KB" },
+  { title: "تیری حریف ہے یا رب سیاست افرنگ (جواہر اقبال 2)", file: "تیری حریف ہے یا رب سیاست افرنگ جواہر اقبال 2.pdf", size: "593 KB" },
+  { title: "جدید ذرائع ابلاغ سے رویت ہلال (حضور تاج الشریعہ)", file: "جدید ذرائع ابلاغ سے رویت ہلال کے ثبوت کی شرعی حیثیت - حضور تاج الشریعہ.pdf", size: "5.2 MB" },
+  { title: "جلسوں میں عورتوں کی شرکت کی حوصلہ افزائی", file: "جلسوں میں عورتوں کی شرکت کی حوصلہ افزائی.pdf", size: "492 KB" },
+  { title: "جمہوریت ایک دین جدید ہے", file: "جمھوریت ایک دین جدید ہے۔.pdf", size: "687 KB" },
+  { title: "جمہور کے ابلیس (جواہر اقبال 2)", file: "جمہور کے ابلیس جواہر اقبال 2.pdf", size: "585 KB" },
+  { title: "جمہوریت مسلمانوں کے فکری قاتل (عامر خاں رضوی)", file: "جمہوریت . مسلمانوں کے فکری قاتل . عامر خاں رضوی .pdf", size: "1.4 MB" },
+  { title: "جمہوریت ایک سراب (دختر جنرل حمید گل)", file: "جمہوریت ایک سراب . دُختر جنرل حمید گل .pdf", size: "51 KB" },
+  { title: "جمہوریت ایک پر فریب طاغوتی نظام", file: "جمہوریت ایک پر فریب طاغوتی نظام.pdf", size: "1.7 MB" },
+  { title: "جمہوریت پر تلوار", file: "جمہوریت پر تلوار.pdf", size: "1.9 MB" },
+  { title: "جمہوریت", file: "جمہوریت.pdf", size: "1.1 MB" },
+  { title: "حقیقت جمہوریت", file: "حقیقت جمھوریت.pdf", size: "1.2 MB" },
+  { title: "حیا اور اس کے تقاضے", file: "حيا اور اس كے تقاضے.pdf", size: "849 KB" },
+  { title: "خالص اسلامی حکومت ایک لمحے کے لیے (لارڈ کرومر)", file: "خالص اسلامی حکومت ایک لمحے کے لیے لارڈ کرومر.pdf", size: "567 KB" },
+  { title: "خطبات شیر ربانی", file: "خطبات شیر ربانی.pdf", size: "5.8 MB" },
+  { title: "خلفائے اسلام پر تہمت کی حقیقت", file: "خلفائے اسلام پر تہمت کی حقیقت .pdf", size: "22.0 MB" },
+  { title: "خواتین کو ٹکٹ نہ دینے والی جماعتیں (1)", file: "خواتین کو ٹکٹ نہ دینے والی جماعتیں الیکشن نہیں لڑ سکیں گی (1).pdf", size: "185 KB" },
+  { title: "خواتین کو ٹکٹ نہ دینے والی جماعتیں", file: "خواتین کو ٹکٹ نہ دینے والی جماعتیں الیکشن نہیں لڑ سکیں گی.pdf", size: "258 KB" },
+  { title: "سکول کی کتاب میں بدترین کفریہ کلمات", file: "سکول کی کتاب میں بدترین کفریہ کلمات ۔.pdf", size: "2.7 MB" },
+  { title: "سکولوں کالجوں کی تباہ کاریاں", file: "سکولوں کالجوں کی تباہ کاریاں .pdf", size: "27.7 MB" },
+  { title: "سکولوں کے متعلق فتوے (فتاویٰ فقیہ ملت)", file: "سکولوں کے متعلق فتوے (فتاوی فقیہ ملت).pdf", size: "158 KB" },
+  { title: "سیکولرازم کے فتنے", file: "سیکولرازم کے فتنے.pdf", size: "1.6 MB" },
+  { title: "سیکولرزم ایک تعارف", file: "سیکولرزم ایک تعارف.pdf", size: "3.9 MB" },
+  { title: "شطرنج 01", file: "شطرنج 01.pdf", size: "69.3 MB" },
+  { title: "طرق اثبات الہلال", file: "طرق اثبات الہلال یعنی ہلال ثابت ہونے کا طریقہ 10.7-Asbaat-e-Chand-K-Tariqy.pdf", size: "1.1 MB" },
+  { title: "طلاق ثلاثہ اور اجماع سلف", file: "طلاق ثلاثہ اور اجماع سلف.pdf", size: "21.2 MB" },
+  { title: "علامہ محمد اقبالؒ اور جمہوریت", file: "علامہ محمد اقبال رحمتہ اللہ علیہ اور جمہوریت.pdf", size: "260 KB" },
+  { title: "لا دین سیاست (جواہر اقبال 2)", file: "لا دین سیاست جواہر اقبال 2.pdf", size: "593 KB" },
+  { title: "لیگ والوں نے بنایا ہے (کلیات باقیات شعر اقبال 2)", file: "لیگ والوں نے بنایا ہے ...کلیات باقیات شعر اقبال 2.pdf", size: "352 KB" },
+  { title: "مثنوی جلال الدین رومی مترجم", file: "مثنوی جلال الدین رومی مترجم.pdf", size: "8.2 MB" },
+  { title: "مسئلہ سیاہ خضاب", file: "مسئلہ سیاہ خضاب ۔.pdf", size: "27.5 MB" },
+  { title: "مسئلہ یزید میں فقیر چشتی کا آخری مؤقف", file: "مسئلہ یزید میں فقیر چشتی کا آخری مؤقف.pdf", size: "20.5 MB" },
+  { title: "مغربی جمہوریت اور اسلامی ریاست کا فرق (غلام رسول سعیدی)", file: "مغربی جمہوریت اور اسلامی ریاست کا فرق غلام رسول سعیدی.pdf", size: "126 KB" },
+  { title: "مغربی استعمار نو اور اس کے اسلام مخالف حربے", file: "مغربی_استعمار_نَو_اور_اس_کے_اسلام_مخالف_حربے.pdf", size: "552 KB" },
+  { title: "مفتی احمد یار نعیمی (جمہوریت فتویٰ)", file: "مفتی احمد یار نعیمی (جمہوریت فتوی).pdf", size: "1.0 MB" },
+  { title: "مفتی برادران اور دین جمہوریت", file: "مفتی برادران اور دین جمہوریت.pdf", size: "643 KB" },
+  { title: "مقالہ مسئلہ خطاء از امام الغیرت", file: "مقالہ مسئلہ خطاء از امام الغیرت .pdf", size: "11.3 MB" },
+  { title: "منشور تحریک لبیک یارسول اللہ پاکستان-1", file: "منشور تحریک لبیک یارسول اللہ پاکستان-1.pdf", size: "417 KB" },
+  { title: "موجودہ حالات میں اسلام کا مستقبل", file: "موجودہ حالات میں اسلام کا مستقبل.pdf", size: "2.2 MB" },
+  { title: "نظام اسلامی سے جمہوریت کا ٹکراؤ", file: "نظام اسلامی سے جمہوریت کا ٹکراؤ .pdf", size
