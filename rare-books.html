@@ -27,6 +27,14 @@ main{max-width:920px;margin:auto;padding:15px 10px 30px}.top-controls{display:fl
 .read-btn:disabled{opacity:.45;cursor:not-allowed}.site-signature{margin:22px auto 0;padding:15px 10px;border-top:1px solid #d5ad54;background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);color:#ffe2a0;line-height:2.3}
 .dua-line{font-size:15px;color:#f5d99b}.owner-name{font-size:20px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
 footer{padding:15px 10px;background:#fff4d9;color:#5a4630;line-height:2.1;border-top:2px solid #c5a45a;font-size:13px}
+/* Internet Archive کا اندرونی کتاب ریڈر */
+.reader-overlay{display:none;position:fixed;inset:0;z-index:99999;background:#160b20ed;padding:10px}
+.reader-box{width:100%;height:100%;max-width:1000px;margin:auto;background:#fff;border:3px solid #d8b653;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.reader-head{background:linear-gradient(135deg,#31051f,#650b43,#31051f);color:#ffe49b;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.reader-title{font-size:13px;text-align:right;overflow-wrap:anywhere}
+.close-reader{border:1px solid #e8c66d;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:bold;background:#e8c66d;color:#30152b;cursor:pointer}
+.reader-frame{width:100%;flex:1;border:0;background:#eee}
+@media(max-width:480px){.reader-head{flex-wrap:wrap}}
 @media(max-width:480px){.book-strip{padding:9px 10px;gap:6px}.book-title{font-size:13.5px}.dl-btn,.read-btn{padding:3px 8px;font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){.book-strip:before{animation:none}}
 </style>
@@ -39,6 +47,15 @@ footer{padding:15px 10px;background:#fff4d9;color:#5a4630;line-height:2.1;border
 <input id="searchInput" class="search-input" type="text" placeholder="کتاب کا عنوان لکھ کر تلاش کریں...">
 <div id="booksCount" class="books-count">کتب کی فہرست تیار ہو رہی ہے...</div>
 </div><div id="booksList" class="books-list"></div></main>
+<div class="reader-overlay" id="readerOverlay">
+ <div class="reader-box">
+  <div class="reader-head">
+   <div class="reader-title" id="readerTitle">کتاب کا مطالعہ</div>
+   <button class="close-reader" type="button" onclick="closeReader()">بند کریں ✕</button>
+  </div>
+  <iframe class="reader-frame" id="readerFrame" title="کتاب کا مطالعہ" allow="fullscreen"></iframe>
+ </div>
+</div>
 <div class="site-signature"><div class="dua-line">آپ کی دعاؤں کا طلبگار بندہ</div><div class="owner-name">حقیر محمد عدنان چشتی</div></div>
 <footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>
 <script>
@@ -128,6 +145,19 @@ function findActualFile(filename){
  return found.length===1?found[0].name:null;
 }
 function fileUrl(filename){return BASE_URL+filename.split("/").map(encodeURIComponent).join("/")}
+function openReader(book){
+ if(!book.actualFile){alert("اس کتاب کی اصل PDF فائل دستیاب نہیں۔");return;}
+ const embedUrl="https://archive.org/embed/"+IDENTIFIER+"?file="+encodeURIComponent(book.actualFile);
+ document.getElementById("readerTitle").textContent=book[0];
+ document.getElementById("readerFrame").src=embedUrl;
+ document.getElementById("readerOverlay").style.display="block";
+ document.body.style.overflow="hidden";
+}
+function closeReader(){
+ document.getElementById("readerOverlay").style.display="none";
+ document.getElementById("readerFrame").src="about:blank";
+ document.body.style.overflow="auto";
+}
 function renderBooks(items){
  listEl.innerHTML="";
  const available=BOOKS.filter(b=>b.actualFile).length;
@@ -139,7 +169,7 @@ function renderBooks(items){
   const title=document.createElement("h3");title.className="book-title";title.textContent=book[0];info.append(num,title);
   const actions=document.createElement("div");actions.className="book-actions";
   const read=document.createElement("button");read.type="button";read.className="read-btn";read.textContent=book.actualFile?"کتاب پڑھیں":(metadataLoaded?"فائل دستیاب نہیں":"انتظار کریں");read.disabled=!book.actualFile;
-  read.addEventListener("click",()=>{if(book.actualFile)window.open(fileUrl(book.actualFile),"_blank","noopener")});
+  read.addEventListener("click",()=>openReader(book));
   actions.appendChild(read);
   if(book.actualFile){const dl=document.createElement("a");dl.className="dl-btn";dl.textContent="ڈاؤن لوڈ";dl.href=fileUrl(book.actualFile)+"?download=1";dl.target="_blank";dl.rel="noopener";actions.appendChild(dl)}
   row.append(info,actions);listEl.appendChild(row);
@@ -159,6 +189,7 @@ async function loadActualFileNames(){
  }
 }
 searchInput.addEventListener("input",()=>{const q=searchInput.value.trim().toLowerCase();currentBooks=BOOKS.filter(b=>b[0].toLowerCase().includes(q)||b[1].toLowerCase().includes(q));renderBooks(currentBooks)});
+document.getElementById("readerOverlay").addEventListener("click",function(event){if(event.target===this)closeReader()});
 renderBooks(BOOKS);loadActualFileNames();
 </script>
 </body>
