@@ -27,99 +27,102 @@ body{
   text-align:center;
   color:#3d3024;
   background:#fff4d9;
-  line-height:2.1;
+  line-height:1.9;
 }
 .site-header{
   color:white;
-  padding:20px 15px 24px;
+  padding:18px 14px 20px;
   background:linear-gradient(140deg,#31051f,#650b43,#31051f);
   border-bottom:5px solid #e8b94e;
   box-shadow:0 5px 20px #0008;
 }
 .header-logo{
   display:block;
-  width:min(100%,420px);
+  width:min(100%,380px);
   height:auto;
-  max-height:220px;
+  max-height:190px;
   object-fit:contain;
-  margin:0 auto 10px;
+  margin:0 auto 8px;
   border-radius:12px;
 }
 .site-name{
   color:#ffdf91;
-  font-size:22px;
-  margin:6px 0;
+  font-size:21px;
+  margin:4px 0;
 }
 .tagline{
-  font-size:14px;
-  margin:4px 0 0;
+  font-size:13.5px;
+  margin:2px 0 0;
 }
 main{
-  max-width:1000px;
+  max-width:960px;
   margin:auto;
-  padding:20px 14px 36px;
+  padding:16px 12px 30px;
 }
 .top-controls{
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:10px;
-  margin-bottom:18px;
+  gap:8px;
+  margin-bottom:14px;
 }
 .back-btn{
   display:inline-block;
-  padding:8px 22px;
+  padding:6px 18px;
   color:#381329;
   background:linear-gradient(135deg,#fff0b1,#d9a638);
   border:1px solid #fff0b1;
-  border-radius:15px;
+  border-radius:14px;
   text-decoration:none;
-  font-size:14px;
+  font-size:13px;
   font-weight:bold;
-  box-shadow:0 4px 12px #0003;
+  box-shadow:0 4px 10px #0003;
 }
 .page-title{
   color:#53083f;
-  font-size:22px;
-  margin:6px 0 2px;
+  font-size:20px;
+  margin:4px 0 2px;
 }
 .search-input{
-  width:min(100%,480px);
-  padding:9px 16px;
+  width:min(100%,440px);
+  padding:7px 14px;
   border:2px solid #d8b653;
-  border-radius:16px;
+  border-radius:15px;
   background:#fff;
   color:#2b1846;
-  font-size:14px;
+  font-size:13.5px;
   outline:none;
   text-align:center;
 }
 .books-count{
-  font-size:13px;
+  font-size:12.5px;
   color:#5a4630;
   font-weight:bold;
 }
+
+/* چھوٹے اور نفیس ڈبے */
 .books-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:16px;
-  margin-top:14px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:10px;
+  margin-top:10px;
 }
 .book-card{
   position:relative;
   isolation:isolate;
   overflow:hidden;
   border:2px solid #d8b653;
-  border-radius:28px;
+  border-radius:22px;
   background:#240638;
-  padding:20px 16px;
+  padding:10px 12px;
   color:#fff;
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
+  justify-content:center;
   align-items:center;
-  box-shadow:0 8px 22px #0005;
-  transition:transform .3s ease,filter .3s ease;
+  min-height:110px;
+  box-shadow:0 6px 16px #0005;
+  transition:transform .25s ease,filter .25s ease;
 }
 .book-card::before{
   content:"";
@@ -143,8 +146,8 @@ main{
   content:"";
   position:absolute;
   z-index:-1;
-  inset:4.5px;
-  border-radius:23.5px;
+  inset:4px;
+  border-radius:18px;
   background:linear-gradient(145deg,#27073d,#4d0e72,#220434);
 }
 @keyframes colorLight{
@@ -152,21 +155,21 @@ main{
   to{transform:rotate(360deg)}
 }
 .book-card:hover{
-  transform:translateY(-3px);
+  transform:translateY(-2px);
   filter:brightness(1.1);
 }
 .book-cover{
-  width:84px;
-  height:106px;
-  margin:0 auto 10px;
-  border-radius:14px;
-  border:2px solid #f5b82e;
+  width:46px;
+  height:58px;
+  margin:0 auto 4px;
+  border-radius:8px;
+  border:1.5px solid #f5b82e;
   background:linear-gradient(145deg,#3b0a59,#1a0329);
   display:flex;
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  box-shadow:0 4px 12px #0006;
+  box-shadow:0 3px 8px #0006;
 }
 .book-cover img{
   width:100%;
@@ -174,55 +177,88 @@ main{
   object-fit:cover;
 }
 .book-num{
-  font-size:12px;
+  font-size:11px;
   color:#ffdf83;
+  line-height:1.5;
 }
 .book-title{
   color:#ffe49b;
-  font-size:16px;
-  margin:2px 0 6px;
-  line-height:2;
+  font-size:14.5px;
+  margin:1px 0 2px;
+  line-height:1.75;
 }
 .book-size{
-  font-size:12px;
+  font-size:11px;
   color:#f3e8ff;
-  margin-bottom:12px;
+  margin-bottom:6px;
+  line-height:1.5;
 }
 .book-actions{
   display:flex;
   justify-content:center;
-  gap:8px;
+  gap:6px;
   flex-wrap:wrap;
   width:100%;
 }
 .btn{
   display:inline-block;
-  padding:5px 15px;
+  padding:3px 11px;
   color:#381329;
   background:linear-gradient(135deg,#fff0b1,#d9a638);
   border:1px solid #fff0b1;
-  border-radius:12px;
-  font-size:12px;
+  border-radius:11px;
+  font-size:11px;
   font-weight:bold;
   text-decoration:none;
-  line-height:2;
+  line-height:1.8;
 }
+.btn-outline{
+  background:transparent;
+  color:#ffe49b;
+  border:1.2px solid #f5b82e;
+}
+
 .site-signature{
-  margin:25px auto 0;
-  padding:18px 10px;
+  margin:22px auto 0;
+  padding:16px 10px;
   border-top:1px solid #d5ad54;
   background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);
   color:#ffe2a0;
-  line-height:2.5;
+  line-height:2.3;
 }
-.site-signature .dua-line{font-size:16px;color:#f5d99b}
-.site-signature .owner-name{font-size:22px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
+.site-signature .dua-line{font-size:15px;color:#f5d99b}
+.site-signature .owner-name{font-size:20px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}
 footer{
-  padding:18px 12px;
+  padding:16px 12px;
   background:#fff4d9;
   color:#5a4630;
-  line-height:2.2;
+  line-height:2.1;
   border-top:2px solid #c5a45a;
+}
+
+@media(max-width:500px){
+  .books-grid{
+    grid-template-columns:1fr;
+    gap:8px;
+    max-width:340px;
+    margin:8px auto 0;
+  }
+  .book-card{
+    padding:9px 10px;
+    border-radius:20px;
+    min-height:96px;
+  }
+  .book-card::after{
+    border-radius:16px;
+  }
+  .book-cover{
+    width:40px;
+    height:50px;
+    margin-bottom:3px;
+  }
+  .book-title{
+    font-size:14px;
+  }
 }
 </style>
 </head>
@@ -252,7 +288,8 @@ footer{
 <footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>
 
 <script>
-const ARCHIVE_LINK = "https://archive.org/details/vid-20240610-wa-0020";
+const DOWNLOAD_FOLDER_LINK = "https://archive.org/download/vid-20240610-wa-0020";
+const DETAILS_PAGE_LINK = "https://archive.org/details/vid-20240610-wa-0020";
 
 const BOOKS = [
   { title: "قراردادِ مقاصد پر تبصرہ", size: "14.3 MB", cover: "" },
@@ -348,7 +385,8 @@ function renderBooks(list) {
         <div class="book-size">فائل سائز: ${book.size}</div>
       </div>
       <div class="book-actions">
-        <a href="${ARCHIVE_LINK}" target="_blank" rel="noopener" class="btn">مطالعہ / ڈاؤن لوڈ</a>
+        <a href="${DOWNLOAD_FOLDER_LINK}" target="_blank" rel="noopener" class="btn">ڈاؤن لوڈ فولڈر</a>
+        <a href="${DETAILS_PAGE_LINK}" target="_blank" rel="noopener" class="btn btn-outline">مطالعہ صفحہ</a>
       </div>
     `;
     grid.appendChild(card);
