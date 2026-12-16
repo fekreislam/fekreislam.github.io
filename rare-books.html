@@ -4,18 +4,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>نایاب علمی و فکری کتب کا مجموعہ | فکر اسلام</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  background:#f5f1fa;
  color:#302344;
  font-family:'Noto Nastaliq Urdu',serif;
 }
+
 header{
  background:linear-gradient(135deg,#392052,#68418b);
  color:white;
@@ -23,25 +26,37 @@ header{
  padding:25px 12px;
  border-bottom:4px solid #d4af37;
 }
-header h1{font-size:23px;margin:0 0 8px}
-header p{font-size:13px;margin:0}
+
+header h1{
+ font-size:23px;
+ margin:0 0 8px;
+}
+
+header p{
+ font-size:13px;
+ margin:0;
+}
+
 .container{
  max-width:850px;
  margin:20px auto;
  padding:12px;
 }
+
 .back{
  display:inline-block;
  color:#68418b;
  text-decoration:none;
  margin-bottom:15px;
 }
+
 .heading{
  text-align:center;
  color:#51316e;
  font-size:20px;
  margin:10px 0 18px;
 }
+
 #search{
  width:100%;
  padding:13px;
@@ -51,11 +66,13 @@ header p{font-size:13px;margin:0}
  font-size:15px;
  margin-bottom:15px;
 }
+
 .count{
  text-align:center;
  color:#654582;
  margin:10px 0 18px;
 }
+
 .book{
  background:white;
  border:1px solid #e4d9ed;
@@ -65,6 +82,7 @@ header p{font-size:13px;margin:0}
  margin-bottom:11px;
  box-shadow:0 2px 7px #0000000b;
 }
+
 .book-title{
  font-size:15px;
  line-height:2;
@@ -72,16 +90,19 @@ header p{font-size:13px;margin:0}
  margin-bottom:8px;
  overflow-wrap:anywhere;
 }
+
 .book-size{
  color:#888;
  font-size:12px;
  margin-bottom:8px;
 }
+
 .actions{
  display:flex;
  gap:9px;
  flex-wrap:wrap;
 }
+
 .actions a{
  text-decoration:none;
  padding:7px 15px;
@@ -89,13 +110,21 @@ header p{font-size:13px;margin:0}
  font-size:13px;
  color:white;
 }
-.open{background:#68418b}
-.download{background:#26734e}
+
+.open{
+ background:#68418b;
+}
+
+.download{
+ background:#26734e;
+}
+
 #status{
  text-align:center;
  padding:25px 8px;
  color:#765b8d;
 }
+
 .all-download{
  display:block;
  text-align:center;
@@ -108,12 +137,14 @@ header p{font-size:13px;margin:0}
  font-size:16px;
  border:2px solid #d4af37;
 }
+
 .note{
  text-align:center;
  color:#777;
  font-size:12px;
  margin:12px 0 25px;
 }
+
 footer{
  text-align:center;
  background:#392052;
@@ -144,7 +175,9 @@ footer{
  oninput="searchBooks()"
 >
 
-<div class="count" id="count">کتابوں کی فہرست حاصل کی جا رہی ہے...</div>
+<div class="count" id="count">
+ کتابوں کی فہرست حاصل کی جا رہی ہے...
+</div>
 
 <div id="books"></div>
 
@@ -168,6 +201,7 @@ footer{
 </footer>
 
 <script>
+
 const IDENTIFIER = "emaam_202607";
 
 const METADATA_URL =
@@ -179,19 +213,26 @@ const BASE_URL =
 let allBooks = [];
 
 function formatSize(bytes){
+
  bytes = Number(bytes || 0);
 
- if(bytes < 1024) return bytes + " B";
- if(bytes < 1024*1024)
-  return (bytes/1024).toFixed(1) + " KB";
+ if(bytes < 1024){
+  return bytes + " B";
+ }
 
- if(bytes < 1024*1024*1024)
+ if(bytes < 1024*1024){
+  return (bytes/1024).toFixed(1) + " KB";
+ }
+
+ if(bytes < 1024*1024*1024){
   return (bytes/(1024*1024)).toFixed(1) + " MB";
+ }
 
  return (bytes/(1024*1024*1024)).toFixed(2) + " GB";
 }
 
 function displayName(filename){
+
  return filename
   .replace(/\.pdf$/i,"")
   .replace(/[_-]+/g," ")
@@ -201,7 +242,6 @@ function displayName(filename){
 
 async function loadBooks(){
 
- const booksBox = document.getElementById("books");
  const status = document.getElementById("status");
  const count = document.getElementById("count");
 
@@ -242,6 +282,7 @@ async function loadBooks(){
  }catch(error){
 
   count.textContent = "کتابوں کی فہرست لوڈ نہیں ہو سکی۔";
+
   status.textContent =
    error.message +
    " کچھ دیر بعد دوبارہ کوشش کریں۔";
@@ -265,6 +306,11 @@ function showBooks(list){
   const url = BASE_URL +
    encodeURIComponent(book.name);
 
+  // Google PDF Viewer
+  const readerUrl =
+   "https://docs.google.com/gview?embedded=1&url=" +
+   encodeURIComponent(url);
+
   const div = document.createElement("div");
   div.className = "book";
 
@@ -283,10 +329,10 @@ function showBooks(list){
 
   const open = document.createElement("a");
   open.className = "open";
-  open.href = url;
+  open.href = readerUrl;
   open.target = "_blank";
   open.rel = "noopener";
-  open.textContent = "کتاب کھولیں";
+  open.textContent = "کتاب پڑھیں";
 
   const download = document.createElement("a");
   download.className = "download";
@@ -309,7 +355,8 @@ function searchBooks(){
 
  const query =
   document.getElementById("search").value
-  .trim().toLowerCase();
+  .trim()
+  .toLowerCase();
 
  const filtered = allBooks.filter(book =>
   displayName(book.name).toLowerCase().includes(query)
@@ -322,6 +369,7 @@ function searchBooks(){
 }
 
 loadBooks();
+
 </script>
 
 </body>
