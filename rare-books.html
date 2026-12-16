@@ -4,21 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>نایاب علمی و فکری کتب کا مجموعہ | فکر اسلام</title>
+<title>نایاب علمی و فکری کتب | فکر اسلام</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
-
 body{
  margin:0;
  background:#f5f1fa;
  color:#302344;
  font-family:'Noto Nastaliq Urdu',serif;
 }
-
 header{
  background:linear-gradient(135deg,#392052,#68418b);
  color:white;
@@ -26,131 +23,84 @@ header{
  padding:25px 12px;
  border-bottom:4px solid #d4af37;
 }
-
-header h1{
- font-size:23px;
- margin:0 0 8px;
-}
-
-header p{
- font-size:13px;
- margin:0;
-}
-
-.container{
- max-width:850px;
- margin:20px auto;
- padding:12px;
-}
-
-.back{
- display:inline-block;
- color:#68418b;
- text-decoration:none;
- margin-bottom:15px;
-}
-
-.heading{
- text-align:center;
- color:#51316e;
- font-size:20px;
- margin:10px 0 18px;
-}
-
+header h1{font-size:23px;margin:0 0 8px}
+header p{font-size:13px;margin:0}
+.container{max-width:850px;margin:20px auto;padding:12px}
+.back{display:inline-block;color:#68418b;text-decoration:none;margin-bottom:15px}
+.heading{text-align:center;color:#51316e;font-size:20px;margin:10px 0 18px}
 #search{
- width:100%;
- padding:13px;
- border:1px solid #cbb9dc;
- border-radius:10px;
- font-family:inherit;
- font-size:15px;
- margin-bottom:15px;
+ width:100%;padding:13px;border:1px solid #cbb9dc;
+ border-radius:10px;font-family:inherit;font-size:15px;margin-bottom:15px;
 }
-
-.count{
- text-align:center;
- color:#654582;
- margin:10px 0 18px;
-}
-
+.count{text-align:center;color:#654582;margin:10px 0 18px}
 .book{
- background:white;
- border:1px solid #e4d9ed;
- border-right:4px solid #8055a5;
- border-radius:10px;
- padding:13px;
- margin-bottom:11px;
+ background:white;border:1px solid #e4d9ed;border-right:4px solid #8055a5;
+ border-radius:10px;padding:13px;margin-bottom:11px;
  box-shadow:0 2px 7px #0000000b;
 }
-
-.book-title{
- font-size:15px;
- line-height:2;
- color:#38234c;
- margin-bottom:8px;
- overflow-wrap:anywhere;
-}
-
-.book-size{
- color:#888;
- font-size:12px;
- margin-bottom:8px;
-}
-
-.actions{
- display:flex;
- gap:9px;
- flex-wrap:wrap;
-}
-
+.book-title{font-size:15px;line-height:2;color:#38234c;margin-bottom:8px;overflow-wrap:anywhere}
+.book-size{color:#888;font-size:12px;margin-bottom:8px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
 .actions a{
- text-decoration:none;
- padding:7px 15px;
- border-radius:7px;
- font-size:13px;
- color:white;
+ text-decoration:none;padding:7px 15px;border-radius:7px;
+ font-size:13px;color:white;display:inline-block;
 }
-
-.open{
- background:#68418b;
-}
-
-.download{
- background:#26734e;
-}
-
-#status{
- text-align:center;
- padding:25px 8px;
- color:#765b8d;
-}
-
+.open{background:#68418b}
+.download{background:#26734e}
+#status{text-align:center;padding:25px 8px;color:#765b8d}
 .all-download{
- display:block;
- text-align:center;
+ display:block;text-align:center;
  background:linear-gradient(135deg,#26734e,#145b3b);
- color:white;
- text-decoration:none;
- padding:14px 8px;
- border-radius:10px;
- margin:28px 0 12px;
- font-size:16px;
+ color:white;text-decoration:none;padding:14px 8px;
+ border-radius:10px;margin:28px 0 12px;font-size:16px;
  border:2px solid #d4af37;
 }
+.note{text-align:center;color:#777;font-size:12px;margin:12px 0 25px}
+footer{text-align:center;background:#392052;color:#eee;padding:15px;font-size:12px}
 
-.note{
- text-align:center;
- color:#777;
- font-size:12px;
- margin:12px 0 25px;
+/* کتاب پڑھنے کا ریڈر */
+#readerModal{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ background:#fff;
+ flex-direction:column;
 }
-
-footer{
- text-align:center;
+.reader-header{
  background:#392052;
- color:#eee;
- padding:15px;
+ color:white;
+ padding:10px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.reader-header button{
+ border:0;border-radius:7px;padding:8px 12px;
+ font-family:inherit;font-size:13px;
+}
+#readerTitle{
+ font-size:13px;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+}
+#readerFrame{
+ width:100%;
+ flex:1;
+ border:0;
+ background:#eee;
+}
+.reader-footer{
+ padding:9px;
+ text-align:center;
+ background:#f4f0f8;
  font-size:12px;
+}
+.reader-footer a{
+ color:#68418b;
+ margin:0 8px;
 }
 </style>
 </head>
@@ -168,40 +118,49 @@ footer{
 
 <h2 class="heading">نایاب علمی و فکری کتب کا مجموعہ</h2>
 
-<input
- id="search"
- type="search"
+<input id="search" type="search"
  placeholder="کتاب کا نام تلاش کریں..."
- oninput="searchBooks()"
->
+ oninput="searchBooks()">
 
-<div class="count" id="count">
- کتابوں کی فہرست حاصل کی جا رہی ہے...
-</div>
+<div class="count" id="count">کتابوں کی فہرست حاصل کی جا رہی ہے...</div>
 
 <div id="books"></div>
-
 <div id="status">براہ کرم انتظار کریں...</div>
 
 <a class="all-download"
  href="https://archive.org/compress/emaam_202607/formats=IMAGE%20CONTAINER%20PDF,TEXT%20PDF&file=/emaam_202607.zip"
- target="_blank"
- rel="noopener">
+ target="_blank" rel="noopener">
  تمام کتب ایک ساتھ ڈاؤن لوڈ کریں
 </a>
 
-<p class="note">
- تمام کتابیں انٹرنیٹ آرکائیو سے حاصل کی جاتی ہیں۔
-</p>
-
+<p class="note">تمام کتابیں انٹرنیٹ آرکائیو سے حاصل کی جاتی ہیں۔</p>
 </div>
 
-<footer>
- فکرِ اسلام مرکزِ فیضانِ چشتیہ
-</footer>
+<footer>فکرِ اسلام مرکزِ فیضانِ چشتیہ</footer>
+
+<!-- ریڈر ونڈو -->
+<div id="readerModal">
+ <div class="reader-header">
+  <button onclick="closeReader()">بند کریں ✕</button>
+  <div id="readerTitle">کتاب پڑھیں</div>
+  <a id="readerExternal" href="#" target="_blank"
+     style="color:white;font-size:12px">Archive.org پر کھولیں</a>
+ </div>
+
+ <iframe id="readerFrame"
+  title="PDF Book Reader"
+  allowfullscreen>
+ </iframe>
+
+ <div class="reader-footer">
+  اگر کتاب یہاں نظر نہ آئے تو
+  <a id="readerFallback" href="#" target="_blank">
+   Archive.org پر کتاب کھولیں
+  </a>
+ </div>
+</div>
 
 <script>
-
 const IDENTIFIER = "emaam_202607";
 
 const METADATA_URL =
@@ -213,26 +172,16 @@ const BASE_URL =
 let allBooks = [];
 
 function formatSize(bytes){
-
  bytes = Number(bytes || 0);
 
- if(bytes < 1024){
-  return bytes + " B";
- }
-
- if(bytes < 1024*1024){
-  return (bytes/1024).toFixed(1) + " KB";
- }
-
- if(bytes < 1024*1024*1024){
-  return (bytes/(1024*1024)).toFixed(1) + " MB";
- }
+ if(bytes < 1024) return bytes + " B";
+ if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+ if(bytes < 1024*1024*1024) return (bytes/(1024*1024)).toFixed(1) + " MB";
 
  return (bytes/(1024*1024*1024)).toFixed(2) + " GB";
 }
 
 function displayName(filename){
-
  return filename
   .replace(/\.pdf$/i,"")
   .replace(/[_-]+/g," ")
@@ -241,12 +190,10 @@ function displayName(filename){
 }
 
 async function loadBooks(){
-
  const status = document.getElementById("status");
  const count = document.getElementById("count");
 
  try{
-
   const response = await fetch(METADATA_URL);
 
   if(!response.ok){
@@ -259,80 +206,100 @@ async function loadBooks(){
    throw new Error("فائلوں کی فہرست دستیاب نہیں۔");
   }
 
-  // صرف PDF فائلیں، اصل ترتیب برقرار
+  // صرف PDF فائلیں، Archive.org کی اصل ترتیب میں
   allBooks = data.files.filter(file =>
    file.name &&
    /\.pdf$/i.test(file.name) &&
    !file.name.includes("/")
   );
 
-  count.textContent =
-   "کل PDF کتابیں: " + allBooks.length;
-
+  count.textContent = "کل PDF کتابیں: " + allBooks.length;
   status.style.display = "none";
 
   if(allBooks.length === 0){
    status.style.display = "block";
-   status.textContent = "اس آئٹم میں PDF فائلیں نہیں ملیں۔";
+   status.textContent = "PDF فائلیں نہیں ملیں۔";
    return;
   }
 
   showBooks(allBooks);
 
  }catch(error){
-
   count.textContent = "کتابوں کی فہرست لوڈ نہیں ہو سکی۔";
-
-  status.textContent =
-   error.message +
-   " کچھ دیر بعد دوبارہ کوشش کریں۔";
-
+  status.textContent = error.message + " دوبارہ کوشش کریں۔";
  }
 }
 
-function showBooks(list){
+function openReader(filename){
 
+ const modal = document.getElementById("readerModal");
+ const frame = document.getElementById("readerFrame");
+
+ const encodedName = encodeURIComponent(filename);
+
+ // Archive.org کا فی کتاب BookReader/Stream لنک
+ const readerUrl =
+  "https://archive.org/stream/" +
+  IDENTIFIER + "/" +
+  encodedName +
+  "?ui=embed";
+
+ // متبادل اصل فائل لنک
+ const fileUrl = BASE_URL + encodedName;
+
+ document.getElementById("readerTitle").textContent =
+  displayName(filename);
+
+ document.getElementById("readerExternal").href = readerUrl;
+ document.getElementById("readerFallback").href = readerUrl;
+
+ modal.style.display = "flex";
+ document.body.style.overflow = "hidden";
+
+ frame.src = readerUrl;
+}
+
+function closeReader(){
+ document.getElementById("readerModal").style.display = "none";
+ document.getElementById("readerFrame").src = "about:blank";
+ document.body.style.overflow = "";
+}
+
+function showBooks(list){
  const box = document.getElementById("books");
  box.innerHTML = "";
 
  if(list.length === 0){
-  box.innerHTML =
-   '<div id="status">کوئی کتاب نہیں ملی۔</div>';
+  box.innerHTML = '<div id="status">کوئی کتاب نہیں ملی۔</div>';
   return;
  }
 
  list.forEach((book,index)=>{
-
-  const url = BASE_URL +
-   encodeURIComponent(book.name);
-
-  // Google PDF Viewer
-  const readerUrl =
-   "https://docs.google.com/gview?embedded=1&url=" +
-   encodeURIComponent(url);
+  const url = BASE_URL + encodeURIComponent(book.name);
 
   const div = document.createElement("div");
   div.className = "book";
 
   const title = document.createElement("div");
   title.className = "book-title";
-  title.textContent =
-   (index+1) + "۔ " + displayName(book.name);
+  title.textContent = (index+1) + "۔ " + displayName(book.name);
 
   const size = document.createElement("div");
   size.className = "book-size";
-  size.textContent =
-   "فائل کا سائز: " + formatSize(book.size);
+  size.textContent = "فائل کا سائز: " + formatSize(book.size);
 
   const actions = document.createElement("div");
   actions.className = "actions";
 
   const open = document.createElement("a");
   open.className = "open";
-  open.href = readerUrl;
-  open.target = "_blank";
-  open.rel = "noopener";
+  open.href = "#";
   open.textContent = "کتاب پڑھیں";
+
+  open.onclick = function(event){
+   event.preventDefault();
+   openReader(book.name);
+  };
 
   const download = document.createElement("a");
   download.className = "download";
@@ -347,16 +314,11 @@ function showBooks(list){
   div.appendChild(actions);
 
   box.appendChild(div);
-
  });
 }
 
 function searchBooks(){
-
- const query =
-  document.getElementById("search").value
-  .trim()
-  .toLowerCase();
+ const query = document.getElementById("search").value.trim().toLowerCase();
 
  const filtered = allBooks.filter(book =>
   displayName(book.name).toLowerCase().includes(query)
@@ -368,8 +330,11 @@ function searchBooks(){
  showBooks(filtered);
 }
 
-loadBooks();
+document.addEventListener("keydown",function(event){
+ if(event.key === "Escape") closeReader();
+});
 
+loadBooks();
 </script>
 
 </body>
