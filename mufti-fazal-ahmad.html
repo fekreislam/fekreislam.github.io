@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفتی محمد فضل احمد چشتی صاحب | سابقہ آڈیو بیانات</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 15px;
+    background: #f3f7f4;
+    font-family: sans-serif;
+    color: #173d2e;
+}
+.header {
+    background: linear-gradient(135deg,#123c2d,#247052);
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+.header h2 {
+    margin: 5px 0 12px;
+    line-height: 2;
+}
+.header p {
+    margin: 5px;
+    color: #f1d98b;
+}
+#count {
+    text-align: center;
+    margin: 15px;
+    font-weight: bold;
+}
+.search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #bbb;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+.card {
+    background: white;
+    border: 1px solid #d8e5dc;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 13px;
+    box-shadow: 0 3px 8px #0000000d;
+}
+.card h3 {
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 0 0 12px;
+}
+audio {
+    width: 100%;
+    margin: 8px 0;
+}
+.download {
+    display: inline-block;
+    background: #176344;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+.status {
+    text-align: center;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>مفکرِ اسلام امام الغیرت مفتی اعظم</h2>
+    <h2>حضور قبلہ مفتی محمد فضل احمد چشتی گولڑوی</h2>
+    <p>مدظلہ العالی</p>
+    <h3>آڈیو بیانات شریف</h3>
+</div>
+
+<input
+    type="search"
+    id="search"
+    class="search"
+    placeholder="بیان کا عنوان تلاش کریں..."
+>
+
+<div id="count">بیانات لوڈ ہو رہے ہیں...</div>
+<div id="audioList" class="status">براہ کرم انتظار فرمائیں</div>
+
+<script>
+const IDENTIFIER = "noumankg27_gmail_020";
+
+const list = document.getElementById("audioList");
+const count = document.getElementById("count");
+const search = document.getElementById("search");
+
+let allAudios = [];
+
+function showAudios(files) {
+    list.innerHTML = "";
+
+    if (!files.length) {
+        list.innerHTML = "کوئی بیان نہیں ملا۔";
+        return;
+    }
+
+    files.forEach((file, index) => {
+        const url =
+            `https://archive.org/download/${IDENTIFIER}/${encodeURIComponent(file.name)}`;
+
+        const title = file.name
+            .replace(/\.[^/.]+$/, "")
+            .replace(/[_-]+/g, " ");
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = `${index + 1}. ${title}`;
+
+        const player = document.createElement("audio");
+        player.controls = true;
+        player.preload = "none";
+        player.src = url;
+
+        const download = document.createElement("a");
+        download.className = "download";
+        download.href = url;
+        download.download = file.name;
+        download.textContent = "بیان ڈاؤن لوڈ کریں";
+
+        card.append(heading, player, download);
+        list.appendChild(card);
+    });
+}
+
+fetch(`https://archive.org/metadata/${IDENTIFIER}`)
+.then(response => {
+    if (!response.ok) throw new Error("فائلیں حاصل نہیں ہو سکیں");
+    return response.json();
+})
+.then(data => {
+    allAudios = (data.files || []).filter(file =>
+        file.name &&
+        /\.mp3$/i.test(file.name) &&
+        Number(file.size) > 0
+    );
+
+    count.textContent = `کل آڈیو بیانات: ${allAudios.length}`;
+
+    showAudios(allAudios);
+})
+.catch(error => {
+    count.textContent = "آڈیو بیانات حاصل نہیں ہو سکے۔";
+    list.textContent =
+        "انٹرنیٹ یا Archive.org کا رابطہ چیک کریں اور دوبارہ کوشش کریں۔";
+});
+
+search.addEventListener("input", () => {
+    const value = search.value.toLowerCase();
+
+    const filtered = allAudios.filter(file =>
+        file.name.toLowerCase().includes(value)
+    );
+
+    showAudios(filtered);
+});
+</script>
+
+</body>
+</html>
+پ
