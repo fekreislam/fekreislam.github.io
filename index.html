@@ -1,158 +1,415 @@
+<!DOCTYPE html>  <html lang="ur" dir="rtl">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="google-site-verification" content="DdPEOUknTrnvORvHHFlR-HtGSNu8rGbrIWfxVIW2xXM">  
+<title>فکرِ اسلام | مرکزِ فیضانِ اسلام</title>  
+<meta name="description" content="فکرِ اسلام، قرآن و سنت کے علمی، روحانی اور اصلاحی پیغامات کا مرکز">  
+<meta name="keywords" content="فکرِ اسلام, fekre Islam, آڈیو بیانات, ویڈیو بیانات, علماء کرام">  
+<meta name="robots" content="index,follow">  <!-- لنک شیئر کرنے پر لوگو اور تفصیل دکھانے کے لیے -->  <meta property="og:type" content="website">  
+<meta property="og:title" content="فکرِ اسلام | مرکزِ فیضانِ اسلام">  
+<meta property="og:description" content="قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز">  
+<meta property="og:image" content="https://fekreislam.github.io/fekre-islam.png">  
+<meta property="og:image:type" content="image/png">  
+<meta property="og:url" content="https://fekreislam.github.io/">  
+<meta name="twitter:card" content="summary_large_image">  
+<meta name="twitter:title" content="فکرِ اسلام | مرکزِ فیضانِ اسلام">  
+<meta name="twitter:description" content="قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز">  
+<meta name="twitter:image" content="https://fekreislam.github.io/fekre-islam.png">  <link rel="icon" type="image/png" href="./fekre-islam.png">  
+<link rel="apple-touch-icon" href="./fekre-islam.png">  
+<link rel="preconnect" href="https://fonts.googleapis.com">  
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">  <style>  
+*{box-sizing:border-box}  
+body,button,a,h1,h2,h3,p,div,span{  
+  font-family:'Noto Nastaliq Urdu',serif;  
+}  
+body{  
+  margin:0;  
+  direction:rtl;  
+  text-align:center;  
+  color:#3d3024;  
+  background:#fff4d9;  
+  line-height:2.1;  
+}  
+.site-header{  
+  color:white;  
+  padding:22px 15px 28px;  
+  background:linear-gradient(140deg,#31051f,#650b43,#31051f);  
+  border-bottom:5px solid #e8b94e;  
+  box-shadow:0 5px 20px #0008;  
+}  
+.header-logo{  
+  display:block;  
+  width:min(100%,520px);  
+  height:auto;  
+  max-height:300px;  
+  object-fit:contain;  
+  margin:0 auto 12px;  
+  border-radius:12px;  
+}  
+.site-name{  
+  color:#ffdf91;  
+  font-size:23px;  
+  margin:10px 0 8px;  
+}  
+.tagline{  
+  line-height:2.2;  
+  font-size:15px;  
+  margin:8px 0 0;  
+}  
+main{  
+  max-width:1000px;  
+  margin:auto;  
+  padding:22px 15px;  
+}  
+.quran-mahal{  
+  display:block;  
+  color:white;  
+  margin:5px 0 20px;  
+  padding:25px 15px;  
+  border:2px solid #e9bd5c;  
+  border-radius:18px;  
+  background:linear-gradient(145deg,#350b28,#65103f,#350b28);  
+  box-shadow:0 0 22px #d6a63c55;  
+}  
+.astana-image{  
+  display:block;  
+  width:min(100%,310px);  
+  aspect-ratio:1/1;  
+  object-fit:contain;  
+  margin:0 auto 15px;  
+  border-radius:12px;  
+}  
+.quran-mahal h2{  
+  color:#ffe3a0;  
+  margin:8px 0;  
+  font-size:26px;  
+  text-shadow:0 2px 5px #000;  
+}  
+.quran-mahal p{  
+  margin:8px 0;  
+  line-height:2.2;  
+}  
+.isale-sawab{  
+  margin:20px 0 30px;  
+  padding:20px 15px;  
+  border:2px solid #e9bd5c;  
+  border-radius:14px;  
+  background:linear-gradient(145deg,#350b28,#581039,#350b28);  
+  box-shadow:0 0 18px #d6a63c44;  
+  color:#fff0c4;  
+}  
+.isale-sawab h2{  
+  color:#ffe49b;  
+  font-size:22px;  
+  margin:0 0 10px;  
+}  
+.isale-sawab p{  
+  font-size:16px;  
+  line-height:2.4;  
+  margin:8px 0;  
+}  
+.isale-sawab strong{  
+  display:block;  
+  color:#ffdf83;  
+  font-size:17px;  
+  margin-top:8px;  
+}  
+  
+/* ڈبوں کا سائز قدرے چھوٹا، گولائی دار، گہرا جامنی رنگ اور گھومتی ہوئی رنگین لائٹ */  
+.grid-container{  
+  display:grid;  
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));  
+  gap:12px;  
+  max-width:760px;  
+  margin:20px auto;  
+}  
+.main-card{  
+  position:relative;  
+  isolation:isolate;  
+  overflow:hidden;  
+  display:flex;  
+  flex-direction:column;  
+  justify-content:center;  
+  align-items:center;  
+  min-height:86px;  
+  padding:8px 10px;  
+  background:linear-gradient(145deg,#240638,#4b0d6e,#240638);  
+  color:white;  
+  text-decoration:none;  
+  border:2px solid #e6c15c;  
+  border-radius:26px;  
+  box-shadow:0 8px 24px #0007,inset 0 0 22px #c78dff26;  
+  cursor:pointer;  
+  text-shadow:0 2px 5px #170226;  
+  transition:transform .3s ease,filter .3s ease;  
+}  
+.main-card::before,.reference-item::before{  
+  content:"";  
+  position:absolute;  
+  z-index:-2;  
+  width:230%;  
+  height:230%;  
+  top:-65%;  
+  left:-65%;  
+  background:conic-gradient(  
+    transparent 0deg,  
+    #fff176 14deg,  
+    #ff9800 28deg,  
+    transparent 42deg,  
+    transparent 58deg,  
+    #ff4081 74deg,  
+    #b388ff 90deg,  
+    transparent 106deg,  
+    transparent 124deg,  
+    #40c4ff 140deg,  
+    #00e5ff 156deg,  
+    transparent 172deg,  
+    transparent 190deg,  
+    #69f0ae 206deg,  
+    #eeff41 222deg,  
+    transparent 238deg,  
+    transparent 256deg,  
+    #ffd740 272deg,  
+    #ff5252 288deg,  
+    transparent 304deg,  
+    transparent 322deg,  
+    #ea80fc 338deg,  
+    #64ffda 352deg,  
+    transparent 360deg  
+  );  
+  animation:colorLight 6s linear infinite;  
+}  
+.main-card::after{  
+  content:"";  
+  position:absolute;  
+  z-index:-1;  
+  inset:4.5px;  
+  border-radius:21.5px;  
+  background:linear-gradient(145deg,#27073d,#4d0e72,#220434);  
+}  
+@keyframes colorLight{  
+  from{transform:rotate(0deg)}  
+  to{transform:rotate(360deg)}  
+}  
+.main-card:hover{  
+  transform:translateY(-3px);  
+  filter:brightness(1.16);  
+}  
+.main-card .icon{  
+  font-size:25px;  
+  line-height:1.3;  
+  font-family:Arial,sans-serif;  
+}  
+.main-card h2{  
+  margin:2px 0;  
+  color:#ffe49b;  
+  font-size:18px;  
+}  
+.main-card p{  
+  line-height:1.65;  
+  color:#fff;  
+  margin:0 0 4px;  
+  font-size:12px;  
+}  
+.btn{  
+  display:inline-block;  
+  padding:4px 13px;  
+  color:#381329;  
+  background:linear-gradient(135deg,#fff0b1,#d9a638);  
+  border:1px solid #fff0b1;  
+  border-radius:12px;  
+  font-size:12px;  
+  font-weight:bold;  
+  text-shadow:none;  
+  line-height:2;  
+  text-decoration:none;  
+  cursor:pointer;  
+}  
+.hidden{display:none!important}  
+.section-header{margin:20px 0;line-height:2.2}  
+.section-header h2{color:#76501c}  
+.back-btn{  
+  padding:9px 20px;  
+  color:#381329;  
+  background:linear-gradient(135deg,#fff0b1,#d9a638);  
+  border:1px solid #fff0b1;  
+  border-radius:15px;  
+  cursor:pointer;  
+  font-size:14px;  
+  font-weight:bold;  
+}  
+.scholars-container{display:grid;gap:15px;margin-top:20px}  
+.scholar-card{  
+  display:block;  
+  min-height:115px;  
+  background-color:#53083f;  
+  background-image:url('./naqsha-patti.png');  
+  background-size:100% 100%;  
+  background-position:center;  
+  background-repeat:no-repeat;  
+  border:2px solid #d8b653;  
+  border-radius:30px;  
+  padding:30px 25px;  
+  text-align:center;  
+  box-shadow:0 5px 16px #0002;  
+  color:white;  
+  text-decoration:none;  
+  overflow:hidden;  
+}  
+.scholar-card h3{  
+  color:#fff0b4;  
+  line-height:2.2;  
+  margin:0 0 8px;  
+  text-shadow:0 2px 5px #25001d;  
+}  
+.scholar-card a{  
+  color:#fff0b4;  
+  font-weight:bold;  
+  line-height:2.2;  
+  overflow-wrap:anywhere;  
+  text-shadow:0 2px 5px #25001d;  
+}  
+#references-section{background:#fff4d9;padding:18px 12px;border-radius:30px;margin:15px 0}  
+#references-section .scholar-card{border-radius:36px;border:2px solid #d8b653}  
+#references-section .reference-item{  
+  position:relative;  
+  isolation:isolate;  
+  overflow:hidden;  
+  border:2px solid #d8b653;  
+  border-radius:36px;  
+  background:#53083f;  
+  padding:22px 18px;  
+  transition:transform .3s ease,filter .3s ease;  
+}  
+#references-section .reference-item::after{  
+  content:"";  
+  position:absolute;  
+  z-index:-1;  
+  inset:6px;  
+  border-radius:29px;  
+  background-color:#53083f;  
+  background-image:url('./naqsha-patti.png');  
+  background-size:100% 100%;  
+  background-position:center;  
+  background-repeat:no-repeat;  
+}  
+#references-section .reference-item:hover{  
+  transform:translateY(-3px);  
+  filter:brightness(1.16);  
+}  
+.reference-item h3{margin:0 0 12px}  
+.reference-item .btn{margin-top:8px}  
+.site-signature{  
+  margin:25px auto 0;  
+  padding:18px 10px;  
+  border-top:1px solid #d5ad54;  
+  background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);  
+  color:#ffe2a0;  
+  line-height:2.5;  
+}  
+.site-signature .dua-line{font-size:16px;color:#f5d99b}  
+.site-signature .owner-name{font-size:22px;font-weight:700;color:#ffdf83;text-shadow:0 2px 8px #000}  
+footer{  
+  padding:18px 12px;  
+  background:#fff4d9;  
+  color:#5a4630;  
+  line-height:2.2;  
+  border-top:2px solid #c5a45a;  
+}  
+  
+@media(max-width:500px){  
+  .header-logo{max-height:230px}  
+  .site-name{font-size:20px}  
+  .tagline{font-size:13px}  
+  main{padding:17px 10px}  
+  .grid-container{grid-template-columns:1fr;gap:10px;max-width:300px}  
+  .main-card{min-height:80px;padding:7px 9px;border-radius:24px}  
+  .main-card::after{border-radius:19.5px}  
+  .main-card .icon{font-size:23px}  
+  .main-card h2{font-size:17px}  
+  .main-card p{font-size:11.5px}  
+  .scholar-card{min-height:105px;padding:25px 18px;border-radius:30px}  
+  .astana-image{width:min(100%,270px)}  
+  .site-signature .owner-name{font-size:19px}  
+  .reference-item{padding:20px 12px}  
+  #references-section .scholar-card{border-radius:36px}  
+  #references-section .reference-item::after{border-radius:29px}  
+  .isale-sawab p{font-size:14px}  
+}  
+</style>  </head>  
+<body>  
+<header class="site-header">  
+<img class="header-logo" src="./fekre-islam.png" alt="فکرِ اسلام لوگو">  
+<div class="site-name">مرکزِ فیضانِ اسلام</div>  
+<p class="tagline">قرآن و سنت کے علمی، روحانی اور اصلاحی بیانات کا مرکز</p>  
+</header>  
+<main id="app">  
+<div class="quran-mahal">  
+<img class="astana-image" src="./astana-new.jpg" alt="آستانہ عالیہ فریدآباد شریف">  
+<h2>آستانہ عالیہ فریدآباد شریف</h2>  
+<p>علم و فضل کا روحانی مرکز</p>  
+</div>  
+<section class="isale-sawab">  
+<h2>ایک مؤدبانہ گزارش</h2>  
+<p>اگر آپ کو ہماری یہ کاوش پسند آئے تو براہِ کرم ایک مرتبہ سورۃ الفاتحہ شریف پڑھ کر میرے والدِ محترم کو ایصالِ ثواب فرما دیں۔</p>  
+<strong>جزاکم اللہ تعالیٰ احسن الجزاء</strong>  
+</section>  <section id="home-section" class="grid-container">  <a href="#video-section" class="main-card" onclick="showVideoSection()">  
+<div class="icon">🎥</div><h2>ویڈیو بیانات</h2>  
+<p>علماء کرام و مشائخ عظام کے خطابات</p><span class="btn">ویڈیو گیلری کھولیں</span>  
+</a>  <a href="audio-library.html" class="main-card">  
+<div class="icon">🎧</div>  
+<h2>تمام آڈیو بیانات شریف کا مجموعہ</h2>  
+<p>علماء کرام کے بیانات، گفتگو، نعت، منقبت اور کلام</p>  
+<span class="btn">آڈیو گیلری کھولیں</span>  
+</a>  <a href="#references-section" class="main-card" onclick="showReferenceSection()">  
+<div class="icon">📚</div><h2>حوالہ جات</h2>  
+<p>علمی تحریریں اور حوالہ جاتی بیانات</p><span class="btn">حوالہ جات کھولیں</span>  
+</a>  <a href="daawat-islami.html" class="main-card">  
+  <div class="icon">🕌</div>  
+  <h2>دعوتِ اسلامی</h2>  
+  <p> علماء و مشائخ کی نظر میں </p>  
+  <span class="btn">حوالہ جات کھولیں</span>  
+</a>  <a href="ashaar.html" class="main-card">  
+<div class="icon">📜</div>  
+<h2>سابقہ کلام و اشعار</h2>  
+<p>امام الغیرت مفتی محمد فضل احمد چشتی صاحب مدظلہ العالی</p>  
+<span class="btn">کلام و اشعار کھولیں</span>  
+</a>  <a href="rare-books.html" class="main-card">  
+<div class="icon">📖</div>  
+<h2>نایاب علمی و فکری کتب کا مجموعہ</h2>  
+<p>عقائد، صحابہ کرامؓ، فتنوں کے رد اور تحقیقی مضامین کی PDF کتب</p>  
+<span class="btn">کتب کھولیں</span>  
+</a>  </section>  <section id="video-section" class="hidden">  
+<div class="section-header"><button class="back-btn" onclick="showHome()">واپس مرکزی صفحہ</button><h2>مشائخ عظام و علماء کرام</h2></div>  
+<div id="scholars-list" class="scholars-container"></div>  
+</section>  <section id="scholar-videos-section" class="hidden">  
+<div class="section-header"><button class="back-btn" onclick="showVideoSection()">واپس علماء کی فہرست</button><h2 id="selected-scholar-name"></h2></div>  
+<div id="scholar-videos-list" class="scholars-container"></div>  
+</section>  <section id="references-section" class="hidden">  
+<div class="section-header"><button class="back-btn" onclick="showHome()">واپس مرکزی صفحہ</button><h2>حوالہ جات</h2></div>  
+<div class="scholars-container">  
+<a class="scholar-card reference-item" href="tehreek-labbaik.html"><h3>تحریک لبیک شریعت کے آئینے میں</h3><span class="btn">ویڈیو حوالہ دیکھیں</span></a>  
+<a class="scholar-card reference-item" href="engineer-mirza.html"><h3>انجینیئر محمد علی مرزا کا علمی محاسبہ</h3><span class="btn">ویڈیو حوالہ دیکھیں</span></a>  
+<a class="scholar-card reference-item" href="pir-naseer.html"><h3>پیر نصیرالدین نصیر</h3><span class="btn">ویڈیو حوالہ دیکھیں</span></a>  
+<a class="scholar-card reference-item" href="rawafiz.html"><h3>ردِ روافض</h3><span class="btn">ویڈیو حوالہ دیکھیں</span></a>  
+</div>  
+</section>  
+</main>  <div class="site-signature">  
+<div class="dua-line">آپ کی دعاؤں کا طلبگار بندہ</div>  
+<div class="owner-name">حقیر محمد عدنان چشتی</div>  
+</div>  
+<!-- ویب سائٹ وزیٹر کاؤنٹر -->  
+<div style="text-align:center; margin:20px auto; padding:12px; direction:rtl;">  
+  <h3 style="color:#76501c; margin-bottom:10px;">  دیکھنے والوں کی معلومات
 
-<style>
-/* فکرِ اسلام وزیٹر کاؤنٹر */
-.visitor-panel {
-  direction: rtl;
-  max-width: 760px;
-  margin: 25px auto;
-  padding: 20px 14px;
-  background: linear-gradient(140deg,#31051f,#650b43,#31051f);
-  border: 2px solid #e8b94e;
-  border-radius: 20px;
-  box-shadow: 0 6px 20px #0003;
-}
-
-.visitor-panel h2 {
-  color: #ffe3a0;
-  font-size: 21px;
-  margin: 0 0 18px;
-}
-
-.visitor-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 11px;
-}
-
-.visitor-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  min-height: 68px;
-  padding: 12px 16px;
-  background: linear-gradient(135deg,#650b43,#4b082f);
-  border: 1px solid #e8b94e;
-  border-radius: 15px;
-  box-shadow: inset 0 0 12px #e8b94e18;
-}
-
-.visitor-label {
-  color: #ffe3a0;
-  font-size: 16px;
-  text-align: right;
-}
-
-.visitor-number {
-  direction: ltr;
-  font-family: Arial,sans-serif;
-  font-size: 25px;
-  font-weight: bold;
-  color: #ffdf83;
-}
-
-.visitor-status {
-  color: #f5d99b;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-@media(min-width:550px) {
-  .visitor-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-</style>
-
-<section class="visitor-panel">
-  <h2>فکرِ اسلام ویب سائٹ کے زائرین کی تعداد</h2>
-
-  <div class="visitor-grid">
-
-    <div class="visitor-box">
-      <span class="visitor-label">کل زائرین</span>
-      <span class="visitor-number" id="v-all">---</span>
-    </div>
-
-    <div class="visitor-box">
-      <span class="visitor-label">منفرد زائرین</span>
-      <span class="visitor-number" id="v-unique">---</span>
-    </div>
-
-    <div class="visitor-box">
-      <span class="visitor-label">آج کے زائرین</span>
-      <span class="visitor-number" id="v-today">---</span>
-    </div>
-
-    <div class="visitor-box">
-      <span class="visitor-label">گزشتہ روز کے زائرین</span>
-      <span class="visitor-number" id="v-yesterday">---</span>
-    </div>
-
-    <div class="visitor-box">
-      <span class="visitor-label">مرکزی صفحے کے مشاہدات</span>
-      <span class="visitor-number" id="v-main">---</span>
-    </div>
-
-    <div class="visitor-box">
-      <span class="visitor-label">مجموعی مشاہدات</span>
-      <span class="visitor-number" id="v-hits">---</span>
-    </div>
-
-  </div>
-
-  <div class="visitor-status" id="visitor-status">
-    اعدادوشمار حاصل کیے جا رہے ہیں۔
-  </div>
-</section>
-
-<script>
-(async function () {
-  const api =
-    "https://www.stats4u.net/live/3515681809/stats.json";
-
-  try {
-    const response = await fetch(api);
-
-    if (!response.ok) {
-      throw new Error("اعداد دستیاب نہیں");
-    }
-
-    const data = await response.json();
-
-    const format = value =>
-      Number(value || 0).toLocaleString("en-US");
-
-    document.getElementById("v-all").textContent =
-      format(data.totals.all);
-
-    document.getElementById("v-unique").textContent =
-      format(data.totals.unique);
-
-    document.getElementById("v-today").textContent =
-      format(data.totals.today);
-
-    document.getElementById("v-yesterday").textContent =
-      format(data.totals.yesterday);
-
-    const pages = data.pages || [];
-
-    const mainPage = pages.find(page =>
-      page.url.endsWith("/index.html")
-    );
-
-    document.getElementById("v-main").textContent =
-      format(mainPage ? mainPage.hits : 0);
-
-    document.getElementById("v-hits").textContent =
-      format(data.totals.hits);
-
-    document.getElementById("visitor-status").textContent =
-      "اعدادوشمار کامیابی سے تازہ ہوگئے۔";
-
-  } catch (error) {
-    document.getElementById("visitor-status").textContent =
-      "اعدادوشمار فی الحال دستیاب نہیں ہیں۔";
-  }
-})();
-</script>
+  </h3>  
+  <script src="https://www.stats4u.net/s4u.js"  
+          data-id="3515681809"  
+          data-style="922"  
+          async></script>  
+</div>  <footer><strong>فکرِ اسلام— مرکزِ فیضانِ اسلام</strong><br>جملہ حقوق محفوظ ہیں © 2026</footer>  
+<script src="app.js"></script>  
+</body>  
+</html>
