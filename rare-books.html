@@ -5,19 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نایاب علمی و فکری کتب | فکر اسلام</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
-
 body{
  margin:0;
  background:#f5eee3;
  color:#292326;
  font-family:"Noto Nastaliq Urdu",serif;
 }
-
 header{
  padding:25px 12px;
  text-align:center;
@@ -25,21 +22,10 @@ header{
  background:linear-gradient(135deg,#173e33,#28634e);
  border-bottom:5px solid #d8b45a;
 }
-
 header h1{font-size:26px;margin:0}
 header p{margin:5px 0 0;font-size:14px}
-
-main{
- max-width:900px;
- margin:20px auto;
- padding:12px;
-}
-
-.back-area{
- text-align:right;
- margin-bottom:14px;
-}
-
+main{max-width:900px;margin:20px auto;padding:12px}
+.back-area{text-align:right;margin-bottom:14px}
 .btn{
  display:inline-block;
  text-decoration:none;
@@ -49,19 +35,13 @@ main{
  font-family:inherit;
  cursor:pointer;
 }
-
-.back{
- background:#174b3b;
- color:white;
-}
-
+.back{background:#174b3b;color:white}
 .toolbar{
  background:white;
  padding:15px;
  border:1px solid #e8d8b6;
  border-radius:14px;
 }
-
 #search{
  width:100%;
  padding:12px;
@@ -70,7 +50,6 @@ main{
  font-family:inherit;
  font-size:15px;
 }
-
 .info{
  display:flex;
  justify-content:space-between;
@@ -78,25 +57,10 @@ main{
  margin-top:10px;
  font-size:13px;
 }
-
 .actions{margin-top:14px}
-
-.zip{
- background:#8a5a16;
- color:white;
-}
-
-.refresh{
- background:#e9efe9;
- color:#174b3b;
-}
-
-#status{
- text-align:center;
- margin:18px 0;
- color:#64584e;
-}
-
+.zip{background:#8a5a16;color:white}
+.refresh{background:#e9efe9;color:#174b3b}
+#status{text-align:center;margin:18px 0;color:#64584e}
 .book{
  display:flex;
  align-items:center;
@@ -109,12 +73,7 @@ main{
  padding:12px;
  margin:10px 0;
 }
-
-.book-title{
- font-size:14px;
- overflow-wrap:anywhere;
-}
-
+.book-title{font-size:14px;overflow-wrap:anywhere}
 .book-meta{
  font-family:Arial,sans-serif;
  font-size:12px;
@@ -122,13 +81,11 @@ main{
  direction:ltr;
  margin-top:5px;
 }
-
 .download{
  background:#174b3b;
  color:white;
  white-space:nowrap;
 }
-
 footer{
  text-align:center;
  padding:25px 12px;
@@ -138,7 +95,6 @@ footer{
  border-top:2px solid #d8b45a;
  font-size:16px;
 }
-
 @media(max-width:500px){
  .book-title{font-size:12px}
  .download{font-size:12px;padding:6px 9px}
@@ -156,9 +112,7 @@ footer{
 <main>
 
 <div class="back-area">
-<button class="btn back" onclick="goBack()">
-واپسی صفحہ
-</button>
+<button class="btn back" onclick="goBack()">واپسی صفحہ</button>
 </div>
 
 <div class="toolbar">
@@ -174,7 +128,7 @@ placeholder="کتاب کا نام تلاش کریں...">
 <div class="actions">
 
 <a class="btn zip"
-href="https://archive.org/compress/emaam_202607/formats=Text%20PDF,Image%20Container%20PDF"
+href="https://archive.org/compress/emaam_202607/formats=Image%20Container%20PDF"
 target="_blank" rel="noopener">
 تمام PDF کتابیں ZIP میں ڈاؤن لوڈ کریں
 </a>
@@ -220,13 +174,10 @@ function goBack(){
 }
 
 function formatSize(bytes){
-
  const n=Number(bytes);
-
  if(!n || !Number.isFinite(n)) return "";
 
  const units=["B","KB","MB","GB"];
-
  let value=n,i=0;
 
  while(value>=1024 && i<3){
@@ -237,14 +188,14 @@ function formatSize(bytes){
  return value.toFixed(1)+" "+units[i];
 }
 
+/* صرف اصل PDF، اضافی Text PDF خارج */
 function isPdf(file){
 
  const name=(file.name || "").toLowerCase();
 
- const format=(file.format || "").toLowerCase();
-
- return name.endsWith(".pdf") ||
-        format.includes("pdf");
+ return name.endsWith(".pdf") &&
+        !name.endsWith("_text.pdf") &&
+        Number(file.size)>0;
 }
 
 function renderBooks(){
@@ -296,7 +247,6 @@ function renderBooks(){
   link.rel="noopener";
 
   article.append(details,link);
-
   list.appendChild(article);
 
  });
@@ -305,11 +255,9 @@ function renderBooks(){
 async function loadBooks(){
 
  const status=document.getElementById("status");
-
  const list=document.getElementById("books");
 
  status.textContent="فہرست لوڈ ہو رہی ہے...";
-
  list.replaceChildren();
 
  try{
@@ -326,15 +274,25 @@ async function loadBooks(){
    throw new Error("فائلیں دستیاب نہیں");
   }
 
-  pdfBooks=data.files
+  /* اصل PDF منتخب کریں، نام کے مطابق ڈپلیکیٹ ختم کریں */
+  const uniqueFiles=new Map();
+
+  data.files
    .filter(isPdf)
+   .forEach(file=>{
+    const key=file.name.toLowerCase();
+
+    if(!uniqueFiles.has(key)){
+     uniqueFiles.set(key,file);
+    }
+   });
+
+  pdfBooks=Array.from(uniqueFiles.values())
    .sort((a,b)=>
     (a.name || "").localeCompare(b.name || "")
    );
 
-  status.textContent=
-   "فہرست تیار ہے۔ ";
-
+  status.textContent="فہرست تیار ہے۔";
   renderBooks();
 
  }catch(error){
