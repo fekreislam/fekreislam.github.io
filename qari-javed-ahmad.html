@@ -2,83 +2,117 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>قاری جاوید احمد چشتی | فکرِ اسلام</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قاری جاوید احمد چشتی | فکر اسلام</title>
 
 <style>
 body {
-    margin: 0;
-    padding: 20px;
-    background: #fff4d6;
-    font-family: sans-serif;
-    text-align: center;
-    direction: rtl;
+  background: #fff4d6;
+  font-family: sans-serif;
+  padding: 15px;
+  text-align: center;
 }
-
-.container {
-    max-width: 600px;
-    margin: 25px auto;
-}
-
-h2 {
-    color: #071f55;
-    background: #eaf3ff;
-    border: 1px solid #8bb8e8;
-    border-radius: 12px;
-    padding: 15px;
-    line-height: 2;
-}
-
+h2 { color: #071f55; }
 .card {
-    background: #eaf3ff;
-    border: 1px solid #8bb8e8;
-    border-radius: 12px;
-    padding: 18px;
-    margin: 15px 0;
+  background: #eaf3ff;
+  border: 1px solid #8bb8e8;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px auto;
+  max-width: 650px;
+  text-align: right;
 }
-
-.download {
-    display: inline-block;
-    background: #071f55;
-    color: white;
-    text-decoration: none;
-    padding: 10px 25px;
-    border-radius: 8px;
-    margin-top: 10px;
+audio { width: 100%; margin-top: 8px; }
+a {
+  display: inline-block;
+  background: #071f55;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-top: 8px;
 }
-
+#status { color: #071f55; }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<h2>قاری جاوید احمد چشتی صاحب</h2>
+<h3>بیانات کی فہرست</h3>
 
-<h2>
-حضرت علامہ مولانا قاری جاوید احمد چشتی صاحب
-</h2>
+<p id="status">ZIP فائل پڑھی جا رہی ہے، براہ کرم انتظار کریں...</p>
+<div id="files"></div>
 
-<h3>بیانات شریف کی زپ فائلیں</h3>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
-<div class="card">
-<h3>پہلی زپ فائل</h3>
-<a class="download"
-href="https://drive.google.com/file/d/1RxKDsffy1YzhG_HBMkR2jhm9VfEml3bY/view?usp=drivesdk"
-target="_blank">
-ڈاؤن لوڈ کریں
-</a>
-</div>
+<script>
+const ZIP_URL =
+"https://drive.google.com/uc?export=download&id=1RxKDsffy1YzhG_HBMkR2jhm9VfEml3bY";
 
-<div class="card">
-<h3>دوسری زپ فائل</h3>
-<a class="download"
-href="https://drive.google.com/file/d/1gMIkvTeeyD9QrCO6jXt6WMIW2cGe813Z/view?usp=drivesdk"
-target="_blank">
-ڈاؤن لوڈ کریں
-</a>
-</div>
+async function loadZip() {
+  const status = document.getElementById("status");
+  const list = document.getElementById("files");
 
-</div>
+  try {
+    status.textContent = "ZIP فائل ڈاؤن لوڈ کی جا رہی ہے...";
+
+    const response = await fetch(ZIP_URL);
+
+    if (!response.ok) {
+      throw new Error("ZIP فائل تک رسائی نہیں ہو سکی۔");
+    }
+
+    const blob = await response.blob();
+
+    status.textContent = "ZIP کے اندر MP3 فائلیں تلاش کی جا رہی ہیں...";
+
+    const zip = await JSZip.loadAsync(blob);
+    const mp3Files = Object.values(zip.files).filter(file =>
+      !file.dir && file.name.toLowerCase().endsWith(".mp3")
+    );
+
+    if (mp3Files.length === 0) {
+      status.textContent = "ZIP میں کوئی MP3 فائل نہیں ملی۔";
+      return;
+    }
+
+    for (const file of mp3Files) {
+      const audioBlob = await file.async("blob");
+      const audioURL = URL.createObjectURL(audioBlob);
+
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const title = document.createElement("div");
+      title.textContent = file.name.split("/").pop();
+
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.src = audioURL;
+
+      const download = document.createElement("a");
+      download.href = audioURL;
+      download.download = file.name.split("/").pop();
+      download.textContent = "MP3 ڈاؤن لوڈ کریں";
+
+      card.appendChild(title);
+      card.appendChild(audio);
+      card.appendChild(download);
+      list.appendChild(card);
+    }
+
+    status.textContent = "کل MP3 فائلیں: " + mp3Files.length;
+
+  } catch (error) {
+    status.textContent =
+      "فائل نہیں کھل سکی: " + error.message +
+      " ممکن ہے Google Drive نے رسائی یا ZIP ڈاؤن لوڈ روک دیا ہو۔";
+  }
+}
+
+loadZip();
+</script>
 
 </body>
 </html>
