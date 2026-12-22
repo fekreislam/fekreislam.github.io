@@ -17,63 +17,96 @@ header{
   background:linear-gradient(135deg,#103c2d,#21634a);
   color:#fff;
   text-align:center;
-  padding:25px 12px;
+  padding:18px 10px;
   border-bottom:4px solid #d4af37;
 }
-header h2{margin:0 0 12px;font-size:23px}
-header p{margin:5px 0;color:#f5e9bd}
-.container{max-width:850px;margin:20px auto;padding:12px}
+header h2{margin:0 0 7px;font-size:21px}
+header p{margin:4px 0;color:#f5e9bd;font-size:14px}
+.container{max-width:700px;margin:12px auto;padding:8px}
 #search{
   width:100%;
-  padding:13px;
+  padding:11px;
   border:1px solid #b9cbbf;
-  border-radius:10px;
-  font-size:16px;
-  margin-bottom:12px;
+  border-radius:9px;
+  font-size:15px;
+  margin-bottom:8px;
 }
 #status{
   text-align:center;
-  padding:12px;
+  padding:8px;
   color:#276047;
-}
-.batch-title{
-  background:#dceaff;
-  padding:12px;
-  margin-top:20px;
-  border:2px solid #2563a8;
-  border-radius:12px;
-  font-weight:bold;
+  font-size:14px;
 }
 .audio-card{
   background:#eaf3ff;
-  padding:14px;
-  margin:10px 0;
-  border:2px solid #8bb8e8;
-  border-radius:14px;
-  box-shadow:0 2px 7px #00000012;
+  padding:9px 11px;
+  margin:7px 0;
+  border:1px solid #8bb8e8;
+  border-radius:12px;
 }
 .audio-title{
   font-weight:bold;
-  margin-bottom:12px;
-  line-height:1.8;
+  margin-bottom:5px;
+  line-height:1.7;
+  font-size:14px;
+}
+.audio-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
 }
 audio{
+  flex:1;
+  min-width:0;
   width:100%;
-  margin:5px 0;
-  border:2px solid #2563a8;
-  border-radius:12px;
+  height:38px;
 }
 .download{
   display:inline-block;
   background:#071f55;
   color:white;
-  padding:9px 16px;
-  margin-top:8px;
+  padding:8px 10px;
   border-radius:7px;
   text-decoration:none;
+  font-size:12px;
+  white-space:nowrap;
 }
 .download:hover{background:#123b82}
-footer{text-align:center;padding:20px;color:#777}
+
+.zip-section{
+  margin-top:22px;
+  padding:10px;
+  background:#fff9e9;
+  border:1px solid #e4c875;
+  border-radius:13px;
+}
+.zip-title{
+  background:#dceaff;
+  border:2px solid #2563a8;
+  border-radius:10px;
+  padding:10px;
+  text-align:center;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.zip-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:8px;
+  margin:6px 0;
+  background:#eaf3ff;
+  border:1px solid #8bb8e8;
+  border-radius:9px;
+  font-size:14px;
+}
+footer{text-align:center;padding:14px;color:#777;font-size:13px}
+
+@media(max-width:400px){
+  .audio-row{gap:5px}
+  .download{padding:8px 7px;font-size:11px}
+}
 </style>
 </head>
 
@@ -86,9 +119,17 @@ footer{text-align:center;padding:20px;color:#777}
 </header>
 
 <div class="container">
-  <input id="search" type="search" placeholder="بیان کا عنوان تلاش کریں...">
-  <div id="status">آڈیو فائلوں کی فہرست حاصل کی جا رہی ہے...</div>
+
+  <input id="search" type="search" placeholder="بیان تلاش کریں...">
+
+  <div id="status">آڈیو فہرست حاصل کی جا رہی ہے...</div>
   <div id="audioList"></div>
+
+  <div class="zip-section">
+    <div class="zip-title">تمام بیانات کی زپ فائلیں</div>
+    <div id="zipList"></div>
+  </div>
+
 </div>
 
 <footer>فکرِ اسلام</footer>
@@ -101,11 +142,52 @@ const ITEMS = [
   "IGSB16","IGSB17"
 ];
 
+const ZIP_LINKS = [
+  "https://archive.org/compress/igsb01/formats=VBR%20MP3&file=/igsb01.zip",
+  "https://archive.org/compress/Igsb02/formats=VBR%20MP3&file=/Igsb02.zip",
+  "https://archive.org/compress/IGSB03/formats=VBR%20MP3&file=/IGSB03.zip",
+  "https://archive.org/compress/IGSB04/formats=VBR%20MP3&file=/IGSB04.zip",
+  "https://archive.org/compress/IGSB05/formats=VBR%20MP3&file=/IGSB05.zip",
+  "https://archive.org/compress/IGSB06/formats=VBR%20MP3&file=/IGSB06.zip",
+  "https://archive.org/compress/IGSB07/formats=VBR%20MP3&file=/IGSB07.zip",
+  "https://archive.org/compress/IGSB08/formats=VBR%20MP3&file=/IGSB08.zip",
+  "https://archive.org/compress/IGSB09/formats=VBR%20MP3&file=/IGSB09.zip",
+  "https://archive.org/compress/IGSB10/formats=VBR%20MP3&file=/IGSB10.zip",
+  "https://archive.org/compress/IGSB11/formats=VBR%20MP3&file=/IGSB11.zip",
+  "https://archive.org/compress/IGSB12/formats=VBR%20MP3&file=/IGSB12.zip",
+  "https://archive.org/compress/IGSB013/formats=VBR%20MP3&file=/IGSB013.zip",
+  "https://archive.org/compress/ISB14/formats=VBR%20MP3&file=/ISB14.zip",
+  "https://archive.org/compress/IGSB15/formats=VBR%20MP3&file=/IGSB15.zip",
+  "https://archive.org/compress/IGSB16/formats=VBR%20MP3&file=/IGSB16.zip",
+  "https://archive.org/compress/IGSB17/formats=VBR%20MP3&file=/IGSB17.zip"
+];
+
 const list = document.getElementById("audioList");
 const statusBox = document.getElementById("status");
 const search = document.getElementById("search");
+const zipList = document.getElementById("zipList");
 
 let allAudios = [];
+
+function showZipLinks(){
+  ZIP_LINKS.forEach((url,index)=>{
+    const item = document.createElement("div");
+    item.className = "zip-item";
+
+    const name = document.createElement("span");
+    name.textContent = "زپ فائل نمبر " + (index+1);
+
+    const link = document.createElement("a");
+    link.className = "download";
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "ڈاؤن لوڈ";
+
+    item.append(name,link);
+    zipList.appendChild(item);
+  });
+}
 
 function makeAudioCard(item, number) {
   const card = document.createElement("div");
@@ -115,6 +197,9 @@ function makeAudioCard(item, number) {
   title.className = "audio-title";
   title.textContent = number + ". " +
     item.name.split("/").pop().replace(/\.mp3$/i, "");
+
+  const row = document.createElement("div");
+  row.className = "audio-row";
 
   const player = document.createElement("audio");
   player.controls = true;
@@ -129,9 +214,11 @@ function makeAudioCard(item, number) {
   download.className = "download";
   download.href = item.url;
   download.download = item.name.split("/").pop();
-  download.textContent = "آڈیو ڈاؤن لوڈ کریں";
+  download.textContent = "ڈاؤن لوڈ";
 
-  card.append(title, player, download);
+  row.append(player,download);
+  card.append(title,row);
+
   return card;
 }
 
@@ -202,12 +289,13 @@ async function loadAllAudios() {
   statusBox.textContent =
     "کل بیانات: " + allAudios.length +
     (errors.length
-      ? " | حاصل نہ ہونے والی فائلیں: " + errors.join(", ")
-      : " | تمام فہرستیں مکمل ہو گئیں۔");
+      ? " | حاصل نہ ہونے والی فہرستیں: " + errors.join(", ")
+      : " | فہرست مکمل ہو گئی۔");
 }
 
 search.addEventListener("input", () => showAudios(search.value));
 
+showZipLinks();
 loadAllAudios();
 </script>
 
