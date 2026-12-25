@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>فقہی مسائل: سوال و جواب | فکرِ اسلام</title>
+
+<meta name="description" content="فکرِ اسلام پر مستند فقہی مسائل، شرعی سوالات کے جوابات اور حوالہ جات">
+<meta name="robots" content="index,follow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  direction:rtl;
+  text-align:center;
+  color:#3d3024;
+  background:#fff4d9;
+  line-height:2.1;
+  font-family:'Noto Nastaliq Urdu',serif;
+}
+
+header{
+  color:white;
+  padding:22px 15px;
+  background:linear-gradient(140deg,#31051f,#650b43,#31051f);
+  border-bottom:5px solid #e8b94e;
+  box-shadow:0 5px 20px #0005;
+}
+
+header h1{
+  color:#ffdf91;
+  font-size:27px;
+  margin:5px 0;
+}
+
+header p{
+  margin:5px 0;
+  font-size:14px;
+}
+
+.container{
+  width:100%;
+  max-width:850px;
+  margin:auto;
+  padding:20px 13px;
+}
+
+.intro{
+  padding:18px 12px;
+  margin-bottom:20px;
+  border:2px solid #e9bd5c;
+  border-radius:17px;
+  color:#fff0c4;
+  background:linear-gradient(145deg,#350b28,#65103f,#350b28);
+}
+
+.intro h2{
+  color:#ffe49b;
+  font-size:21px;
+  margin:0 0 8px;
+}
+
+.intro p{
+  margin:0;
+  font-size:14px;
+}
+
+.search-box{
+  width:100%;
+  padding:13px 15px;
+  margin:10px 0;
+  border:2px solid #d8b653;
+  border-radius:13px;
+  background:white;
+  color:#3d3024;
+  font-family:inherit;
+  font-size:15px;
+  outline:none;
+}
+
+.search-box:focus{
+  border-color:#650b43;
+  box-shadow:0 0 7px #650b4344;
+}
+
+select{
+  width:100%;
+  padding:11px;
+  margin:8px 0 18px;
+  border:2px solid #d8b653;
+  border-radius:12px;
+  background:white;
+  color:#3d3024;
+  font-family:inherit;
+  font-size:14px;
+}
+
+.heading{
+  color:#76501c;
+  font-size:22px;
+  margin:15px 0;
+}
+
+.question-card{
+  text-align:right;
+  margin:12px 0;
+  padding:15px;
+  border:2px solid #d8b653;
+  border-radius:18px;
+  background:linear-gradient(145deg,#350b28,#581039,#350b28);
+  color:white;
+  box-shadow:0 5px 15px #0002;
+  cursor:pointer;
+}
+
+.question-card h3{
+  color:#ffe49b;
+  font-size:17px;
+  margin:0 0 5px;
+}
+
+.question-card .category{
+  display:inline-block;
+  color:#381329;
+  background:linear-gradient(135deg,#fff0b1,#d9a638);
+  border-radius:9px;
+  padding:2px 10px;
+  font-size:11px;
+  margin-bottom:7px;
+}
+
+.question-card .short-answer{
+  color:#fff0d0;
+  font-size:13px;
+  line-height:2;
+}
+
+.question-card:hover{
+  filter:brightness(1.12);
+}
+
+.answer-box{
+  display:none;
+  text-align:right;
+  padding:18px;
+  margin-top:12px;
+  border:2px solid #e9bd5c;
+  border-radius:15px;
+  background:#fff9e9;
+  color:#3d3024;
+  cursor:default;
+}
+
+.answer-box.show{
+  display:block;
+}
+
+.answer-box h4{
+  color:#650b43;
+  font-size:18px;
+  margin:5px 0;
+}
+
+.answer-text{
+  white-space:pre-wrap;
+  line-height:2.5;
+  font-size:15px;
+}
+
+.references{
+  margin-top:15px;
+  padding-top:10px;
+  border-top:1px solid #d8b653;
+  color:#68451d;
+  white-space:pre-wrap;
+  font-size:13px;
+}
+
+.status{
+  padding:20px 10px;
+  color:#76501c;
+  font-size:14px;
+}
+
+.back-btn{
+  display:inline-block;
+  margin:10px 0 20px;
+  padding:8px 20px;
+  border:1px solid #fff0b1;
+  border-radius:13px;
+  color:#381329;
+  background:linear-gradient(135deg,#fff0b1,#d9a638);
+  font-family:inherit;
+  font-size:14px;
+  text-decoration:none;
+}
+
+footer{
+  margin-top:25px;
+  padding:20px 10px;
+  color:#ffe2a0;
+  background:linear-gradient(135deg,#29051e,#4c0b37,#29051e);
+  border-top:3px solid #d5ad54;
+}
+
+footer strong{
+  color:#ffdf83;
+  font-size:18px;
+}
+
+@media(max-width:500px){
+  header h1{font-size:22px}
+  .container{padding:15px 10px}
+  .question-card{padding:12px}
+  .question-card h3{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>فقہی مسائل: سوال و جواب</h1>
+  <p>فکرِ اسلام | مرکزِ فیضانِ اسلام</p>
+</header>
+
+<main class="container">
+
+  <section class="intro">
+    <h2>مستند شرعی رہنمائی</h2>
+    <p>
+      قرآن و سنت اور معتبر فقہی حوالہ جات کی روشنی میں
+      روزمرہ زندگی کے شرعی مسائل کے جوابات
+    </p>
+  </section>
+
+  <a href="index.html" class="back-btn">واپس مرکزی صفحہ</a>
+
+  <input
+    type="search"
+    id="searchInput"
+    class="search-box"
+    placeholder="اپنا سوال یا لفظ تلاش کریں..."
+    oninput="filterQuestions()"
+  >
+
+  <select id="categoryFilter" onchange="filterQuestions()">
+    <option value="">تمام فقہی موضوعات</option>
+    <option value="طہارت و وضو">طہارت و وضو</option>
+    <option value="نماز">نماز</option>
+    <option value="روزہ و رمضان">روزہ و رمضان</option>
+    <option value="زکوٰۃ و صدقات">زکوٰۃ و صدقات</option>
+    <option value="حج و عمرہ">حج و عمرہ</option>
+    <option value="نکاح و طلاق">نکاح و طلاق</option>
+    <option value="خرید و فروخت">خرید و فروخت</option>
+    <option value="حلال و حرام">حلال و حرام</option>
+    <option value="متفرق مسائل">متفرق مسائل</option>
+  </select>
+
+  <h2 class="heading">شرعی سوالات اور جوابات</h2>
+
+  <div id="questionsList">
+    <div class="status">فقہی مسائل لوڈ ہو رہے ہیں، براہِ کرم انتظار فرمائیں...</div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>فکرِ اسلام — مرکزِ فیضانِ اسلام</strong>
+  <div>حقیر محمد عدنان چشتی</div>
+  <div>جملہ حقوق محفوظ ہیں © 2026</div>
+</footer>
+
+<script>
+/* Supabase کی عوامی معلومات */
+const SUPABASE_URL = "https://cncvftlhcexvafwfovdl.supabase.co";
+
+/* صرف Publishable Key استعمال کریں، Secret Key ہرگز نہیں */
+const SUPABASE_KEY = "sb_publishable_Ef8ur5dymgW34ygAUZB3dw_8we0u7_V";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let allQuestions = [];
+
+async function loadQuestions(){
+
+  const list = document.getElementById("questionsList");
+
+  list.innerHTML =
+    '<div class="status">فقہی مسائل حاصل کیے جا رہے ہیں...</div>';
+
+  try{
+
+    const { data, error } = await db
+      .from("fiqhi_questions")
+      .select("id, question, answer, references_text, category, created_at")
+      .eq("status", "published")
+      .order("created_at", { ascending:false });
+
+    if(error) throw error;
+
+    allQuestions = data || [];
+
+    renderQuestions(allQuestions);
+
+  }catch(error){
+
+    console.error("Supabase error:", error);
+
+    list.innerHTML =
+      '<div class="status">معذرت! فی الحال فقہی مسائل حاصل نہیں ہو سکے۔ براہِ کرم کچھ دیر بعد دوبارہ کوشش فرمائیں۔</div>';
+
+  }
+}
+
+function renderQuestions(questions){
+
+  const list = document.getElementById("questionsList");
+
+  if(!questions.length){
+
+    list.innerHTML =
+      '<div class="status">اس موضوع میں فی الحال کوئی شائع شدہ سوال موجود نہیں۔</div>';
+
+    return;
+  }
+
+  list.innerHTML = "";
+
+  questions.forEach((item)=>{
+
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const title = document.createElement("h3");
+    title.textContent = "سوال: " + (item.question || "");
+
+    const category = document.createElement("span");
+    category.className = "category";
+    category.textContent = item.category || "متفرق مسائل";
+
+    const answerPreview = document.createElement("div");
+    answerPreview.className = "short-answer";
+    answerPreview.textContent = "جواب دیکھنے کے لیے یہاں دبائیں";
+
+    const answerBox = document.createElement("div");
+    answerBox.className = "answer-box";
+
+    const answerTitle = document.createElement("h4");
+    answerTitle.textContent = "جواب:";
+
+    const answerText = document.createElement("div");
+    answerText.className = "answer-text";
+    answerText.textContent = item.answer || "جواب ابھی درج نہیں کیا گیا۔";
+
+    answerBox.appendChild(answerTitle);
+    answerBox.appendChild(answerText);
+
+    if(item.references_text){
+
+      const references = document.createElement("div");
+      references.className = "references";
+      references.textContent =
+        "حوالہ جات:\n" + item.references_text;
+
+      answerBox.appendChild(references);
+    }
+
+    card.appendChild(title);
+    card.appendChild(category);
+    card.appendChild(answerPreview);
+    card.appendChild(answerBox);
+
+    card.addEventListener("click", function(event){
+
+      if(event.target.closest(".answer-box")) return;
+
+      answerBox.classList.toggle("show");
+
+    });
+
+    list.appendChild(card);
+
+  });
+}
+
+function filterQuestions(){
+
+  const search =
+    document.getElementById("searchInput").value
+    .trim()
+    .toLowerCase();
+
+  const category =
+    document.getElementById("categoryFilter").value;
+
+  const filtered = allQuestions.filter((item)=>{
+
+    const text =
+      (
+        (item.question || "") + " " +
+        (item.answer || "") + " " +
+        (item.references_text || "")
+      ).toLowerCase();
+
+    const matchesSearch = text.includes(search);
+
+    const matchesCategory =
+      !category || item.category === category;
+
+    return matchesSearch && matchesCategory;
+
+  });
+
+  renderQuestions(filtered);
+}
+
+loadQuestions();
+</script>
+
+</body>
+</html>
