@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
@@ -147,6 +146,7 @@ footer{
 
 <script>
 const folder = "https://archive.org/download/20261005_20261005_1922/";
+const metadataURL = "https://archive.org/metadata/20261005_20261005_1922";
 
 const files = [
 "ایک شعیہ نے بی بی فاطمہ رضی اللہ عنہ کا واقعہ جھوٹا ہونے کی تصدیق کر دی.mp4",
@@ -187,13 +187,12 @@ const files = [
 
 const videoList = document.getElementById("video-list");
 
-files.forEach((filename,index)=>{
+function addVideo(filename, title) {
     const card = document.createElement("div");
     card.className = "video-card";
 
-    const title = document.createElement("h3");
-    title.textContent = "ردِ روافض — بیان نمبر " + (index + 1) +
-        " — " + filename.replace(/\.mp4$/i,"");
+    const heading = document.createElement("h3");
+    heading.textContent = title;
 
     const button = document.createElement("a");
     button.className = "watch-button";
@@ -202,10 +201,62 @@ files.forEach((filename,index)=>{
     button.target = "_blank";
     button.rel = "noopener noreferrer";
 
-    card.appendChild(title);
+    card.appendChild(heading);
     card.appendChild(button);
     videoList.appendChild(card);
+}
+
+// پرانی ویڈیوز پہلے دکھائیں
+files.forEach((filename,index)=>{
+    const title =
+        "ردِ روافض — بیان نمبر " +
+        (index + 1) +
+        " — " +
+        filename.replace(/\.mp4$/i,"");
+
+    addVideo(filename,title);
 });
+
+// نئی ویڈیوز Archive.org سے حاصل کریں
+async function loadNewVideos(){
+    try{
+        const response = await fetch(metadataURL);
+
+        if(!response.ok){
+            throw new Error("Archive.org سے رابطہ نہیں ہو سکا");
+        }
+
+        const data = await response.json();
+
+        if(!data.files){
+            throw new Error("فائلوں کی فہرست دستیاب نہیں");
+        }
+
+        const oldFiles = new Set(files);
+
+        const newVideos = data.files
+            .filter(file =>
+                file.name &&
+                file.name.toLowerCase().endsWith(".mp4") &&
+                !oldFiles.has(file.name)
+            )
+            .sort((a,b)=>
+                (a.mtime || 0) - (b.mtime || 0)
+            );
+
+        newVideos.forEach(file=>{
+            addVideo(
+                file.name,
+                file.name.replace(/\.mp4$/i,"")
+            );
+        });
+
+    }catch(error){
+        console.error("نئی ویڈیوز لوڈ نہیں ہوئیں:",error);
+    }
+}
+
+loadNewVideos();
 </script>
 
 </body>
