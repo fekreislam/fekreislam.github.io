@@ -190,6 +190,19 @@ select{
   border-radius:13px;
 }
 
+.error-detail{
+  direction:ltr;
+  text-align:left;
+  overflow-wrap:anywhere;
+  font-family:Arial,sans-serif;
+  font-size:12px;
+  color:#9b2020;
+  background:#fff0f0;
+  padding:12px;
+  margin-top:12px;
+  border-radius:9px;
+}
+
 .back-btn{
   display:inline-block;
   margin:10px 0 20px;
@@ -274,7 +287,7 @@ footer strong{
 
 <footer>
   <strong>فکرِ اسلام — مرکزِ فیضانِ اسلام</strong>
-  <div>حقیر محمد عدنان چشتی</div>
+  <div>بندہ حقیر محمد عدنان چشتی</div>
   <div>جملہ حقوق محفوظ ہیں © 2026</div>
 </footer>
 
@@ -303,9 +316,8 @@ async function loadQuestions(){
 
     const {data,error} = await db
       .from("fiqhi_questions")
-      .select("id, question, answer, references_text, category, status, created_at")
-      .eq("status","published")
-      .order("created_at",{ascending:false});
+      .select("id, question, answer, references_text, category, status")
+      .eq("status","published");
 
     if(error){
       throw error;
@@ -328,7 +340,15 @@ async function loadQuestions(){
     console.error("Supabase error:",error);
 
     list.innerHTML =
-    '<div class="status">معذرت! ڈیٹا بیس سے رابطے میں مسئلہ پیش آیا ہے۔ براہِ کرم کچھ دیر بعد دوبارہ کوشش فرمائیں۔</div>';
+    '<div class="status">معذرت! ڈیٹا بیس سے رابطے میں مسئلہ پیش آیا ہے۔<div class="error-detail"></div></div>';
+
+    const detail = list.querySelector(".error-detail");
+
+    detail.textContent =
+      (error.message || "نامعلوم خرابی") +
+      (error.code ? " | Code: " + error.code : "") +
+      (error.details ? " | Details: " + error.details : "") +
+      (error.hint ? " | Hint: " + error.hint : "");
 
   }
 }
