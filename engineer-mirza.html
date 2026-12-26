@@ -88,7 +88,6 @@ header p{
     color:#ffe6a0;
     font-size:16px;
     line-height:2.1;
-    overflow-wrap:anywhere;
 }
 
 .watch-button{
@@ -107,12 +106,6 @@ header p{
 .watch-button:active,
 .back-button:active{
     transform:scale(.97);
-}
-
-#status{
-    margin:15px auto;
-    font-size:14px;
-    color:#5a4630;
 }
 
 footer{
@@ -141,7 +134,6 @@ footer{
 
 <a class="back-button" href="index.html">مرکزی صفحہ پر واپس جائیں</a>
 
-<div id="status">ویڈیوز کی فہرست حاصل کی جا رہی ہے...</div>
 <div id="video-list" class="video-list"></div>
 
 <footer>
@@ -154,9 +146,8 @@ footer{
 
 <script>
 const folder = "https://archive.org/download/fekr-e-islam/";
-const metadataURL = "https://archive.org/metadata/fekr-e-islam";
 
-const oldFiles = [
+const files = [
 "VID-20240523-WA0015.mp4",
 "VID-20240523-WA0022.mp4",
 "VID-20240601-WA0048.mp4",
@@ -202,76 +193,25 @@ const oldFiles = [
 ];
 
 const videoList = document.getElementById("video-list");
-const status = document.getElementById("status");
 
-function addVideo(filename, title) {
+files.forEach((filename,index)=>{
     const card = document.createElement("div");
     card.className = "video-card";
 
-    const heading = document.createElement("h3");
-    heading.textContent = title;
+    const title = document.createElement("h3");
+    title.textContent = "انجینیئر مرزا کے متعلق بیان نمبر " + (index + 1);
 
     const button = document.createElement("a");
     button.className = "watch-button";
     button.textContent = "ویڈیو دیکھیں";
-    button.href = folder + filename.split("/").map(encodeURIComponent).join("/");
+    button.href = folder + encodeURIComponent(filename);
     button.target = "_blank";
     button.rel = "noopener noreferrer";
 
-    card.appendChild(heading);
+    card.appendChild(title);
     card.appendChild(button);
     videoList.appendChild(card);
-}
-
-async function loadVideos() {
-    // پہلے تمام پرانی ویڈیوز اور ان کے عنوانات دکھائیں
-    oldFiles.forEach((filename, index) => {
-        addVideo(
-            filename,
-            "انجینیئر مرزا کے متعلق بیان نمبر " + (index + 1)
-        );
-    });
-
-    try {
-        const response = await fetch(metadataURL);
-
-        if (!response.ok) {
-            throw new Error("Archive.org سے فہرست حاصل نہیں ہوئی");
-        }
-
-        const data = await response.json();
-
-        if (!data.files) {
-            throw new Error("فائلوں کی فہرست دستیاب نہیں");
-        }
-
-        const oldSet = new Set(oldFiles);
-
-        // صرف نئی MP4 ویڈیوز حاصل کریں
-        const newVideos = data.files
-            .filter(file =>
-                file.name &&
-                file.name.toLowerCase().endsWith(".mp4") &&
-                !oldSet.has(file.name)
-            )
-            .sort((a, b) => a.name.localeCompare(b.name));
-
-        newVideos.forEach(file => {
-            // نئی ویڈیو کا عنوان Archive.org والے فائل نام سے
-            addVideo(file.name, file.name);
-        });
-
-        status.textContent = newVideos.length
-            ? "پرانی ویڈیوز کے بعد " + newVideos.length + " نئی ویڈیوز بھی شامل ہیں۔"
-            : "ویڈیوز کی فہرست مکمل ہے۔";
-
-    } catch (error) {
-        status.textContent =
-            "نئی ویڈیوز کی فہرست حاصل نہیں ہو سکی۔ پرانی ویڈیوز نیچے موجود ہیں۔";
-    }
-}
-
-loadVideos();
+});
 </script>
 
 </body>
